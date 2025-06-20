@@ -7,6 +7,14 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ChevronLeft, LayoutGrid, ShoppingBag, Tag, Bell } from 'lucide-react';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog";
 
 type NotificationGroup = 'Today' | 'Last 7 days';
 
@@ -30,7 +38,7 @@ const notificationsData: Notification[] = [
         group: 'Today',
         type: 'sold',
         itemImage: { src: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop', hint: 'black sneaker' },
-        mainText: 'Congrats! You just sold your item to babyguava',
+        mainText: 'Congrats! You just sold your item to buyer',
         time: '1 min ago',
         cta: { text: 'Ship it', variant: 'default' }
     },
@@ -134,7 +142,7 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
     const renderTextContent = () => {
         let text: React.ReactNode = notification.mainText;
         if (notification.type === 'sold') {
-            text = boldify(notification.mainText, 'babyguava');
+            text = boldify(notification.mainText, 'buyer');
         } else if (notification.type === 'liked' || notification.type === 'followed') {
             text = boldify(notification.mainText, notification.mainText.split(" ")[0]);
         }
@@ -145,7 +153,28 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
                 {notification.subText && <p className="text-sm text-muted-foreground">{notification.subText}</p>}
                 {notification.time && <p className="text-xs text-muted-foreground mt-0.5">{notification.time}</p>}
                 {notification.type === 'sold' && notification.cta && (
-                    <Button size="sm" className="h-8 mt-2 px-6 bg-foreground text-background font-bold hover:bg-foreground/90">{notification.cta.text}</Button>
+                    <Dialog>
+                        <DialogTrigger asChild>
+                            <Button size="sm" className="h-8 mt-2 px-6 bg-foreground text-background font-bold hover:bg-foreground/90">{notification.cta.text}</Button>
+                        </DialogTrigger>
+                        <DialogContent className="sm:max-w-[425px]">
+                            <DialogHeader>
+                                <DialogTitle>Shipping Label</DialogTitle>
+                                <DialogDescription>
+                                    Scan this QR code at your shipping provider to print your label.
+                                </DialogDescription>
+                            </DialogHeader>
+                            <div className="flex justify-center p-4">
+                                <Image
+                                    src="https://placehold.co/256x256.png"
+                                    width={256}
+                                    height={256}
+                                    alt="Shipping QR Code"
+                                    data-ai-hint="qr code"
+                                />
+                            </div>
+                        </DialogContent>
+                    </Dialog>
                 )}
             </>
         )

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from 'react';
+import { Suspense } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import BottomNav from '@/components/bottom-nav';
 import HomeTab from '@/components/tabs/home';
 import DiscoverTab from '@/components/tabs/discover';
@@ -10,8 +11,20 @@ import MyDepopTab from '@/components/tabs/my-depop';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
-export default function AppPage() {
-  const [activeTab, setActiveTab] = useState<Tab>('home');
+function isTab(tab: string | null): tab is Tab {
+    return ['home', 'discover', 'sell', 'inbox', 'profile'].includes(tab || '');
+}
+
+function AppContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const tabParam = searchParams.get('tab');
+  
+  const activeTab: Tab = isTab(tabParam) ? tabParam : 'home';
+
+  const handleSetTab = (tab: Tab) => {
+    router.push(`/?tab=${tab}`, { scroll: false });
+  }
 
   const renderContent = () => {
     switch (activeTab) {
@@ -36,8 +49,18 @@ export default function AppPage() {
         <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
           {renderContent()}
         </div>
-        <BottomNav activeTab={activeTab} setActiveTab={setActiveTab} />
+        <BottomNav activeTab={activeTab} setActiveTab={handleSetTab} />
       </div>
     </div>
+  );
+}
+
+
+export default function AppPage() {
+  // useSearchParams requires a Suspense boundary.
+  return (
+    <Suspense>
+      <AppContent />
+    </Suspense>
   );
 }

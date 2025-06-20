@@ -136,14 +136,14 @@ export default function ShopRoute() {
     const router = useRouter();
 
     const handleTabChange = (tabId: Tab) => {
-        router.push('/');
+        router.push(`/?tab=${tabId}`);
     };
 
     return (
         <div className="bg-muted flex justify-center items-center min-h-screen">
             <div className="w-full max-w-sm h-[844px] max-h-[844px] bg-background shadow-2xl rounded-3xl overflow-hidden flex flex-col relative">
                 <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
-                    <ShopPageContent onBack={() => router.back()} />
+                    <ShopPageContent onBack={() => router.push('/?tab=profile')} />
                 </div>
                 <BottomNav activeTab="profile" setActiveTab={handleTabChange} />
             </div>

@@ -5,7 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ChevronLeft, MoreHorizontal, ShieldCheck, ArrowRight, ShoppingBag } from 'lucide-react';
+import { ChevronLeft, MoreHorizontal, ShieldCheck, ArrowRight, ShoppingBag, Eye, Shirt } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
 import {
@@ -16,22 +16,33 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog";
+import { Progress } from "@/components/ui/progress";
 
 const chats = {
-    '1': { // Seller offer
-        username: 'VintageHats',
-        userAvatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=V',
-        userAvatarHint: 'V logo',
+    '1': {
+        username: 'username',
+        userAvatar: 'https://placehold.co/40x40/d1d5db/FFFFFF.png?text=',
+        userAvatarHint: 'user avatar',
+        purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=100&h=100&fit=crop',
-            imageHint: 'fedora hat',
-            name: 'This is an item description',
-            description: 'UK L - £20',
-            offerPrice: '£18'
+            image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=100&h=100&fit=crop',
+            imageHint: 'white t-shirt',
+            name: 'Branded T-shirt',
+            price: '$15',
+            originalPrice: '$20',
+            status: 'Order in transit',
+            progress: 75,
         },
         messages: [
-            { type: 'date', content: 'June 1 2024' },
-            { type: 'user', content: 'I see you liked this hat. I can do £18 for you.', time: '10:30' },
+            { type: 'date', content: 'May 12 2025' },
+            { type: 'self', content: 'Hey, I am usually a US 8 do you think it will fit?' },
+            { type: 'accepted_offer', price: '$15', originalPrice: '$20', content: 'Offer accepted' },
+            { type: 'date', content: 'May 13 2025' },
+            { type: 'user', content: 'Yes, it runs big so shall be fine.' },
+            { type: 'date', content: 'May 14 2025' },
+            { type: 'system_visibility', title: 'You bought this item', content: "The seller has received your order. Most sellers ship within 3 days. We'll keep you posted with updates at the top of this chat." },
+            { type: 'date', content: 'May 17 2025' },
+            { type: 'system_visibility', title: 'Your order has shipped', content: "It's on the way! You can track its progress from the card at the top of this chat." },
         ]
     },
     '2': { // Buyer offer
@@ -97,7 +108,7 @@ const MessageBubble = ({ message, chatData }: { message: any; chatData: any; }) 
                         <div className="bg-muted p-3 rounded-r-lg rounded-t-lg max-w-[220px] sm:max-w-xs">
                             <p className="text-sm">{message.content}</p>
                         </div>
-                        <p className="text-xs text-muted-foreground mt-1 justify-self-start">{message.time}</p>
+                        {message.time && <p className="text-xs text-muted-foreground mt-1 justify-self-start">{message.time}</p>}
                     </div>
                 </div>
             );
@@ -108,7 +119,7 @@ const MessageBubble = ({ message, chatData }: { message: any; chatData: any; }) 
                         <div className="bg-primary text-primary-foreground p-3 rounded-l-lg rounded-t-lg max-w-[220px] sm:max-w-xs">
                             <p className="text-sm">{message.content}</p>
                         </div>
-                         <p className="text-xs text-muted-foreground mt-1 justify-self-end">{message.time}</p>
+                         {message.time && <p className="text-xs text-muted-foreground mt-1 justify-self-end">{message.time}</p>}
                     </div>
                 </div>
             );
@@ -126,6 +137,30 @@ const MessageBubble = ({ message, chatData }: { message: any; chatData: any; }) 
                             <ShoppingBag className="w-6 h-6 text-foreground"/>
                             <p className="text-sm font-semibold text-foreground">{message.content}</p>
                             <p className="text-xs text-muted-foreground">{message.time}</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        case 'accepted_offer':
+            return (
+                <div className="flex justify-end my-2">
+                    <div className="grid">
+                        <div className="bg-muted p-3 rounded-lg max-w-[220px] sm:max-w-xs">
+                            <p className="text-sm font-bold">{message.price} <span className="line-through text-muted-foreground font-normal">{message.originalPrice}</span></p>
+                            <p className="text-sm text-foreground">{message.content}</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        case 'system_visibility':
+            return (
+                <div className="my-4 border-t pt-4">
+                     <div className="flex items-start gap-3 text-muted-foreground">
+                        <Eye className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                        <div className="text-sm w-full">
+                            <p className="text-xs">Only visible to you</p>
+                            <p className="font-bold text-foreground text-base">{message.title}</p>
+                            <p className="text-muted-foreground">{message.content}</p>
                         </div>
                     </div>
                 </div>
@@ -156,7 +191,7 @@ const ChatPage = () => {
                         </Avatar>
                         <h1 className="text-base font-bold">{chatData.username}</h1>
                     </div>
-                    {chatData.sold ? (
+                    {chatData.sold || chatData.purchased ? (
                         <div className="h-9 w-9" />
                     ) : (
                         <Button variant="ghost" size="icon" className="h-9 w-9">
@@ -168,58 +203,87 @@ const ChatPage = () => {
                 <div className="flex-1 overflow-y-auto px-4 pt-4 scrollbar-hide">
                     {chatData.item && (
                          <div className="bg-muted/50 rounded-lg p-3 mb-4">
-                             <div className="flex items-center gap-3">
-                                <div className="w-16 h-16 bg-muted rounded-md overflow-hidden flex-shrink-0">
-                                   <Image src={chatData.item.image} data-ai-hint={chatData.item.imageHint} alt={chatData.item.name} width={64} height={64} className="object-cover"/>
-                                </div>
-                                <div className="flex-grow">
-                                    <p className="text-sm font-medium">{chatData.item.name}</p>
-                                    <p className="text-sm text-muted-foreground">{chatData.item.description}</p>
-                                </div>
-                            </div>
-                            {chatData.sold ? (
-                                <div className="grid grid-cols-2 gap-2 mt-3">
-                                    <Button variant="secondary" size="sm" className="font-bold whitespace-normal h-auto" asChild>
-                                        <Link href="https://depophelp.zendesk.com/hc/en-gb/articles/16523025929617-How-to-ship-UK" target="_blank" rel="noopener noreferrer">
-                                            View shipping instructions
-                                        </Link>
-                                    </Button>
-                                    <Dialog>
-                                        <DialogTrigger asChild>
-                                            <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">Ship now</Button>
-                                        </DialogTrigger>
-                                        <DialogContent className="sm:max-w-[425px]">
-                                            <DialogHeader>
-                                                <DialogTitle>Shipping Label</DialogTitle>
-                                                <DialogDescription>
-                                                    Scan this QR code at your shipping provider to print your label.
-                                                </DialogDescription>
-                                            </DialogHeader>
-                                            <div className="flex justify-center p-4">
-                                                <Image
-                                                    src="https://placehold.co/256x256.png"
-                                                    width={256}
-                                                    height={256}
-                                                    alt="Shipping QR Code"
-                                                    data-ai-hint="qr code"
-                                                />
+                            {chatData.purchased ? (
+                                <>
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-16 h-16 bg-muted rounded-md overflow-hidden flex-shrink-0 flex items-center justify-center">
+                                            {chatData.item.image ? (
+                                                <Image src={chatData.item.image} data-ai-hint={chatData.item.imageHint} alt={chatData.item.name} width={64} height={64} className="object-cover"/>
+                                            ) : (
+                                                <Shirt className="w-8 h-8 text-muted-foreground" />
+                                            )}
+                                        </div>
+                                        <div className="flex-grow">
+                                            <div className="flex justify-between items-start">
+                                                <div>
+                                                    <p className="text-sm font-medium">{chatData.item.name}</p>
+                                                    <p className="text-sm text-blue-600 font-semibold">{chatData.item.status}</p>
+                                                </div>
+                                                <p className="text-sm font-bold">{chatData.item.price} <span className="line-through text-muted-foreground font-normal">{chatData.item.originalPrice}</span></p>
                                             </div>
-                                        </DialogContent>
-                                    </Dialog>
-                                </div>
+                                            <Progress value={chatData.item.progress} className="mt-2 h-2" />
+                                        </div>
+                                    </div>
+                                    <Button className="w-full mt-3 font-bold" variant="secondary">Track order</Button>
+                                </>
                              ) : (
-                                <Button className="w-full mt-3 font-bold" variant="outline">Offer {chatData.item.offerPrice}</Button>
+                                <>
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-16 h-16 bg-muted rounded-md overflow-hidden flex-shrink-0">
+                                        <Image src={chatData.item.image} data-ai-hint={chatData.item.imageHint} alt={chatData.item.name} width={64} height={64} className="object-cover"/>
+                                        </div>
+                                        <div className="flex-grow">
+                                            <p className="text-sm font-medium">{chatData.item.name}</p>
+                                            <p className="text-sm text-muted-foreground">{chatData.item.description}</p>
+                                        </div>
+                                    </div>
+                                    {chatData.sold ? (
+                                        <div className="grid grid-cols-2 gap-2 mt-3">
+                                            <Button variant="secondary" size="sm" className="font-bold whitespace-normal h-auto" asChild>
+                                                <Link href="https://depophelp.zendesk.com/hc/en-gb/articles/16523025929617-How-to-ship-UK" target="_blank" rel="noopener noreferrer">
+                                                    View shipping instructions
+                                                </Link>
+                                            </Button>
+                                            <Dialog>
+                                                <DialogTrigger asChild>
+                                                    <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">Ship now</Button>
+                                                </DialogTrigger>
+                                                <DialogContent className="sm:max-w-[425px]">
+                                                    <DialogHeader>
+                                                        <DialogTitle>Shipping Label</DialogTitle>
+                                                        <DialogDescription>
+                                                            Scan this QR code at your shipping provider to print your label.
+                                                        </DialogDescription>
+                                                    </DialogHeader>
+                                                    <div className="flex justify-center p-4">
+                                                        <Image
+                                                            src="https://placehold.co/256x256.png"
+                                                            width={256}
+                                                            height={256}
+                                                            alt="Shipping QR Code"
+                                                            data-ai-hint="qr code"
+                                                        />
+                                                    </div>
+                                                </DialogContent>
+                                            </Dialog>
+                                        </div>
+                                    ) : (
+                                        <Button className="w-full mt-3 font-bold" variant="outline">Offer {chatData.item.offerPrice}</Button>
+                                    )}
+                                </>
                             )}
                         </div>
                     )}
 
-                    <div className="bg-muted/50 rounded-lg p-3 mb-4 text-center">
-                        <div className="flex justify-center items-center gap-2">
-                            <ShieldCheck className="w-4 h-4 text-muted-foreground"/>
-                            <p className="font-bold text-sm">Keep it on Depop</p>
+                    {!chatData.purchased && (
+                        <div className="bg-muted/50 rounded-lg p-3 mb-4 text-center">
+                            <div className="flex justify-center items-center gap-2">
+                                <ShieldCheck className="w-4 h-4 text-muted-foreground"/>
+                                <p className="font-bold text-sm">Keep it on Depop</p>
+                            </div>
+                            <p className="text-xs text-muted-foreground mt-1">Never share personal info like your email or phone number. To stay protected, don&apos;t follow links to buy or sell outside the app. <a href="#" className="underline">Learn more</a></p>
                         </div>
-                        <p className="text-xs text-muted-foreground mt-1">Never share personal info like your email or phone number. To stay protected, don&apos;t follow links to buy or sell outside the app. <a href="#" className="underline">Learn more</a></p>
-                    </div>
+                    )}
 
                     {chatData.messages.map((msg, index) => <MessageBubble key={index} message={msg} chatData={chatData}/>)}
                 </div>

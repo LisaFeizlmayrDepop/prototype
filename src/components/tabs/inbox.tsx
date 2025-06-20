@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Bell, Filter, Ticket } from 'lucide-react';
 import Image from 'next/image';
 
-type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'system' | 'special_offer' | 'dismissed_offer' | 'bought' | 'sold';
+type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'depop_message' | 'special_offer' | 'dismissed_offer' | 'bought' | 'sold';
 
 interface Message {
   id: number;
@@ -51,7 +51,7 @@ const messages: Message[] = [
     },
     {
         id: 3,
-        type: 'system',
+        type: 'depop_message',
         user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
         text: 'Important update: Our selling fees are changing.',
         time: '1h ago',
@@ -84,7 +84,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4 text-muted-foreground" /> <span>{msg.price}</span></p>;
             case 'message':
                 return <p className="text-sm text-foreground truncate">{msg.text}</p>;
-            case 'system':
+            case 'depop_message':
             case 'special_offer':
             case 'dismissed_offer':
             default:

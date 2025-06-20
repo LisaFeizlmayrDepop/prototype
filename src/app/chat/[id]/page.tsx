@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRouter, useParams } from 'next/navigation';
@@ -169,7 +170,7 @@ const ChatPage = () => {
                             </div>
                             {chatData.sold ? (
                                 <div className="grid grid-cols-2 gap-2 mt-3">
-                                    <Button variant="outline" className="font-bold">View shipping instructions</Button>
+                                    <Button variant="secondary" size="sm" className="font-bold whitespace-normal h-auto">View shipping instructions</Button>
                                     <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">Ship now</Button>
                                 </div>
                              ) : (

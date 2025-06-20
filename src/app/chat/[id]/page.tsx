@@ -4,7 +4,7 @@ import { useRouter, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ChevronLeft, MoreHorizontal, ShieldCheck, ArrowRight } from 'lucide-react';
+import { ChevronLeft, MoreHorizontal, ShieldCheck, ArrowRight, ShoppingBag } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 
 const chats = {
@@ -28,6 +28,7 @@ const chats = {
         username: 'FashionFan',
         userAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop',
         userAvatarHint: 'woman smiling',
+        sold: true,
         item: {
             image: 'https://images.unsplash.com/photo-1598554747476-8f42a715aaa4?w=100&h=100&fit=crop',
             imageHint: 'black coat',
@@ -38,6 +39,8 @@ const chats = {
         messages: [
             { type: 'date', content: 'June 1 2024' },
             { type: 'user', content: 'Would you take £50 for this coat?', time: '11:00' },
+            { type: 'self', content: 'Yes, I can accept £50.', time: '11:01' },
+            { type: 'system', content: 'You sold this item to FashionFan for £50', time: '11:02' }
         ]
     },
     '3': { // Depop message
@@ -105,6 +108,18 @@ const MessageBubble = ({ message, chatData }: { message: any; chatData: any; }) 
                     {message.content}
                 </div>
             );
+        case 'system':
+            return (
+                <div className="text-center my-4">
+                    <div className="inline-block bg-secondary p-3 rounded-lg">
+                        <div className="flex flex-col items-center gap-1.5">
+                            <ShoppingBag className="w-6 h-6 text-foreground"/>
+                            <p className="text-sm font-semibold text-foreground">{message.content}</p>
+                            <p className="text-xs text-muted-foreground">{message.time}</p>
+                        </div>
+                    </div>
+                </div>
+            );
         default:
             return null;
     }
@@ -131,9 +146,16 @@ const ChatPage = () => {
                         </Avatar>
                         <h1 className="text-base font-bold">{chatData.username}</h1>
                     </div>
-                    <Button variant="ghost" size="icon" className="h-9 w-9">
-                        <MoreHorizontal className="w-6 h-6" />
-                    </Button>
+                    {chatData.sold ? (
+                        <div className="flex items-center gap-2">
+                            <Button variant="outline" size="sm" className="h-8 px-3 text-xs font-semibold">View shipping instructions</Button>
+                            <Button size="sm" className="h-8 px-3 text-xs font-semibold">Ship now</Button>
+                        </div>
+                    ) : (
+                        <Button variant="ghost" size="icon" className="h-9 w-9">
+                            <MoreHorizontal className="w-6 h-6" />
+                        </Button>
+                    )}
                 </header>
                 
                 <div className="flex-1 overflow-y-auto px-4 pt-4 scrollbar-hide">
@@ -148,7 +170,11 @@ const ChatPage = () => {
                                     <p className="text-sm text-muted-foreground">{chatData.item.description}</p>
                                 </div>
                             </div>
-                            <Button className="w-full mt-3 font-bold" variant="outline">Offer {chatData.item.offerPrice}</Button>
+                            {chatData.sold ? (
+                                <Button className="w-full mt-3 font-bold" variant="secondary" disabled>Item sold for {chatData.item.offerPrice}</Button>
+                             ) : (
+                                <Button className="w-full mt-3 font-bold" variant="outline">Offer {chatData.item.offerPrice}</Button>
+                            )}
                         </div>
                     )}
 

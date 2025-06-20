@@ -8,6 +8,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ChevronLeft, MoreHorizontal, ShieldCheck, ArrowRight, ShoppingBag } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog";
 
 const chats = {
     '1': { // Seller offer
@@ -176,7 +184,28 @@ const ChatPage = () => {
                                             View shipping instructions
                                         </Link>
                                     </Button>
-                                    <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">Ship now</Button>
+                                    <Dialog>
+                                        <DialogTrigger asChild>
+                                            <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">Ship now</Button>
+                                        </DialogTrigger>
+                                        <DialogContent className="sm:max-w-[425px]">
+                                            <DialogHeader>
+                                                <DialogTitle>Shipping Label</DialogTitle>
+                                                <DialogDescription>
+                                                    Scan this QR code at your shipping provider to print your label.
+                                                </DialogDescription>
+                                            </DialogHeader>
+                                            <div className="flex justify-center p-4">
+                                                <Image
+                                                    src="https://placehold.co/256x256.png"
+                                                    width={256}
+                                                    height={256}
+                                                    alt="Shipping QR Code"
+                                                    data-ai-hint="qr code"
+                                                />
+                                            </div>
+                                        </DialogContent>
+                                    </Dialog>
                                 </div>
                              ) : (
                                 <Button className="w-full mt-3 font-bold" variant="outline">Offer {chatData.item.offerPrice}</Button>

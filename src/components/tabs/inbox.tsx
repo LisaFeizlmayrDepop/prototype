@@ -5,10 +5,10 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Bell, Filter, Ticket } from 'lucide-react';
+import { Bell, CheckCheck, Filter, Ticket } from 'lucide-react';
 import Image from 'next/image';
 
-type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'depop_message' | 'special_offer' | 'dismissed_offer' | 'bought' | 'sold';
+type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'depop_message' | 'special_offer' | 'dismissed_offer' | 'bought' | 'sold' | 'outgoing_read';
 
 interface Message {
   id: number;
@@ -67,6 +67,16 @@ const messages: Message[] = [
         itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop',
         itemImageHint: 'denim jeans'
     },
+    {
+        id: 5,
+        type: 'outgoing_read',
+        user: { name: 'molly mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
+        text: 'You: Hi! Is this dress still available?',
+        time: '4h ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=64&h=64&fit=crop',
+        itemImageHint: 'white dress'
+    }
 ];
 
 
@@ -82,6 +92,13 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.price}</span></p>;
             case 'seller_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4 text-muted-foreground" /> <span>{msg.price}</span></p>;
+            case 'outgoing_read':
+                return (
+                    <div className="flex items-center gap-1.5">
+                        <CheckCheck className="w-4 h-4 text-muted-foreground" />
+                        <p className="text-sm text-muted-foreground truncate">{msg.text}</p>
+                    </div>
+                );
             case 'message':
                 return <p className="text-sm text-foreground truncate">{msg.text}</p>;
             case 'depop_message':

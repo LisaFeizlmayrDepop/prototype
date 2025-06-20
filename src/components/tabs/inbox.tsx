@@ -1,11 +1,10 @@
 
 "use client";
 
-import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Bell, CheckCheck, Filter, Ticket } from 'lucide-react';
+import { Bell, CheckCheck, Filter, Ticket, Copy, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 
 type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'depop_message' | 'special_offer' | 'dismissed_offer' | 'bought' | 'sold' | 'outgoing_read';
@@ -208,7 +207,6 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 
 export default function InboxTab() {
-  const [activeFilter, setActiveFilter] = useState('selling offers');
   const router = useRouter();
   
   return (
@@ -228,29 +226,15 @@ export default function InboxTab() {
         </header>
         
         <div className="px-4 py-3 border-b">
-            <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
-                <Button 
-                    variant={activeFilter === 'selling offers' ? 'default' : 'secondary'} 
-                    className="rounded-full h-8 px-3 text-sm font-semibold whitespace-nowrap"
-                    onClick={() => setActiveFilter('selling offers')}
-                >
-                    Selling offers
-                </Button>
-                <Button 
-                    variant={activeFilter === 'to ship' ? 'default' : 'secondary'} 
-                    className="rounded-full h-8 px-3 text-sm font-semibold whitespace-nowrap"
-                    onClick={() => setActiveFilter('to ship')}
-                >
-                    To ship
-                </Button>
-                <Button 
-                    variant={activeFilter === 'unread' ? 'default' : 'secondary'} 
-                    className="rounded-full h-8 px-3 text-sm font-semibold whitespace-nowrap"
-                    onClick={() => setActiveFilter('unread')}
-                >
-                    Unread
-                </Button>
-            </div>
+          <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 cursor-pointer hover:bg-secondary/80">
+              <Copy className="w-6 h-6 text-foreground" />
+              <span className="font-bold flex-grow">Respond to offers</span>
+              <div className="flex items-center gap-1.5">
+                  <div className="w-2 h-2 bg-destructive rounded-full"></div>
+                  <span className="text-destructive font-semibold text-sm">2 to action</span>
+              </div>
+              <ChevronRight className="w-5 h-5 text-muted-foreground" />
+          </div>
         </div>
 
       <ul>

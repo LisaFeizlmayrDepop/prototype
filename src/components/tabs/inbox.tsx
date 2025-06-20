@@ -111,6 +111,8 @@ const messages: Message[] = [
 ];
 
 const MessageItem = ({ msg }: { msg: Message }) => {
+    const router = useRouter();
+
     const renderContent = () => {
         switch (msg.type) {
             case 'buyer_offer':
@@ -128,7 +130,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     };
 
     return (
-        <li className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors border-b">
+        <li onClick={() => router.push(`/chat/${msg.id}`)} className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors border-b">
             <Avatar className="h-12 w-12 border flex-shrink-0">
                 <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
                 <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>

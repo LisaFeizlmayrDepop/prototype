@@ -32,6 +32,14 @@ const chats = {
             originalPrice: '$20',
             progress: 80,
         },
+        receipt: {
+            orderNumber: '12345-67890',
+            purchaseDate: 'May 14, 2025',
+            paymentMethod: '**** **** **** 1234',
+            subtotal: '$15.00',
+            shipping: '$3.00',
+            total: '$18.00'
+        },
         messages: [
             { type: 'date', content: 'May 12 2025' },
             { type: 'self', content: 'Hey, I am usually a US 8 do you think it will fit?' },
@@ -231,9 +239,59 @@ const ChatPage = () => {
                                             <Progress value={(chatData.item as any).progress} className="mt-2 h-2" />
                                         </div>
                                     </div>
-                                    <Button asChild className="w-full mt-3 font-bold bg-muted-foreground text-background hover:bg-muted-foreground/90">
-                                        <Link href="https://www.evri.com/track-a-parcel" target="_blank" rel="noopener noreferrer">Track order</Link>
-                                    </Button>
+                                    <div className="grid grid-cols-2 gap-2 mt-3">
+                                        <Button asChild className="w-full font-bold bg-muted-foreground text-background hover:bg-muted-foreground/90">
+                                            <Link href="https://www.evri.com/track-a-parcel" target="_blank" rel="noopener noreferrer">Track order</Link>
+                                        </Button>
+                                        <Dialog>
+                                            <DialogTrigger asChild>
+                                                <Button variant="secondary" className="w-full font-bold">View receipt</Button>
+                                            </DialogTrigger>
+                                            <DialogContent className="sm:max-w-md">
+                                                <DialogHeader>
+                                                    <DialogTitle>Order Receipt</DialogTitle>
+                                                    <DialogDescription>
+                                                        A summary of your purchase from {chatData.username}.
+                                                    </DialogDescription>
+                                                </DialogHeader>
+                                                <div className="space-y-4 pt-4">
+                                                    <div className="flex items-center gap-4">
+                                                        <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0">
+                                                            <Shirt className="w-8 h-8 text-muted-foreground" />
+                                                        </div>
+                                                        <div>
+                                                            <p className="font-bold">{(chatData.item as any).name}</p>
+                                                            <p className="text-sm text-muted-foreground">Order #{(chatData.receipt as any).orderNumber}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div className="border-t pt-4 space-y-2 text-sm">
+                                                        <div className="flex justify-between">
+                                                            <span className="text-muted-foreground">Subtotal</span>
+                                                            <span>{(chatData.receipt as any).subtotal}</span>
+                                                        </div>
+                                                        <div className="flex justify-between">
+                                                            <span className="text-muted-foreground">Shipping</span>
+                                                            <span>{(chatData.receipt as any).shipping}</span>
+                                                        </div>
+                                                        <div className="flex justify-between font-bold text-base border-t pt-2 mt-2">
+                                                            <span>Total Paid</span>
+                                                            <span>{(chatData.receipt as any).total}</span>
+                                                        </div>
+                                                    </div>
+                                                    <div className="border-t pt-4 space-y-2 text-sm text-muted-foreground">
+                                                        <div className="flex justify-between">
+                                                            <span>Purchase date</span>
+                                                            <span>{(chatData.receipt as any).purchaseDate}</span>
+                                                        </div>
+                                                        <div className="flex justify-between">
+                                                            <span>Paid with</span>
+                                                            <span>{(chatData.receipt as any).paymentMethod}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </DialogContent>
+                                        </Dialog>
+                                    </div>
                                 </>
                              ) : (
                                 <>

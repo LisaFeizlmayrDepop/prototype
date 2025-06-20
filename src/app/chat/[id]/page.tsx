@@ -4,94 +4,123 @@ import { useRouter, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ChevronLeft, Send, Eye, Shirt } from 'lucide-react';
-import { Progress } from '@/components/ui/progress';
+import { ChevronLeft, MoreHorizontal, ShieldCheck, ArrowRight } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { Separator } from '@/components/ui/separator';
+
+const chats = {
+    '1': { // Seller offer
+        username: 'VintageHats',
+        userAvatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=V',
+        userAvatarHint: 'V logo',
+        item: {
+            image: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=100&h=100&fit=crop',
+            imageHint: 'fedora hat',
+            name: 'This is an item description',
+            description: 'UK L - £20',
+            offerPrice: '£18'
+        },
+        messages: [
+            { type: 'date', content: 'June 1 2024' },
+            { type: 'user', content: 'I see you liked this hat. I can do £18 for you.', time: '10:30' },
+        ]
+    },
+    '2': { // Buyer offer
+        username: 'FashionFan',
+        userAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman smiling',
+        item: {
+            image: 'https://images.unsplash.com/photo-1598554747476-8f42a715aaa4?w=100&h=100&fit=crop',
+            imageHint: 'black coat',
+            name: 'This is an item description',
+            description: 'UK M - £60',
+            offerPrice: '£50'
+        },
+        messages: [
+            { type: 'date', content: 'June 1 2024' },
+            { type: 'user', content: 'Would you take £50 for this coat?', time: '11:00' },
+        ]
+    },
+    '3': { // Depop message
+        username: 'Depop',
+        userAvatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D',
+        userAvatarHint: 'Depop logo D',
+        item: null,
+        messages: [
+            { type: 'date', content: 'June 1 2024' },
+            { type: 'user', content: 'Important update: Our selling fees are changing.', time: '12:00' },
+        ]
+    },
+    '4': { // DenimDude message
+        username: 'DenimDude',
+        userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop',
+        userAvatarHint: 'man profile',
+        item: {
+            image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
+            imageHint: 'denim jeans',
+            name: 'This is an item description',
+            description: 'UK L - £40',
+            offerPrice: '£35'
+        },
+        messages: [
+            { type: 'date', content: 'June 1 2024' },
+            { type: 'user', content: 'Hello, what are the waist measurements for this?', time: '08:58' },
+            { type: 'self', content: '32" waist', time: '08:58' },
+        ]
+    }
+};
+
+type ChatId = keyof typeof chats;
+
+const MessageBubble = ({ message, chatData }: { message: any; chatData: any; }) => {
+    switch (message.type) {
+        case 'user':
+            return (
+                 <div className="flex items-start gap-2.5 my-2">
+                    <Avatar className="h-8 w-8 border">
+                        <AvatarImage src={chatData.userAvatar} data-ai-hint={chatData.userAvatarHint} />
+                        <AvatarFallback>{chatData.username.substring(0,1).toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                    <div className="grid">
+                        <div className="bg-muted p-3 rounded-r-lg rounded-t-lg max-w-[220px] sm:max-w-xs">
+                            <p className="text-sm">{message.content}</p>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-1 justify-self-start">{message.time}</p>
+                    </div>
+                </div>
+            );
+        case 'self':
+            return (
+                <div className="flex justify-end my-2">
+                    <div className="grid">
+                        <div className="bg-primary text-primary-foreground p-3 rounded-l-lg rounded-t-lg max-w-[220px] sm:max-w-xs">
+                            <p className="text-sm">{message.content}</p>
+                        </div>
+                         <p className="text-xs text-muted-foreground mt-1 justify-self-end">{message.time}</p>
+                    </div>
+                </div>
+            );
+        case 'date':
+            return (
+                <div className="text-center text-xs text-muted-foreground my-4">
+                    {message.content}
+                </div>
+            );
+        default:
+            return null;
+    }
+};
 
 const ChatPage = () => {
     const router = useRouter();
     const params = useParams();
-    const chatId = params.id;
+    const chatId = params.id as ChatId;
 
-    // Mock data for the chat. In a real app, you'd fetch this based on chatId.
-    const chatData = {
-        username: 'neemzpop',
-        userAvatar: 'https://images.unsplash.com/photo-1537815749002-de6a533c64db?w=40&h=40&fit=crop',
-        userAvatarHint: 'pug dog',
-        item: {
-            name: 'Branded T-shirt',
-            price: '$15',
-            originalPrice: '$20',
-            status: 'Order in transit',
-            progress: 60,
-        },
-        messages: [
-            { type: 'date', content: 'May 12 2025' },
-            { type: 'user', content: 'Hey, I am usually a US 8 do you think it will fit?' },
-            { type: 'self_offer', content: '$15 $20', subContent: 'Offer accepted' },
-            { type: 'date', content: 'May 13 2025' },
-            { type: 'user', content: 'Yes, it runs big so shall be fine.' },
-            { type: 'date', content: 'May 14 2025' },
-            { type: 'system', title: 'You bought this item', content: "The seller has received your order. Most sellers ship within 3 days. We'll keep you posted with updates at the top of this chat." },
-            { type: 'date', content: 'May 17 2025' },
-            { type: 'system', title: 'Your order has shipped', content: "It's on the way! You can track its progress from the card at the top of this chat." },
-        ]
-    };
-
-    const MessageBubble = ({ message, index }: { message: any; index: number }) => {
-        switch (message.type) {
-            case 'user':
-                return (
-                    <div className="flex items-start gap-2.5 my-2">
-                        <Avatar className="h-8 w-8 border">
-                            <AvatarImage src={chatData.userAvatar} data-ai-hint={chatData.userAvatarHint} />
-                            <AvatarFallback>{chatData.username.substring(0,1).toUpperCase()}</AvatarFallback>
-                        </Avatar>
-                        <div className="bg-muted p-3 rounded-r-lg rounded-b-lg max-w-[75%]">
-                            <p className="text-sm">{message.content}</p>
-                        </div>
-                    </div>
-                );
-            case 'self_offer':
-                return (
-                    <div className="flex justify-end my-2">
-                        <div className="bg-muted p-3 rounded-l-lg rounded-b-lg max-w-[75%] text-right">
-                            <p className="text-sm"><span className="font-bold">{message.content.split(' ')[0]}</span> <span className="line-through text-muted-foreground">{message.content.split(' ')[1]}</span></p>
-                            <p className="text-sm font-semibold">{message.subContent}</p>
-                        </div>
-                    </div>
-                );
-            case 'system':
-                const isLastSystemMessage = !chatData.messages.slice(index + 1).some(m => m.type === 'system' || m.type === 'date');
-                return (
-                    <>
-                        <div className="flex items-start gap-4 py-4">
-                            <Eye className="w-5 h-5 text-muted-foreground mt-1 flex-shrink-0"/>
-                            <div className="text-left flex-1">
-                                <p className="text-xs text-muted-foreground">Only visible to you</p>
-                                <p className="font-bold text-sm">{message.title}</p>
-                                <p className="text-sm text-muted-foreground">{message.content}</p>
-                            </div>
-                        </div>
-                        {!isLastSystemMessage && <Separator />}
-                    </>
-                );
-            case 'date':
-                return (
-                    <div className="text-center text-xs text-muted-foreground my-4">
-                        {message.content}
-                    </div>
-                );
-            default:
-                return null;
-        }
-    };
+    const chatData = chats[chatId] || chats['4']; // Fallback to a default chat
 
     return (
          <div className="bg-muted flex justify-center items-center min-h-screen">
             <div className="w-full max-w-sm h-[844px] max-h-[844px] bg-background shadow-2xl rounded-3xl overflow-hidden flex flex-col relative animate-fade-in">
-                <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-4 flex items-center gap-4 border-b">
+                <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-between border-b">
                     <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.push('/?tab=inbox')}>
                         <ChevronLeft className="w-6 h-6" />
                     </Button>
@@ -100,36 +129,45 @@ const ChatPage = () => {
                            <AvatarImage src={chatData.userAvatar} data-ai-hint={chatData.userAvatarHint} />
                            <AvatarFallback>{chatData.username.substring(0,1).toUpperCase()}</AvatarFallback>
                         </Avatar>
-                        <h1 className="text-lg font-bold">{chatData.username}</h1>
+                        <h1 className="text-base font-bold">{chatData.username}</h1>
                     </div>
+                    <Button variant="ghost" size="icon" className="h-9 w-9">
+                        <MoreHorizontal className="w-6 h-6" />
+                    </Button>
                 </header>
-
-                <div className="p-4 border-b">
-                     <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0">
-                           <Shirt className="w-8 h-8 text-muted-foreground" />
-                        </div>
-                        <div className="flex-grow">
-                            <div className="flex justify-between items-baseline">
-                                <p className="font-bold">{chatData.item.name}</p>
-                                <p className="text-sm"><span className="font-bold">{chatData.item.price}</span> <span className="line-through text-muted-foreground">{chatData.item.originalPrice}</span></p>
+                
+                <div className="flex-1 overflow-y-auto px-4 pt-4 scrollbar-hide">
+                    {chatData.item && (
+                         <div className="bg-muted/50 rounded-lg p-3 mb-4">
+                             <div className="flex items-center gap-3">
+                                <div className="w-16 h-16 bg-muted rounded-md overflow-hidden flex-shrink-0">
+                                   <Image src={chatData.item.image} data-ai-hint={chatData.item.imageHint} alt={chatData.item.name} width={64} height={64} className="object-cover"/>
+                                </div>
+                                <div className="flex-grow">
+                                    <p className="text-sm font-medium">{chatData.item.name}</p>
+                                    <p className="text-sm text-muted-foreground">{chatData.item.description}</p>
+                                </div>
                             </div>
-                            <p className="text-sm text-blue-500 font-semibold">{chatData.item.status}</p>
-                            <Progress value={chatData.item.progress} className="h-1 mt-2" />
+                            <Button className="w-full mt-3 font-bold" variant="outline">Offer {chatData.item.offerPrice}</Button>
                         </div>
-                    </div>
-                    <Button className="w-full mt-4 bg-foreground hover:bg-foreground/90 text-background font-bold">Track order</Button>
-                </div>
+                    )}
 
-                <div className="flex-1 overflow-y-auto p-4 space-y-2 scrollbar-hide">
-                    {chatData.messages.map((msg, index) => <MessageBubble key={index} message={msg} index={index}/>)}
+                    <div className="bg-muted/50 rounded-lg p-3 mb-4 text-center">
+                        <div className="flex justify-center items-center gap-2">
+                            <ShieldCheck className="w-4 h-4 text-muted-foreground"/>
+                            <p className="font-bold text-sm">Keep it on Depop</p>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-1">Never share personal info like your email or phone number. To stay protected, don&apos;t follow links to buy or sell outside the app. <a href="#" className="underline">Learn more</a></p>
+                    </div>
+
+                    {chatData.messages.map((msg, index) => <MessageBubble key={index} message={msg} chatData={chatData}/>)}
                 </div>
 
                 <footer className="p-4 border-t bg-background">
                     <div className="relative">
-                        <Input placeholder="Write a private message" className="rounded-full pr-12 bg-muted border-none h-11" />
-                        <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-9 w-9 text-foreground">
-                            <Send className="w-5 h-5 -rotate-45" />
+                        <Input placeholder="Write a private message" className="rounded-md pr-12 h-11 border-input" />
+                         <Button variant="ghost" size="icon" className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 text-background bg-muted-foreground hover:bg-muted-foreground/90 rounded-full">
+                            <ArrowRight className="w-5 h-5" />
                         </Button>
                     </div>
                 </footer>

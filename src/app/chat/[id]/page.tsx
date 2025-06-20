@@ -21,19 +21,35 @@ import { Progress } from "@/components/ui/progress";
 const chats = {
     '1': {
         username: 'username',
-        userAvatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=U',
-        userAvatarHint: 'U logo',
+        userAvatar: 'https://placehold.co/40x40/d1d5db/1f2937.png',
+        userAvatarHint: 'person icon',
+        purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=100&h=100&fit=crop',
-            imageHint: 'fedora hat',
-            name: 'This is an item description',
-            description: 'UK M - £25',
-            offerPrice: '£18'
+            image: null, // Shows Shirt icon
+            name: 'Branded T-shirt',
+            status: 'Order in transit',
+            price: '$15',
+            originalPrice: '$20',
+            progress: 80,
         },
         messages: [
-            { type: 'date', content: 'June 1 2024' },
-            { type: 'user', content: 'Hi, would you accept £18 for this hat?', time: '09:30' },
-            { type: 'self', content: 'Yes, I can do that. I have sent you an offer.', time: '09:31' },
+            { type: 'date', content: 'May 12 2025' },
+            { type: 'self', content: 'Hey, I am usually a US 8 do you think it will fit?' },
+            { type: 'accepted_offer', content: 'Offer accepted', price: '$15', originalPrice: '$20' },
+            { type: 'date', content: 'May 13 2025' },
+            { type: 'user', content: 'Yes, it runs big so shall be fine.' },
+            { type: 'date', content: 'May 14 2025' },
+            {
+                type: 'system_visibility',
+                title: 'You bought this item',
+                content: "The seller has received your order. Most sellers ship within 3 days. We'll keep you posted with updates at the top of this chat."
+            },
+            { type: 'date', content: 'May 17 2025' },
+            {
+                type: 'system_visibility',
+                title: 'Your order has shipped',
+                content: "It's on the way! You can track its progress from the card at the top of this chat."
+            },
         ]
     },
     '2': { // Buyer offer
@@ -215,7 +231,7 @@ const ChatPage = () => {
                                             <Progress value={(chatData.item as any).progress} className="mt-2 h-2" />
                                         </div>
                                     </div>
-                                    <Button className="w-full mt-3 font-bold" variant="secondary">Track order</Button>
+                                    <Button className="w-full mt-3 font-bold bg-muted-foreground text-background hover:bg-muted-foreground/90">Track order</Button>
                                 </>
                              ) : (
                                 <>

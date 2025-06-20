@@ -1,7 +1,7 @@
 "use client";
 
 import type { Dispatch, SetStateAction } from 'react';
-import { Home, Compass, PlusSquare, Inbox, User } from 'lucide-react';
+import { Home, Search, PlusSquare, Mail, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
@@ -13,9 +13,9 @@ interface BottomNavProps {
 
 const navItems = [
   { id: 'home', label: 'Home', icon: Home },
-  { id: 'discover', label: 'Discover', icon: Compass },
+  { id: 'discover', label: 'Discover', icon: Search },
   { id: 'sell', label: 'Sell', icon: PlusSquare },
-  { id: 'inbox', label: 'Inbox', icon: Inbox },
+  { id: 'inbox', label: 'Inbox', icon: Mail },
   { id: 'profile', label: 'My Depop', icon: User },
 ] as const;
 
@@ -29,11 +29,16 @@ export default function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
           <button
             key={item.id}
             onClick={() => setActiveTab(item.id)}
-            className="flex flex-col items-center justify-center gap-1 text-neutral-500 focus:outline-none focus:text-primary"
+            className="flex flex-col items-center justify-center gap-1 text-neutral-500 focus:outline-none"
             aria-current={isActive ? 'page' : undefined}
           >
-            <item.icon className={cn("h-6 w-6 transition-colors", isActive ? "text-primary" : "text-neutral-500")} />
-            <span className={cn("text-xs transition-colors", isActive ? "text-primary font-bold" : "text-neutral-500")}>{item.label}</span>
+            <div className="relative">
+              <item.icon className={cn("h-6 w-6 transition-colors", isActive ? "text-foreground" : "text-neutral-500")} />
+              {item.id === 'inbox' && (
+                <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-primary ring-1 ring-background" />
+              )}
+            </div>
+            <span className={cn("text-xs transition-colors", isActive ? "text-foreground font-bold" : "text-neutral-500")}>{item.label}</span>
           </button>
         );
       })}

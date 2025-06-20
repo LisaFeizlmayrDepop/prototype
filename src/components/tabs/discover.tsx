@@ -1,46 +1,86 @@
 import Image from 'next/image';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Search, Heart, ShoppingBag, ChevronRight } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
-const discoverItems = [
-  { id: 1, src: 'https://placehold.co/400x500', hint: 'vintage jacket', price: '$75', size: 'M' },
-  { id: 2, src: 'https://placehold.co/400x500', hint: 'streetwear hoodie', price: '$90', size: 'L' },
-  { id: 3, src: 'https://placehold.co/400x500', hint: 'designer jeans', price: '$120', size: '32' },
-  { id: 4, src: 'https://placehold.co/400x500', hint: 'y2k top', price: '$45', size: 'S' },
-  { id: 5, src: 'https://placehold.co/400x500', hint: 'sneakers shoes', price: '$150', size: '10' },
-  { id: 6, src: 'https://placehold.co/400x500', hint: 'graphic tee', price: '$30', size: 'M' },
-];
+const categories = ["Men", "Women", "Kids", "Everything else"];
 
 export default function DiscoverTab() {
   return (
-    <div className="p-4 animate-fade-in">
-      <header className="pt-4 pb-6">
-        <h1 className="text-2xl font-bold font-headline">Discover</h1>
-        <p className="text-muted-foreground">New items and trends picked for you.</p>
+    <div className="animate-fade-in">
+      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-3 border-b">
+        <div className="flex items-center gap-3">
+          <div className="relative flex-grow">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input placeholder="Search for anything" className="pl-10 bg-muted border-none rounded-lg text-base h-10" />
+          </div>
+          <button className="focus:outline-none p-1">
+            <Heart className="h-6 w-6 text-foreground" />
+          </button>
+          <button className="focus:outline-none p-1">
+            <ShoppingBag className="h-6 w-6 text-foreground" />
+          </button>
+        </div>
       </header>
-      <div className="grid grid-cols-2 gap-4">
-        {discoverItems.map((item) => (
-          <Card key={item.id} className="overflow-hidden border-none shadow-none">
-            <CardContent className="p-0">
-              <div className="aspect-[4/5] relative">
-                <Image
-                  src={item.src}
-                  alt={item.hint}
-                  data-ai-hint={item.hint}
-                  fill
-                  className="object-cover rounded-lg"
-                />
-              </div>
-              <div className="pt-2">
-                <div className="flex justify-between items-center">
-                    <p className="font-bold">{item.price}</p>
-                    <Badge variant="secondary">Size {item.size}</Badge>
+
+      <main className="pb-4">
+        <div className="p-4">
+          <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden group cursor-pointer">
+            <Image
+              src="https://placehold.co/600x450"
+              alt="Festival accessories"
+              data-ai-hint="festival accessories"
+              fill
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div className="absolute bottom-4 left-4 text-white">
+              <h2 className="text-2xl font-bold">Festival accessories</h2>
+              <p className="text-sm">Tap to shop</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="py-2">
+          <h3 className="text-lg font-bold px-4 mb-2">Shop by category</h3>
+          <div>
+            {categories.map((category, index) => (
+              <div key={category} className="cursor-pointer hover:bg-accent active:bg-neutral-100">
+                <div className="flex items-center justify-between py-3 px-4">
+                  <span className="text-base">{category}</span>
+                  <ChevronRight className="h-5 w-5 text-muted-foreground" />
                 </div>
+                {index < categories.length - 1 && <Separator className="ml-4" />}
               </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="p-4 space-y-4">
+          <div className="relative aspect-video w-full rounded-lg overflow-hidden group cursor-pointer">
+            <Image
+              src="https://placehold.co/600x338"
+              alt="Deals"
+              data-ai-hint="man smiling"
+              fill
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+            <div className="absolute bottom-4 left-4 text-white">
+              <h2 className="text-2xl font-bold">Deals</h2>
+            </div>
+          </div>
+          <div className="relative aspect-video w-full rounded-lg overflow-hidden group cursor-pointer">
+            <Image
+              src="https://placehold.co/600x338"
+              alt="Summer styles"
+              data-ai-hint="woman sunglasses"
+              fill
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </main>
     </div>
   );
 }

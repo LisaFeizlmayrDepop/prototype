@@ -61,7 +61,7 @@ const chats = {
         ]
     },
     '2': { // Buyer offer
-        username: 'FashionFan',
+        username: 'buyer',
         userAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop',
         userAvatarHint: 'woman smiling',
         sold: true,
@@ -76,7 +76,7 @@ const chats = {
             { type: 'date', content: 'June 1 2024' },
             { type: 'user', content: 'Would you take £50 for this coat?', time: '11:00' },
             { type: 'self', content: 'Yes, I can accept £50.', time: '11:01' },
-            { type: 'system', content: 'You sold this item to FashionFan for £50', time: '11:02' },
+            { type: 'system', content: 'You sold this item to buyer for £50', time: '11:02' },
             {
                 type: 'system_visibility',
                 title: 'Ship within 10 days',

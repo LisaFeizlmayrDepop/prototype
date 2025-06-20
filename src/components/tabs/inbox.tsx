@@ -41,7 +41,7 @@ const messages: Message[] = [
     {
         id: 2,
         type: 'buyer_offer',
-        user: { name: 'FashionFan', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
+        user: { name: 'buyer', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
         text: '',
         price: '£50',
         time: '20m ago',

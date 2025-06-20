@@ -240,9 +240,6 @@ const ChatPage = () => {
                                         </div>
                                     </div>
                                     <div className="grid grid-cols-2 gap-2 mt-3">
-                                        <Button asChild className="w-full font-bold bg-muted-foreground text-background hover:bg-muted-foreground/90">
-                                            <Link href="https://www.evri.com/track-a-parcel" target="_blank" rel="noopener noreferrer">Track order</Link>
-                                        </Button>
                                         <Dialog>
                                             <DialogTrigger asChild>
                                                 <Button variant="secondary" className="w-full font-bold">View receipt</Button>
@@ -291,6 +288,9 @@ const ChatPage = () => {
                                                 </div>
                                             </DialogContent>
                                         </Dialog>
+                                        <Button asChild className="w-full font-bold bg-foreground text-background hover:bg-foreground/90">
+                                            <Link href="https://www.evri.com/track-a-parcel" target="_blank" rel="noopener noreferrer">Track order</Link>
+                                        </Button>
                                     </div>
                                 </>
                              ) : (

@@ -148,7 +148,6 @@ const ChatPage = () => {
                     </div>
                     {chatData.sold ? (
                         <div className="flex items-center gap-2">
-                            <Button variant="outline" size="sm" className="h-8 px-3 text-xs font-semibold">View shipping instructions</Button>
                             <Button size="sm" className="h-8 px-3 text-xs font-semibold">Ship now</Button>
                         </div>
                     ) : (

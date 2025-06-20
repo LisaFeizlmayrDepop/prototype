@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
-import { Plus, Menu, SlidersHorizontal, Eye, Star, CheckCircle, Tag, ChevronRight } from 'lucide-react';
+import { Plus, Menu, SlidersHorizontal, Eye, Star, CheckCircle, Tag, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -20,17 +20,22 @@ const listings = [
     { id: 8, src: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&h=500&fit=crop", hint: "black hoodie", views: 510 },
 ];
 
-function ShopPageContent() {
+function ShopPageContent({ onBack }: { onBack: () => void }) {
     return (
         <div className="animate-fade-in bg-background">
-            <header className="p-4 flex justify-between items-center">
-                <div className="flex items-center gap-2">
-                    <h1 className="text-xl font-bold">hipsterhut</h1>
-                    <CheckCircle className="w-6 h-6 text-blue-500 fill-blue-500 text-white" />
+            <header className="relative p-4 flex items-center justify-center border-b">
+                <div className="absolute left-2">
+                    <Button variant="ghost" size="icon" className="h-9 w-9" onClick={onBack}>
+                        <ChevronLeft className="w-6 h-6" />
+                    </Button>
                 </div>
                 <div className="flex items-center gap-2">
-                    <Button variant="ghost" size="icon"><Plus className="w-7 h-7" /></Button>
-                    <Button variant="ghost" size="icon"><Menu className="w-7 h-7" /></Button>
+                    <h1 className="text-xl font-bold">hipsterhut</h1>
+                    <CheckCircle className="w-5 h-5 text-blue-500 fill-blue-500 text-white" />
+                </div>
+                <div className="absolute right-2 flex items-center gap-1">
+                    <Button variant="ghost" size="icon" className="h-9 w-9"><Plus className="w-5 h-5" /></Button>
+                    <Button variant="ghost" size="icon" className="h-9 w-9"><Menu className="w-5 h-5" /></Button>
                 </div>
             </header>
 
@@ -138,7 +143,7 @@ export default function ShopRoute() {
         <div className="bg-muted flex justify-center items-center min-h-screen">
             <div className="w-full max-w-sm h-[844px] max-h-[844px] bg-background shadow-2xl rounded-3xl overflow-hidden flex flex-col relative">
                 <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
-                    <ShopPageContent />
+                    <ShopPageContent onBack={() => router.back()} />
                 </div>
                 <BottomNav activeTab="profile" setActiveTab={handleTabChange} />
             </div>

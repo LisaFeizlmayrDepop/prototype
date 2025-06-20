@@ -110,6 +110,22 @@ const chats = {
             { type: 'user', content: 'Hello, what are the waist measurements for this?', time: '08:58' },
             { type: 'self', content: '32" waist', time: '08:58' },
         ]
+    },
+    '5': {
+        username: 'molly mae',
+        userAvatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman model',
+        item: {
+            image: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop',
+            imageHint: 'white dress',
+            name: 'White Summer Dress',
+            description: 'UK S - £25',
+            offerPrice: '£20'
+        },
+        messages: [
+            { type: 'date', content: 'June 2 2024' },
+            { type: 'self', content: 'Hi! Is this dress still available?', time: '10:00' },
+        ]
     }
 };
 

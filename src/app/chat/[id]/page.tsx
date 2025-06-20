@@ -174,6 +174,139 @@ const chats = {
             { type: 'date', content: 'June 2 2024' },
             { type: 'user', content: 'What are the measurements?', time: '12:00' },
         ]
+    },
+    '9': {
+        username: 'seller2',
+        userAvatar: 'https://placehold.co/40x40/1d4ed8/FFFFFF.png?text=S',
+        userAvatarHint: 'S logo',
+        purchased: true,
+        item: {
+            image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=64&h=64&fit=crop',
+            imageHint: 'streetwear outfit',
+            name: 'Streetwear Outfit',
+            status: 'Order delivered',
+            price: '$25',
+            originalPrice: '$30',
+            progress: 100,
+        },
+        receipt: {
+            orderNumber: '23456-78901',
+            purchaseDate: 'June 10, 2024',
+            paymentMethod: '**** **** **** 5678',
+            subtotal: '$25.00',
+            shipping: '$5.00',
+            total: '$30.00'
+        },
+        messages: [
+            { type: 'date', content: 'June 9 2024' },
+            { type: 'self', content: 'Is this still available?' },
+            { type: 'accepted_offer', content: 'Offer accepted', price: '$25', originalPrice: '$30' },
+            {
+                type: 'system_visibility',
+                title: 'You bought this item',
+                content: "The seller has received your order."
+            },
+        ]
+    },
+    '10': {
+        username: 'seller3',
+        userAvatar: 'https://placehold.co/40x40/b91c1c/FFFFFF.png?text=S',
+        userAvatarHint: 'S logo',
+        purchased: true,
+        item: {
+            image: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=64&h=64&fit=crop',
+            imageHint: 'beige coat',
+            name: 'Beige Coat',
+            status: 'Awaiting shipment',
+            price: '$42',
+            originalPrice: '$50',
+            progress: 20,
+        },
+        receipt: {
+            orderNumber: '34567-89012',
+            purchaseDate: 'June 11, 2024',
+            paymentMethod: '**** **** **** 9012',
+            subtotal: '$42.00',
+            shipping: '$5.00',
+            total: '$47.00'
+        },
+        messages: [
+            { type: 'date', content: 'June 11 2024' },
+            { type: 'accepted_offer', content: 'Offer accepted', price: '$42', originalPrice: '$50' },
+            {
+                type: 'system_visibility',
+                title: 'You bought this item',
+                content: "The seller has received your order. Most sellers ship within 3 days. We'll keep you posted with updates at the top of this chat."
+            },
+        ]
+    },
+    '11': {
+        username: 'seller4',
+        userAvatar: 'https://placehold.co/40x40/047857/FFFFFF.png?text=S',
+        userAvatarHint: 'S logo',
+        purchased: true,
+        item: {
+            image: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=64&h=64&fit=crop',
+            imageHint: 'striped shirt',
+            name: 'Striped Shirt',
+            status: 'Order in transit',
+            price: '$15',
+            originalPrice: '$20',
+            progress: 75,
+        },
+        receipt: {
+            orderNumber: '45678-90123',
+            purchaseDate: 'June 12, 2024',
+            paymentMethod: '**** **** **** 3456',
+            subtotal: '$15.00',
+            shipping: '$3.00',
+            total: '$18.00'
+        },
+        messages: [
+            { type: 'date', content: 'June 12 2024' },
+            {
+                type: 'system_visibility',
+                title: 'You bought this item',
+                content: "The seller has received your order."
+            },
+            { type: 'date', content: 'June 13 2024' },
+            {
+                type: 'system_visibility',
+                title: 'Your order has shipped',
+                content: "It's on the way! You can track its progress from the card at the top of this chat."
+            },
+        ]
+    },
+    '12': {
+        username: 'seller5',
+        userAvatar: 'https://placehold.co/40x40/be123c/FFFFFF.png?text=S',
+        userAvatarHint: 'S logo',
+        purchased: true,
+        item: {
+            image: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=64&h=64&fit=crop',
+            imageHint: 'handbag',
+            name: 'Designer Handbag',
+            status: 'Order delivered',
+            price: '$90',
+            originalPrice: '$120',
+            progress: 100,
+        },
+        receipt: {
+            orderNumber: '56789-01234',
+            purchaseDate: 'June 14, 2024',
+            paymentMethod: '**** **** **** 7890',
+            subtotal: '$90.00',
+            shipping: '$10.00',
+            total: '$100.00'
+        },
+        messages: [
+            { type: 'date', content: 'June 14 2024' },
+            {
+                type: 'system_visibility',
+                title: 'You bought this item',
+                content: "The seller has received your order."
+            },
+        ]
     }
 };
 

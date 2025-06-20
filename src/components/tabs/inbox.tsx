@@ -106,6 +106,50 @@ const messages: Message[] = [
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=64&h=64&fit=crop',
         itemImageHint: 'blue jeans'
+    },
+    {
+        id: 9,
+        type: 'bought',
+        user: { name: 'seller2', avatar: 'https://placehold.co/40x40/1d4ed8/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        text: 'You bought this item for £25',
+        price: '£25',
+        time: '1d ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=64&h=64&fit=crop',
+        itemImageHint: 'streetwear outfit'
+    },
+    {
+        id: 10,
+        type: 'bought',
+        user: { name: 'seller3', avatar: 'https://placehold.co/40x40/b91c1c/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        text: 'You bought this item for £42',
+        price: '£42',
+        time: '2d ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=64&h=64&fit=crop',
+        itemImageHint: 'beige coat'
+    },
+    {
+        id: 11,
+        type: 'bought',
+        user: { name: 'seller4', avatar: 'https://placehold.co/40x40/047857/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        text: 'You bought this item for £15',
+        price: '£15',
+        time: '2d ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=64&h=64&fit=crop',
+        itemImageHint: 'striped shirt'
+    },
+    {
+        id: 12,
+        type: 'bought',
+        user: { name: 'seller5', avatar: 'https://placehold.co/40x40/be123c/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        text: 'You bought this item for £90',
+        price: '£90',
+        time: '3d ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=64&h=64&fit=crop',
+        itemImageHint: 'handbag'
     }
 ];
 

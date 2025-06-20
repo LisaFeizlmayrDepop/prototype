@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ChevronLeft, MoreHorizontal, ShieldCheck, ArrowRight, ShoppingBag } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import Link from 'next/link';
 
 const chats = {
     '1': { // Seller offer
@@ -170,7 +171,11 @@ const ChatPage = () => {
                             </div>
                             {chatData.sold ? (
                                 <div className="grid grid-cols-2 gap-2 mt-3">
-                                    <Button variant="secondary" size="sm" className="font-bold whitespace-normal h-auto">View shipping instructions</Button>
+                                    <Button variant="secondary" size="sm" className="font-bold whitespace-normal h-auto" asChild>
+                                        <Link href="https://depophelp.zendesk.com/hc/en-gb/articles/16523025929617-How-to-ship-UK" target="_blank" rel="noopener noreferrer">
+                                            View shipping instructions
+                                        </Link>
+                                    </Button>
                                     <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">Ship now</Button>
                                 </div>
                              ) : (

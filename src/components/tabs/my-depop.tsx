@@ -1,145 +1,275 @@
-import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { Plus, Menu, Star, ChevronRight, SlidersHorizontal, Eye, Upload, Tag } from 'lucide-react';
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
+import { cn } from "@/lib/utils";
+import {
+  ArrowDown,
+  Bell,
+  Heart,
+  Info,
+  LifeBuoy,
+  Percent,
+  ReceiptText,
+  Settings,
+  Shirt,
+  Wallet,
+  X
+} from 'lucide-react';
+import Image from 'next/image';
+import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
 
-const userItems = [
-    { id: 1, src: 'https://placehold.co/400x400.png', hint: 'orange bandana', views: 141 },
-    { id: 2, src: 'https://placehold.co/400x400.png', hint: 'yankees bandana', views: 389 },
-    { id: 3, src: 'https://placehold.co/400x400.png', hint: 'super bowl t-shirt', views: 331 },
-    { id: 4, src: 'https://placehold.co/400x400.png', hint: 'hip hop t-shirt', views: 658 },
-    { id: 5, src: 'https://placehold.co/400x400.png', hint: 'snoopy t-shirt', views: 606 },
-    { id: 6, src: 'https://placehold.co/400x400.png', hint: 'deer t-shirt', views: 452 },
+const chartData = [
+  { day: "Mon", sales: 5 },
+  { day: "Tue", sales: 13 },
+  { day: "Wed", sales: 8 },
+  { day: "Thu", sales: 18 },
+  { day: "Fri", sales: 15 },
+  { day: "Sat", sales: 20 },
+  { day: "Sun", sales: 12 },
 ];
 
-function ItemGrid({ items }: { items: {id: number, src: string, hint: string, views: number}[] }) {
-    return (
-        <div className="grid grid-cols-2 gap-px bg-border">
-            {items.map((item) => (
-                <div key={item.id} className="relative group bg-background">
-                    <div className="aspect-square relative">
-                        <Image src={item.src} alt={item.hint} data-ai-hint={item.hint} fill className="object-cover" />
-                        <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1 pointer-events-none">
-                            <Eye className="w-3.5 h-3.5" />
-                            <span>{item.views}</span>
-                        </div>
-                    </div>
-                </div>
-            ))}
-        </div>
-    )
-}
+const chartConfig = {
+  sales: {
+    label: "Sales",
+    color: "hsl(var(--primary))",
+  },
+};
 
-const VerifiedIcon = () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="inline-block ml-1">
-        <circle cx="12" cy="12" r="11" fill="#4A90E2"/>
-        <path d="M7.5 12.5L10.5 15.5L16.5 9.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+const Section = ({ title, actionText = "See all", children }: { title: string, actionText?: string, children: React.ReactNode }) => (
+  <div className="space-y-3">
+    <div className="flex justify-between items-center px-4">
+      <h2 className="font-bold text-lg">{title}</h2>
+      <Button variant="link" className="text-sm p-0 h-auto">{actionText}</Button>
+    </div>
+    {children}
+  </div>
+);
+
+const HorizontalScroller = ({ children }: { children: React.ReactNode }) => (
+  <div className="flex overflow-x-auto gap-3 px-4 scrollbar-hide">
+    {children}
+  </div>
+);
+
+const ItemPlaceholder = () => (
+    <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center">
+        <Shirt className="w-8 h-8 text-muted-foreground" />
+    </div>
 )
-
 
 export default function MyDepopTab() {
   return (
-    <div className="animate-fade-in bg-background">
-        <header className="p-4">
-            <div className="flex justify-between items-center">
-                 <h1 className="text-xl font-bold flex items-center">
-                    hipsterhut
-                    <VerifiedIcon />
-                </h1>
-                 <div className="flex items-center gap-2">
-                    <Button variant="ghost" size="icon">
-                        <Plus className="w-6 h-6" />
-                    </Button>
-                    <Button variant="ghost" size="icon">
-                        <Menu className="w-6 h-6" />
-                    </Button>
-                 </div>
-            </div>
-        </header>
-
-        <nav className="border-b border-border">
-            <div className="flex justify-around items-center">
-                <Button variant="ghost" className="text-base font-bold text-foreground flex-1 rounded-none border-b-2 border-foreground h-12">Shop</Button>
-                <Button variant="ghost" className="text-base text-muted-foreground flex-1 rounded-none h-12 relative">
-                    Sold 
-                    <span className="absolute top-3.5 ml-12 bg-destructive text-destructive-foreground text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full">1</span>
-                </Button>
-                <Button variant="ghost" className="text-base text-muted-foreground flex-1 rounded-none h-12">Purchases</Button>
-                <Button variant="ghost" className="text-base text-muted-foreground flex-1 rounded-none h-12">Likes</Button>
-            </div>
-        </nav>
-
-        <div className="p-4">
-            <div className="flex items-center space-x-4">
-                <Avatar className="h-16 w-16">
-                    <AvatarImage src="https://placehold.co/64x64.png" data-ai-hint="store logo" alt="hipsterhut" />
-                    <AvatarFallback>HH</AvatarFallback>
-                </Avatar>
-                <div className="flex items-center justify-around w-full text-center">
-                    <div>
-                        <p className="font-bold text-lg">23k</p>
-                        <p className="text-sm text-muted-foreground">followers</p>
-                    </div>
-                    <div>
-                        <p className="font-bold text-lg">177</p>
-                        <p className="text-sm text-muted-foreground">following</p>
-                    </div>
-                    <div className="flex flex-col items-center">
-                        <div className="flex items-center gap-1">
-                            <p className="font-bold text-lg">5</p> 
-                            <Star className="w-4 h-4 fill-current" />
-                        </div>
-                        <p className="text-sm text-muted-foreground">1998 reviews</p>
-                    </div>
-                </div>
-            </div>
-            <div className="mt-4 space-y-2">
-                 <Badge variant="secondary" className="text-base py-1 px-3 font-normal">
-                    <Tag className="w-4 h-4 mr-2"/>
-                    4187 sold
-                 </Badge>
-                <p className="text-sm">Long Island Based Vintage Shop 🗽... <span className="font-bold">more</span></p>
-            </div>
+    <div className="animate-fade-in bg-background pb-24">
+      <header className="p-4 flex justify-between items-center">
+        <Button variant="ghost" size="icon">
+          <Settings className="w-6 h-6" />
+        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="icon">
+            <Heart className="w-6 h-6" />
+          </Button>
+          <Button variant="ghost" size="icon">
+            <Bell className="w-6 h-6" />
+          </Button>
         </div>
+      </header>
 
-        <div className="px-4 pb-4">
-             <Card className="shadow-md">
-                <CardContent className="p-3 flex items-center">
-                    <div className="flex-1">
-                        <p className="font-bold text-lg">$348<span className="font-medium"> earned</span></p>
-                        <p className="text-sm text-muted-foreground">Last 30 days</p>
+      <div className="px-4 pb-6">
+        <div className="flex items-center space-x-4">
+          <Avatar className="h-16 w-16">
+            <AvatarImage src="https://placehold.co/64x64.png" data-ai-hint="profile avatar" alt="ayla_vintage" />
+            <AvatarFallback>AV</AvatarFallback>
+          </Avatar>
+          <div>
+            <h1 className="text-xl font-bold">ayla_vintage</h1>
+            <p className="text-sm text-muted-foreground">200 active listings</p>
+            <div className="mt-1">
+                <span className="bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-full">Top seller</span>
+            </div>
+          </div>
+        </div>
+        <Button size="lg" className="w-full mt-4 h-11 text-base font-bold bg-foreground text-background hover:bg-foreground/90">View shop</Button>
+      </div>
+
+      <div className="px-4 pb-6 space-y-2">
+        <div className="grid grid-cols-3 gap-2">
+          <Button variant="outline" className="flex-col h-20"><ReceiptText className="w-6 h-6 mb-1"/> Sold</Button>
+          <Button variant="outline" className="flex-col h-20"><Percent className="w-6 h-6 mb-1"/> Purchases</Button>
+          <Button variant="outline" className="flex-col h-20"><Info className="w-6 h-6 mb-1"/> Offers</Button>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <Button variant="outline" className="flex-col h-20"><Wallet className="w-6 h-6 mb-1"/> Balance</Button>
+          <Button variant="outline" className="flex-col h-20"><LifeBuoy className="w-6 h-6 mb-1"/> Support</Button>
+        </div>
+      </div>
+      
+      <div className="space-y-8">
+        <Section title="Order issues to respond to">
+          <HorizontalScroller>
+            <Card className="w-64 flex-shrink-0">
+                <CardContent className="p-3 space-y-2">
+                    <p className="text-destructive text-xs font-bold">Respond in 8 hrs 32 min</p>
+                    <div className="flex items-center gap-3">
+                        <ItemPlaceholder />
+                        <div>
+                            <p className="font-bold text-sm">Branded T-shirt</p>
+                            <p className="text-xs text-muted-foreground">Item not as described</p>
+                        </div>
                     </div>
-                    <Separator orientation="vertical" className="h-10 mx-3"/>
-                     <div className="flex-1">
-                        <p className="font-bold text-lg">$36.6k<span className="font-medium"> potential revenue</span></p>
-                        <p className="text-sm text-muted-foreground">From 1527 active listings</p>
-                    </div>
-                    <ChevronRight className="w-6 h-6 text-muted-foreground" />
+                    <Button className="w-full bg-foreground text-background hover:bg-foreground/90">Respond now</Button>
                 </CardContent>
             </Card>
-        </div>
+             <Card className="w-64 flex-shrink-0">
+                <CardContent className="p-3 space-y-2">
+                    <p className="text-destructive text-xs font-bold">Respond in 1 day 4 hrs</p>
+                    <div className="flex items-center gap-3">
+                         <ItemPlaceholder />
+                        <div>
+                            <p className="font-bold text-sm">Vintage Jeans</p>
+                            <p className="text-xs text-muted-foreground">Not received</p>
+                        </div>
+                    </div>
+                    <Button className="w-full bg-foreground text-background hover:bg-foreground/90">Respond now</Button>
+                </CardContent>
+            </Card>
+          </HorizontalScroller>
+        </Section>
 
-        <div className="px-4 pb-4 flex justify-between items-center">
-            <h2 className="font-bold text-lg">Active (1527 listings)</h2>
-            <Button variant="outline" size="icon">
-                <SlidersHorizontal className="w-5 h-5"/>
-            </Button>
-        </div>
+        <Section title="Offers to review (3 offers)">
+           <HorizontalScroller>
+                <Card className="w-64 flex-shrink-0">
+                    <CardContent className="p-3 space-y-2">
+                        <div className="flex justify-between items-start">
+                             <p className="text-destructive text-xs font-bold">Expires in 23 hrs 48 min</p>
+                             <X className="w-4 h-4 text-muted-foreground cursor-pointer"/>
+                        </div>
+                        <div className="flex items-center gap-3">
+                           <ItemPlaceholder />
+                            <div>
+                                <p className="font-bold text-sm">Branded T-shirt</p>
+                                <p className="text-xs text-muted-foreground">$10 • L</p>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                            <Button variant="outline">Counter offer</Button>
+                            <Button className="bg-foreground text-background hover:bg-foreground/90">Accept</Button>
+                        </div>
+                    </CardContent>
+                </Card>
+                 <Card className="w-64 flex-shrink-0">
+                    <CardContent className="p-3 space-y-2">
+                        <div className="flex justify-between items-start">
+                             <p className="text-destructive text-xs font-bold">Expires in 1 day</p>
+                             <X className="w-4 h-4 text-muted-foreground cursor-pointer"/>
+                        </div>
+                        <div className="flex items-center gap-3">
+                           <ItemPlaceholder />
+                            <div>
+                                <p className="font-bold text-sm">Graphic Hoodie</p>
+                                <p className="text-xs text-muted-foreground">$25 • M</p>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                            <Button variant="outline">Counter offer</Button>
+                            <Button className="bg-foreground text-background hover:bg-foreground/90">Accept</Button>
+                        </div>
+                    </CardContent>
+                </Card>
+           </HorizontalScroller>
+        </Section>
 
-        <ItemGrid items={userItems} />
+        <Section title="Orders to ship (12 orders)">
+           <HorizontalScroller>
+                <Card className="w-64 flex-shrink-0">
+                    <CardContent className="p-3 space-y-2">
+                        <p className="text-destructive text-xs font-bold">Ship in 3 days</p>
+                        <div className="flex items-center gap-3">
+                            <ItemPlaceholder />
+                            <div>
+                                <p className="font-bold text-sm">Branded T-shirt</p>
+                                <p className="text-xs text-muted-foreground">$10 • L</p>
+                            </div>
+                        </div>
+                        <Button className="w-full bg-foreground text-background hover:bg-foreground/90">View Shipping label</Button>
+                    </CardContent>
+                </Card>
+                <Card className="w-64 flex-shrink-0">
+                    <CardContent className="p-3 space-y-2">
+                        <p className="text-destructive text-xs font-bold">Ship in 1 day</p>
+                        <div className="flex items-center gap-3">
+                            <ItemPlaceholder />
+                            <div>
+                                <p className="font-bold text-sm">Nike Sneakers</p>
+                                <p className="text-xs text-muted-foreground">$85 • 9.5</p>
+                            </div>
+                        </div>
+                        <Button className="w-full bg-foreground text-background hover:bg-foreground/90">View Shipping label</Button>
+                    </CardContent>
+                </Card>
+           </HorizontalScroller>
+        </Section>
         
-        <div className="sticky bottom-20 w-full p-4 bg-background/90 backdrop-blur-sm">
-             <div className="flex items-center gap-2">
-                <Button size="lg" className="w-full font-bold text-base h-12 bg-foreground text-background hover:bg-foreground/90">Bulk actions</Button>
-                <Button size="lg" variant="outline" className="h-12 w-16">
-                    <Upload className="w-6 h-6"/>
-                </Button>
+        <Section title="Stats">
+            <div className="px-4">
+                <Card>
+                    <CardContent className="p-4">
+                        <p className="text-sm font-semibold">Sales</p>
+                        <div className="flex items-baseline gap-2">
+                            <p className="text-2xl font-bold">10</p>
+                            <p className="text-sm text-muted-foreground flex items-center">
+                                <ArrowDown className="w-4 h-4 text-destructive mr-1"/>
+                                2% vs the last 7 days
+                            </p>
+                        </div>
+                         <div className="h-40 w-full mt-4">
+                            <ChartContainer config={chartConfig} className="h-full w-full">
+                                <LineChart data={chartData} margin={{ top: 5, right: 10, left: -20, bottom: -10 }}>
+                                    <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                                    <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} tick={{ fontSize: 12 }} />
+                                    <YAxis tickLine={false} axisLine={false} tickMargin={8} tick={{ fontSize: 12 }}/>
+                                    <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                                    <Line dataKey="sales" type="monotone" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
+                                </LineChart>
+                            </ChartContainer>
+                        </div>
+                    </CardContent>
+                </Card>
             </div>
-        </div>
+        </Section>
+
+        <Section title="Likes & Boards">
+            <div className="grid grid-cols-2 gap-4 px-4">
+                <Card>
+                    <CardContent className="p-3">
+                        <p className="font-bold mb-2">All likes</p>
+                        <div className="grid grid-cols-2 gap-2">
+                            <ItemPlaceholder />
+                            <ItemPlaceholder />
+                            <ItemPlaceholder />
+                            <ItemPlaceholder />
+                        </div>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardContent className="p-3">
+                         <p className="font-bold mb-2">My boards</p>
+                        <div className="grid grid-cols-2 gap-2">
+                            <ItemPlaceholder />
+                            <ItemPlaceholder />
+                            <ItemPlaceholder />
+                            <ItemPlaceholder />
+                        </div>
+                    </CardContent>
+                </Card>
+            </div>
+        </Section>
+
+      </div>
     </div>
   );
 }

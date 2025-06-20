@@ -147,9 +147,7 @@ const ChatPage = () => {
                         <h1 className="text-base font-bold">{chatData.username}</h1>
                     </div>
                     {chatData.sold ? (
-                        <div className="flex items-center gap-2">
-                            <Button size="sm" className="h-8 px-3 text-xs font-semibold">Ship now</Button>
-                        </div>
+                        <div className="h-9 w-9" />
                     ) : (
                         <Button variant="ghost" size="icon" className="h-9 w-9">
                             <MoreHorizontal className="w-6 h-6" />

@@ -307,6 +307,60 @@ const chats = {
                 content: "The seller has received your order."
             },
         ]
+    },
+    '13': {
+        username: '5evak',
+        userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop',
+        userAvatarHint: 'man profile picture',
+        offerReceived: true,
+        sold: false,
+        item: {
+            image: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
+            imageHint: 'plain t-shirt',
+            name: 'Vintage T-Shirt',
+            description: 'Original Price: $1,000.00',
+            offerPrice: '$820.00',
+        },
+        messages: [
+            { type: 'date', content: 'June 20 2024' },
+            { type: 'user', content: 'Hi, would you accept $820 for this?', time: '09:00' },
+        ]
+    },
+    '14': {
+        username: 'payne_ella136',
+        userAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman smiling',
+        offerReceived: true,
+        sold: false,
+        item: {
+            image: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=100&h=100&fit=crop',
+            imageHint: 'beige coat',
+            name: 'Beige Trench Coat',
+            description: 'Original Price: $1,000.00',
+            offerPrice: '$820.00',
+        },
+        messages: [
+            { type: 'date', content: 'June 20 2024' },
+            { type: 'user', content: 'Offering $820', time: '10:30' },
+        ]
+    },
+    '15': {
+        username: 'usretro',
+        userAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman portrait',
+        offerReceived: true,
+        sold: false,
+        item: {
+            image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
+            imageHint: 'denim jeans',
+            name: 'Vintage Denim Jeans',
+            description: 'Original Price: $1,000.00',
+            offerPrice: '$820.00',
+        },
+        messages: [
+            { type: 'date', content: 'June 20 2024' },
+            { type: 'user', content: 'Can you do $820?', time: '11:15' },
+        ]
     }
 };
 
@@ -539,6 +593,11 @@ const ChatPage = () => {
                                                     </div>
                                                 </DialogContent>
                                             </Dialog>
+                                        </div>
+                                    ) : (chatData as any).offerReceived ? (
+                                        <div className="grid grid-cols-2 gap-3 mt-3">
+                                            <Button variant="outline" size="lg" className="h-11 font-bold rounded-full">Counter</Button>
+                                            <Button size="lg" className="h-11 font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full">Accept</Button>
                                         </div>
                                     ) : (
                                         <Button className="w-full mt-3 font-bold" variant="outline">Offer {(chatData.item as any).offerPrice}</Button>

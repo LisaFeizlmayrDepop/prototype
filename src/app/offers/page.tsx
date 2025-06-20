@@ -8,6 +8,7 @@ import BottomNav from '@/components/bottom-nav';
 import { ChevronLeft, X } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from '@/components/ui/card';
+import Link from 'next/link';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -30,48 +31,48 @@ interface Offer {
 
 const offersData: Offer[] = [
   {
-    id: 1,
+    id: 13,
     user: {
       name: '5evak',
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop',
       avatarHint: 'man profile picture'
     },
     item: {
-      image: 'https://placehold.co/80x80.png',
-      imageHint: 'shop stats level up',
-      description: 'We\'ve improved shop stats to...'
+      image: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=80&h=80&fit=crop',
+      imageHint: 'plain t-shirt',
+      description: 'Vintage T-Shirt'
     },
     offerPrice: '$820.00',
     originalPrice: '$1,000.00',
     expiresIn: 'Expires in 21 hours'
   },
   {
-    id: 2,
+    id: 14,
     user: {
       name: 'payne_ella136',
       avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop',
       avatarHint: 'woman smiling'
     },
     item: {
-      image: 'https://placehold.co/80x80.png',
-      imageHint: 'shop stats level up',
-      description: 'We\'ve improved shop stats to...'
+      image: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=80&h=80&fit=crop',
+      imageHint: 'beige coat',
+      description: 'Beige Trench Coat'
     },
     offerPrice: '$820.00',
     originalPrice: '$1,000.00',
     expiresIn: 'Expires in 21 hours'
   },
   {
-    id: 3,
+    id: 15,
     user: {
       name: 'usretro',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop',
       avatarHint: 'woman portrait'
     },
     item: {
-      image: 'https://placehold.co/80x80.png',
-      imageHint: 'shop stats level up',
-      description: 'We\'ve improved shop stats to...'
+      image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=80&h=80&fit=crop',
+      imageHint: 'denim jeans',
+      description: 'Vintage Denim Jeans'
     },
     offerPrice: '$820.00',
     originalPrice: '$1,000.00',
@@ -80,7 +81,7 @@ const offersData: Offer[] = [
 ];
 
 const OfferCard = ({ offer }: { offer: Offer }) => (
-  <Card className="overflow-hidden shadow-none border-none bg-secondary/70 rounded-xl">
+  <Card className="overflow-hidden shadow-none border-none bg-secondary/70 rounded-xl hover:bg-secondary">
     <CardContent className="p-4 space-y-4">
       <div className="flex justify-between items-start">
         <p className="text-sm text-muted-foreground">{offer.expiresIn}</p>
@@ -107,10 +108,6 @@ const OfferCard = ({ offer }: { offer: Offer }) => (
         </div>
         <p className="text-sm text-muted-foreground">{offer.item.description}</p>
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <Button variant="outline" size="lg" className="h-11 font-bold rounded-full">Counter</Button>
-        <Button size="lg" className="h-11 font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full">Accept</Button>
-      </div>
     </CardContent>
   </Card>
 );
@@ -128,7 +125,9 @@ function OffersPageContent({ onBack }: { onBack: () => void }) {
             
             <main className="p-4 space-y-4">
               {offersData.map(offer => (
-                <OfferCard key={offer.id} offer={offer} />
+                <Link href={`/chat/${offer.id}`} key={offer.id}>
+                    <OfferCard offer={offer} />
+                </Link>
               ))}
             </main>
         </div>

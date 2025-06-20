@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { Dispatch, SetStateAction } from 'react';
@@ -13,7 +14,7 @@ interface BottomNavProps {
 
 const navItems = [
   { id: 'home', label: 'Home', icon: Home },
-  { id: 'discover', label: 'Discover', icon: Search },
+  { id: 'discover', label: 'Search', icon: Search },
   { id: 'sell', label: 'Sell', icon: Plus },
   { id: 'inbox', label: 'Inbox', icon: Mail },
   { id: 'profile', label: 'My Depop', icon: User },
@@ -29,7 +30,8 @@ export default function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
           <button
             key={item.id}
             onClick={() => setActiveTab(item.id)}
-            className="flex flex-col items-center justify-center gap-1 text-neutral-500 focus:outline-none"
+            className="flex flex-col items-center justify-center gap-1 text-neutral-500 focus:outline-none p-2"
+            aria-label={item.label}
             aria-current={isActive ? 'page' : undefined}
           >
             <div className="relative">
@@ -38,11 +40,10 @@ export default function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
                   isActive ? "text-foreground" : "text-neutral-500",
                   (item.id === 'inbox' && isActive) && "fill-current"
                 )} />
-              {item.id === 'inbox' && (
+              {item.id === 'inbox' && isActive && (
                 <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
               )}
             </div>
-            <span className={cn("text-xs transition-colors", isActive ? "text-foreground font-bold" : "text-neutral-500")}>{item.label}</span>
           </button>
         );
       })}

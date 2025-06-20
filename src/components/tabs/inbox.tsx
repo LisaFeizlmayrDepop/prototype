@@ -28,6 +28,51 @@ interface Message {
 
 const messages: Message[] = [
     {
+        id: 13,
+        type: 'buyer_offer',
+        user: {
+          name: '5evak',
+          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop',
+          avatarHint: 'man profile picture'
+        },
+        text: 'Offer received',
+        price: '$820.00',
+        time: '10m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=64&h=64&fit=crop',
+        itemImageHint: 'plain t-shirt',
+    },
+    {
+        id: 14,
+        type: 'buyer_offer',
+        user: {
+          name: 'payne_ella136',
+          avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop',
+          avatarHint: 'woman smiling'
+        },
+        text: 'Offer received',
+        price: '$820.00',
+        time: '15m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=64&h=64&fit=crop',
+        itemImageHint: 'beige coat',
+    },
+    {
+        id: 15,
+        type: 'buyer_offer',
+        user: {
+          name: 'usretro',
+          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop',
+          avatarHint: 'woman portrait'
+        },
+        text: 'Offer received',
+        price: '$820.00',
+        time: '25m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop',
+        itemImageHint: 'denim jeans',
+    },
+    {
         id: 1,
         type: 'bought',
         user: { name: 'seller', avatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=U', avatarHint: 'U logo' },
@@ -233,7 +278,7 @@ export default function InboxTab() {
                 <span className="font-bold flex-grow">Respond to offers</span>
                 <div className="flex items-center gap-1.5">
                     <div className="w-2 h-2 bg-destructive rounded-full"></div>
-                    <span className="text-destructive font-semibold text-sm">2 to action</span>
+                    <span className="text-destructive font-semibold text-sm">3 to action</span>
                 </div>
                 <ChevronRight className="w-5 h-5 text-muted-foreground" />
             </div>

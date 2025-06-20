@@ -1,88 +1,97 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from '@/components/ui/input';
-import { Heart, Search, ShoppingBag, Tag } from 'lucide-react';
+import { Send, SlidersHorizontal } from 'lucide-react';
 
-const suggestedItems = [
-  { id: 1, src: 'https://images.unsplash.com/photo-1548398835-47f896a66692?w=400&h=500&fit=crop', hint: 'nike sweatshirt', size: 'XL', price: '$25', oldPrice: '$30' },
-  { id: 2, src: 'https://images.unsplash.com/photo-1599499820752-9430b307d0f1?w=400&h=500&fit=crop', hint: 'eagles jersey', size: 'L', price: '$40' },
-  { id: 3, src: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=500&fit=crop', hint: 'blue jacket', size: 'M', price: '$65' },
-  { id: 4, src: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop', hint: 'graphic tee', size: 'L', price: '$20' },
+const feedItems = [
+  {
+    id: 1,
+    user: { name: 'Sustainably_Stylin', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=40&h=40&fit=crop' },
+    item: {
+      src: 'https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=500&h=500&fit=crop',
+      hint: 'striped shirt',
+      name: 'Vintage Striped Button-Up',
+      price: '$35.00',
+      size: 'M',
+      likes: 12,
+    },
+    followers: [
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=20&h=20&fit=crop',
+      'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=20&h=20&fit=crop',
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=20&h=20&fit=crop',
+    ],
+    followerLikes: 'and 3 others liked this',
+  },
+  {
+    id: 2,
+    user: { name: 'Retro_Finds', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop' },
+    item: {
+      src: 'https://images.unsplash.com/photo-1584735174965-48c48d7edfde?w=500&h=500&fit=crop',
+      hint: 'denim jacket',
+      name: 'Classic 80s Denim Jacket',
+      price: '$75.00',
+      size: 'L',
+      likes: 45,
+    },
+    followers: [
+      'https://images.unsplash.com/photo-1521119989659-a83eee488004?w=20&h=20&fit=crop',
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=20&h=20&fit=crop',
+    ],
+    followerLikes: 'and 12 others liked this',
+  }
 ];
 
 export default function HomeTab() {
   return (
     <div className="animate-fade-in">
-      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-3 border-b">
-        <div className="flex items-center gap-3">
-          <div className="relative flex-grow">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input placeholder="Search for anything" className="pl-10 bg-muted border-none rounded-lg text-base h-10" />
-          </div>
-          <button className="focus:outline-none p-1">
-            <Heart className="h-6 w-6 text-foreground" />
+      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-3 border-b flex justify-between items-center">
+        <h1 className="text-2xl font-bold font-headline">depop</h1>
+        <div className="flex items-center gap-4">
+          <button className="focus:outline-none">
+            <SlidersHorizontal className="h-6 w-6 text-foreground" />
           </button>
-          <div className="relative">
-            <button className="focus:outline-none p-1">
-              <ShoppingBag className="h-6 w-6 text-foreground" />
-            </button>
-            <div className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground font-bold">2</div>
-          </div>
+          <button className="focus:outline-none">
+            <Send className="h-6 w-6 text-foreground" />
+          </button>
         </div>
       </header>
       
       <main>
-        <section className="p-4 border-b">
-          <div className="flex justify-between items-baseline mb-2">
-            <h2 className="text-lg font-bold">Don't forget to ship</h2>
-            <Button variant="link" className="text-foreground p-0 h-auto font-semibold text-sm">See all</Button>
-          </div>
-          <Card className="shadow-sm border rounded-xl">
-            <CardContent className="flex items-center justify-between gap-4 p-4">
-              <div className="flex-grow">
-                <div className="flex items-center gap-1.5 text-sm font-semibold">
-                  <Tag className="h-4 w-4 text-muted-foreground" />
-                  <span>Item sold</span>
+        {feedItems.map((feedItem) => (
+          <div key={feedItem.id} className="border-b">
+            <div className="flex items-center justify-between p-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full overflow-hidden">
+                  <Image src={feedItem.user.avatar} alt={feedItem.user.name} width={40} height={40} />
                 </div>
-                <p className="font-bold mt-2 text-base">Vintage NY Jets Sweatshirt</p>
-                <p className="text-sm text-muted-foreground">Early ...</p>
-                <p className="text-sm font-bold text-green-600 mt-2">Ship now</p>
-                <p className="font-bold mt-3 text-base">$27.54</p>
-                <Button className="w-full mt-3 bg-gray-900 text-white hover:bg-gray-800 font-bold h-11 text-sm rounded-lg">View order</Button>
+                <span className="font-bold text-sm">{feedItem.user.name}</span>
               </div>
-              <div className="w-28 h-32 relative rounded-lg overflow-hidden shrink-0">
-                <Image src="https://images.unsplash.com/photo-1618335492858-35050f204432?w=400&h=500&fit=crop" alt="NY Jets Sweatshirt" data-ai-hint="jets sweatshirt" fill className="object-cover" />
-              </div>
-            </CardContent>
-          </Card>
-        </section>
+              <Button variant="outline" className="h-8 text-xs font-bold rounded-full">Follow</Button>
+            </div>
+            
+            <div className="relative aspect-square w-full">
+              <Image src={feedItem.item.src} alt={feedItem.item.hint} data-ai-hint={feedItem.item.hint} fill className="object-cover" />
+            </div>
 
-        <section className="p-4">
-          <div className="flex justify-between items-baseline mb-3">
-            <h2 className="text-lg font-bold">Suggested for you</h2>
-            <Button variant="link" className="text-foreground p-0 h-auto font-semibold text-sm">See all</Button>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            {suggestedItems.map((item) => (
-              <div key={item.id}>
-                <div className="relative mb-1.5">
-                  <div className="aspect-[4/5] w-full rounded-lg overflow-hidden bg-muted">
-                    <Image src={item.src} alt={item.hint} data-ai-hint={item.hint} fill className="object-cover" />
-                  </div>
-                  <Button size="icon" variant="ghost" className="absolute top-2 right-2 bg-black/30 hover:bg-black/50 text-white rounded-full h-8 w-8">
-                    <Heart className="h-4 w-4" />
-                  </Button>
-                </div>
-                <p className="text-sm">{item.size}</p>
-                <div className="flex items-baseline gap-2">
-                  <p className="font-bold text-base">{item.price}</p>
-                  {item.oldPrice && <p className="text-sm text-muted-foreground line-through">{item.oldPrice}</p>}
-                </div>
+            <div className="p-3">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-lg">{feedItem.item.price}</span>
+                <span className="text-sm bg-muted px-2 py-1 rounded-md font-semibold">Size: {feedItem.item.size}</span>
               </div>
-            ))}
+              <p className="text-sm mt-1">{feedItem.item.name}</p>
+              
+              <div className="flex items-center gap-2 mt-3 text-sm text-muted-foreground">
+                <div className="flex -space-x-2">
+                  {feedItem.followers.map((follower, i) => (
+                    <div key={i} className="w-5 h-5 rounded-full overflow-hidden border-2 border-background">
+                       <Image src={follower} alt={`follower ${i}`} width={20} height={20} />
+                    </div>
+                  ))}
+                </div>
+                <span>{feedItem.followerLikes}</span>
+              </div>
+            </div>
           </div>
-        </section>
+        ))}
       </main>
     </div>
   );

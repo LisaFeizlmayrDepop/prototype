@@ -20,7 +20,7 @@ import { Progress } from "@/components/ui/progress";
 
 const chats = {
     '1': {
-        username: 'username',
+        username: 'seller',
         userAvatar: 'https://placehold.co/40x40/d1d5db/1f2937.png',
         userAvatarHint: 'person icon',
         purchased: true,

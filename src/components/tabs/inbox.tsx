@@ -30,7 +30,7 @@ const messages: Message[] = [
     {
         id: 1,
         type: 'seller_offer',
-        user: { name: 'username', avatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=U', avatarHint: 'U logo' },
+        user: { name: 'seller', avatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=U', avatarHint: 'U logo' },
         text: '',
         price: '£18',
         time: '5m ago',

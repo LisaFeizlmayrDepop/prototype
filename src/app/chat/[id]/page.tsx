@@ -171,7 +171,10 @@ const ChatPage = () => {
                                 </div>
                             </div>
                             {chatData.sold ? (
-                                <Button className="w-full mt-3 font-bold" variant="secondary" disabled>Item sold for {chatData.item.offerPrice}</Button>
+                                <div className="grid grid-cols-2 gap-2 mt-3">
+                                    <Button variant="outline" className="font-bold">View shipping instructions</Button>
+                                    <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">Ship now</Button>
+                                </div>
                              ) : (
                                 <Button className="w-full mt-3 font-bold" variant="outline">Offer {chatData.item.offerPrice}</Button>
                             )}

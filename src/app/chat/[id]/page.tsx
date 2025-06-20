@@ -66,7 +66,7 @@ const chats = {
         userAvatarHint: 'woman smiling',
         sold: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1598554747476-8f42a715aaa4?w=100&h=100&fit=crop',
+            image: null,
             imageHint: 'black coat',
             name: 'This is an item description',
             description: 'UK M - £60',
@@ -301,8 +301,12 @@ const ChatPage = () => {
                              ) : (
                                 <>
                                     <div className="flex items-center gap-3">
-                                        <div className="w-16 h-16 bg-muted rounded-md overflow-hidden flex-shrink-0">
-                                        <Image src={chatData.item.image!} data-ai-hint={(chatData.item as any).imageHint} alt={chatData.item.name} width={64} height={64} className="object-cover"/>
+                                        <div className="w-16 h-16 bg-muted rounded-md overflow-hidden flex-shrink-0 flex items-center justify-center">
+                                        {chatData.item.image ? (
+                                            <Image src={chatData.item.image} data-ai-hint={(chatData.item as any).imageHint} alt={chatData.item.name} width={64} height={64} className="object-cover"/>
+                                        ) : (
+                                            <Shirt className="w-8 h-8 text-muted-foreground" />
+                                        )}
                                         </div>
                                         <div className="flex-grow">
                                             <p className="text-sm font-medium">{chatData.item.name}</p>

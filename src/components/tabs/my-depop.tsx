@@ -1,3 +1,4 @@
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from '@/components/ui/card';
@@ -6,7 +7,6 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { cn } from "@/lib/utils";
 import {
   ArrowDown,
   Bell,
@@ -21,6 +21,7 @@ import {
   X
 } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
 
 const chartData = [
@@ -82,7 +83,7 @@ export default function MyDepopTab() {
       <div className="px-4 pb-6">
         <div className="flex items-center space-x-4">
           <Avatar className="h-16 w-16">
-            <AvatarImage src="https://placehold.co/64x64.png" data-ai-hint="profile avatar" alt="ayla_vintage" />
+            <AvatarImage src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=64&h=64&fit=crop" data-ai-hint="profile avatar" alt="ayla_vintage" />
             <AvatarFallback>AV</AvatarFallback>
           </Avatar>
           <div>
@@ -93,7 +94,9 @@ export default function MyDepopTab() {
             </div>
           </div>
         </div>
-        <Button size="lg" className="w-full mt-4 h-11 text-base font-bold bg-foreground text-background hover:bg-foreground/90">View shop</Button>
+        <Button asChild size="lg" className="w-full mt-4 h-11 text-base font-bold bg-foreground text-background hover:bg-foreground/90">
+            <Link href="/shop">View shop</Link>
+        </Button>
       </div>
 
       <div className="px-4 pb-6 space-y-2">

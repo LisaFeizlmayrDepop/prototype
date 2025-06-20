@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -28,87 +29,46 @@ interface Message {
 const messages: Message[] = [
     {
         id: 1,
-        type: 'buyer_offer',
-        user: { name: 'neemzpop', avatar: 'https://images.unsplash.com/photo-1537815749002-de6a533c64db?w=40&h=40&fit=crop', avatarHint: 'cartoon character' },
+        type: 'seller_offer',
+        user: { name: 'VintageHats', avatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=V', avatarHint: 'V logo' },
         text: '',
-        price: '£15',
-        time: '1 hour ago',
+        price: '£18',
+        time: '5m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1581655353422-5b0d02403f56?w=64&h=64&fit=crop',
-        itemImageHint: 'blue jacket'
+        itemImage: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=64&h=64&fit=crop',
+        itemImageHint: 'fedora hat'
     },
     {
         id: 2,
-        type: 'seller_offer',
-        user: { name: 'Rallyretro', avatar: 'https://images.unsplash.com/photo-1615789591457-74a63395c990?w=40&h=40&fit=crop', avatarHint: 'abstract color' },
+        type: 'buyer_offer',
+        user: { name: 'FashionFan', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
         text: '',
-        price: '£20.50',
-        time: '1 hour ago',
+        price: '£50',
+        time: '20m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=64&h=64&fit=crop',
-        itemImageHint: 'checkered shirt'
+        itemImage: 'https://images.unsplash.com/photo-1598554747476-8f42a715aaa4?w=64&h=64&fit=crop',
+        itemImageHint: 'black coat'
     },
     {
         id: 3,
-        type: 'message',
-        user: { name: 'Nicolas Beige', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man smiling' },
-        text: 'Ah cheers mate, likewise...',
-        time: '1 hour ago',
-        unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=64&h=64&fit=crop',
-        itemImageHint: 'checkered shirt'
+        type: 'system',
+        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        text: 'Important update: Our selling fees are changing.',
+        time: '1h ago',
+        unread: false,
     },
     {
         id: 4,
-        type: 'buyer_offer',
-        user: { name: 'Stargarmz', avatar: 'https://placehold.co/40x40/000000/FFFFFF.png?text=S', avatarHint: 'S logo' },
-        text: '',
-        price: '£15.00',
-        time: '1 hour ago',
+        type: 'message',
+        user: { name: 'DenimDude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile' },
+        text: 'Hey! What\'s the waist measurement on those jeans?',
+        time: '3h ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1598554747476-8f42a715aaa4?w=64&h=64&fit=crop',
-        itemImageHint: 'black jacket'
-    },
-     {
-        id: 5,
-        type: 'seller_offer',
-        user: { name: 'Stargarmz', avatar: 'https://placehold.co/40x40/000000/FFFFFF.png?text=S', avatarHint: 'S logo' },
-        text: '',
-        price: '£28.50',
-        time: '1 hour ago',
-        unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1633966887768-64f9a867bdba?w=64&h=64&fit=crop',
-        itemImageHint: 'black t-shirt'
-    },
-    {
-        id: 6,
-        type: 'special_offer',
-        user: { name: 'Kie02', avatar: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=40&h=40&fit=crop', avatarHint: 'man posing' },
-        text: 'Sent you a special offer',
-        time: '1 hour ago',
-        unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=64&h=64&fit=crop',
-        itemImageHint: 'beige jacket'
-    },
-     {
-        id: 7,
-        type: 'dismissed_offer',
-        user: { name: 'VTC_vintage', avatar: 'https://placehold.co/40x40/000000/FFFFFF.png?text=VTC', avatarHint: 'VTC logo' },
-        text: 'Dismissed your offer',
-        time: '2 hours ago',
-        unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=64&h=64&fit=crop',
-        itemImageHint: 'beige jacket'
-    },
-    {
-        id: 8,
-        type: 'system',
-        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
-        text: 'Your payout is on its way!',
-        time: '1 day ago',
-        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop',
+        itemImageHint: 'denim jeans'
     },
 ];
+
 
 const MessageItem = ({ msg }: { msg: Message }) => {
     const router = useRouter();

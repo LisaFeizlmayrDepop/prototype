@@ -126,6 +126,54 @@ const chats = {
             { type: 'date', content: 'June 2 2024' },
             { type: 'self', content: 'Hi! Is this dress still available?', time: '10:00' },
         ]
+    },
+    '6': {
+        username: 'VintageFinds',
+        userAvatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman posing',
+        item: {
+            image: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop',
+            imageHint: 'leather jacket',
+            name: 'Vintage Leather Jacket',
+            description: 'UK M - £80',
+            offerPrice: '£70'
+        },
+        messages: [
+            { type: 'date', content: 'June 2 2024' },
+            { type: 'user', content: 'Is this still available?', time: '14:00' },
+        ]
+    },
+    '7': {
+        username: 'RetroGems',
+        userAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman portrait',
+        item: {
+            image: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
+            imageHint: 'plain t-shirt',
+            name: 'Plain T-shirt',
+            description: 'UK S - £10',
+            offerPrice: '£8'
+        },
+        messages: [
+            { type: 'date', content: 'June 2 2024' },
+            { type: 'user', content: 'Can you do a bundle deal?', time: '13:00' },
+        ]
+    },
+    '8': {
+        username: 'StyleSavvy',
+        userAvatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman looking away',
+        item: {
+            image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop',
+            imageHint: 'blue jeans',
+            name: 'Blue Denim Jeans',
+            description: 'UK 10 - £30',
+            offerPrice: '£25'
+        },
+        messages: [
+            { type: 'date', content: 'June 2 2024' },
+            { type: 'user', content: 'What are the measurements?', time: '12:00' },
+        ]
     }
 };
 

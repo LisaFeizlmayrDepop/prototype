@@ -76,6 +76,36 @@ const messages: Message[] = [
         unread: false,
         itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=64&h=64&fit=crop',
         itemImageHint: 'white dress'
+    },
+    {
+        id: 6,
+        type: 'message',
+        user: { name: 'VintageFinds', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop', avatarHint: 'woman posing' },
+        text: 'Is this still available?',
+        time: '5h ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=64&h=64&fit=crop',
+        itemImageHint: 'leather jacket'
+    },
+    {
+        id: 7,
+        type: 'message',
+        user: { name: 'RetroGems', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop', avatarHint: 'woman portrait' },
+        text: 'Can you do a bundle deal?',
+        time: '6h ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=64&h=64&fit=crop',
+        itemImageHint: 'plain t-shirt'
+    },
+    {
+        id: 8,
+        type: 'message',
+        user: { name: 'StyleSavvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=40&h=40&fit=crop', avatarHint: 'woman looking away' },
+        text: 'What are the measurements?',
+        time: '7h ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=64&h=64&fit=crop',
+        itemImageHint: 'blue jeans'
     }
 ];
 

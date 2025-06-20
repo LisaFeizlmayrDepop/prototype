@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Bell, Filter, Ticket } from 'lucide-react';
 import Image from 'next/image';
 
-type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'system' | 'special_offer' | 'dismissed_offer';
+type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'system' | 'special_offer' | 'dismissed_offer' | 'bought';
 
 interface Message {
   id: number;
@@ -29,12 +29,12 @@ interface Message {
 const messages: Message[] = [
     {
         id: 1,
-        type: 'seller_offer',
+        type: 'bought',
         user: { name: 'seller', avatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=U', avatarHint: 'U logo' },
-        text: '',
+        text: 'You bought this item for £18',
         price: '£18',
         time: '5m ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=64&h=64&fit=crop',
         itemImageHint: 'fedora hat'
     },
@@ -75,6 +75,8 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
     const renderContent = () => {
         switch (msg.type) {
+            case 'bought':
+                return <p className="text-sm text-foreground truncate">{msg.text}</p>;
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.price}</span></p>;
             case 'seller_offer':

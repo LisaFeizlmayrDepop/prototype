@@ -1,8 +1,9 @@
+"use client";
 
+import { useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Bell, Filter, ClipboardList, ChevronRight, Ticket } from 'lucide-react';
+import { Bell, Filter, Ticket } from 'lucide-react';
 import Image from 'next/image';
 
 type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'system' | 'special_offer' | 'dismissed_offer';
@@ -150,6 +151,8 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 
 export default function InboxTab() {
+  const [activeFilter, setActiveFilter] = useState('selling offers');
+  
   return (
     <div className="animate-fade-in bg-background">
         <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-2 flex justify-between items-center border-b">
@@ -167,19 +170,29 @@ export default function InboxTab() {
         </header>
         
         <div className="px-4 py-3 border-b">
-            <Card className="shadow-sm border">
-                <CardContent className="p-3 flex items-center justify-between cursor-pointer hover:bg-accent">
-                    <div className="flex items-center gap-3">
-                        <ClipboardList className="w-6 h-6 text-foreground" />
-                        <div className="flex items-center gap-2">
-                            <p className="font-bold">Respond to offers</p>
-                            <div className="w-1.5 h-1.5 rounded-full bg-red-500"></div>
-                            <p className="text-sm text-destructive font-semibold">2 to action</p>
-                        </div>
-                    </div>
-                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
-                </CardContent>
-            </Card>
+            <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
+                <Button 
+                    variant={activeFilter === 'selling offers' ? 'default' : 'secondary'} 
+                    className="rounded-full h-8 px-3 text-sm font-semibold whitespace-nowrap"
+                    onClick={() => setActiveFilter('selling offers')}
+                >
+                    Selling offers
+                </Button>
+                <Button 
+                    variant={activeFilter === 'to ship' ? 'default' : 'secondary'} 
+                    className="rounded-full h-8 px-3 text-sm font-semibold whitespace-nowrap"
+                    onClick={() => setActiveFilter('to ship')}
+                >
+                    To ship
+                </Button>
+                <Button 
+                    variant={activeFilter === 'unread' ? 'default' : 'secondary'} 
+                    className="rounded-full h-8 px-3 text-sm font-semibold whitespace-nowrap"
+                    onClick={() => setActiveFilter('unread')}
+                >
+                    Unread
+                </Button>
+            </div>
         </div>
 
       <ul>

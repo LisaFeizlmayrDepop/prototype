@@ -20,9 +20,9 @@ import { Progress } from "@/components/ui/progress";
 
 const chats = {
     '1': {
-        username: 'VintageHats',
-        userAvatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=V',
-        userAvatarHint: 'V logo',
+        username: 'username',
+        userAvatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=U',
+        userAvatarHint: 'U logo',
         item: {
             image: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=100&h=100&fit=crop',
             imageHint: 'fedora hat',

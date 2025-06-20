@@ -231,7 +231,9 @@ const ChatPage = () => {
                                             <Progress value={(chatData.item as any).progress} className="mt-2 h-2" />
                                         </div>
                                     </div>
-                                    <Button className="w-full mt-3 font-bold bg-muted-foreground text-background hover:bg-muted-foreground/90">Track order</Button>
+                                    <Button asChild className="w-full mt-3 font-bold bg-muted-foreground text-background hover:bg-muted-foreground/90">
+                                        <Link href="https://www.evri.com/track-a-parcel" target="_blank" rel="noopener noreferrer">Track order</Link>
+                                    </Button>
                                 </>
                              ) : (
                                 <>

@@ -1,0 +1,156 @@
+
+"use client";
+
+import { useRouter } from 'next/navigation';
+import Image from 'next/image';
+import { Button } from '@/components/ui/button';
+import BottomNav from '@/components/bottom-nav';
+import { ChevronLeft, X } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Card, CardContent } from '@/components/ui/card';
+
+type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
+
+interface Offer {
+  id: number;
+  user: {
+    name: string;
+    avatar: string;
+    avatarHint: string;
+  };
+  item: {
+    image: string;
+    imageHint: string;
+    description: string;
+  };
+  offerPrice: string;
+  originalPrice: string;
+  expiresIn: string;
+}
+
+const offersData: Offer[] = [
+  {
+    id: 1,
+    user: {
+      name: '5evak',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop',
+      avatarHint: 'man profile picture'
+    },
+    item: {
+      image: 'https://placehold.co/80x80.png',
+      imageHint: 'shop stats level up',
+      description: 'We\'ve improved shop stats to...'
+    },
+    offerPrice: '$820.00',
+    originalPrice: '$1,000.00',
+    expiresIn: 'Expires in 21 hours'
+  },
+  {
+    id: 2,
+    user: {
+      name: 'payne_ella136',
+      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop',
+      avatarHint: 'woman smiling'
+    },
+    item: {
+      image: 'https://placehold.co/80x80.png',
+      imageHint: 'shop stats level up',
+      description: 'We\'ve improved shop stats to...'
+    },
+    offerPrice: '$820.00',
+    originalPrice: '$1,000.00',
+    expiresIn: 'Expires in 21 hours'
+  },
+  {
+    id: 3,
+    user: {
+      name: 'usretro',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop',
+      avatarHint: 'woman portrait'
+    },
+    item: {
+      image: 'https://placehold.co/80x80.png',
+      imageHint: 'shop stats level up',
+      description: 'We\'ve improved shop stats to...'
+    },
+    offerPrice: '$820.00',
+    originalPrice: '$1,000.00',
+    expiresIn: 'Expires in 14 hours'
+  },
+];
+
+const OfferCard = ({ offer }: { offer: Offer }) => (
+  <Card className="overflow-hidden shadow-none border-none bg-secondary/70 rounded-xl">
+    <CardContent className="p-4 space-y-4">
+      <div className="flex justify-between items-start">
+        <p className="text-sm text-muted-foreground">{offer.expiresIn}</p>
+        <Button variant="ghost" size="icon" className="h-6 w-6 -mr-2 -mt-1 text-muted-foreground">
+          <X className="w-5 h-5" />
+        </Button>
+      </div>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Avatar className="h-8 w-8">
+            <AvatarImage src={offer.user.avatar} data-ai-hint={offer.user.avatarHint} />
+            <AvatarFallback>{offer.user.name.substring(0, 1)}</AvatarFallback>
+          </Avatar>
+          <p className="font-bold text-sm">{offer.user.name}</p>
+        </div>
+        <div className="text-right">
+            <p className="font-bold text-base">{offer.offerPrice}</p>
+            <p className="text-sm text-muted-foreground line-through">{offer.originalPrice}</p>
+        </div>
+      </div>
+      <div className="flex items-center gap-3">
+        <div className="w-16 h-16 bg-muted rounded-lg overflow-hidden flex-shrink-0">
+          <Image src={offer.item.image} alt={offer.item.imageHint} data-ai-hint={offer.item.imageHint} width={64} height={64} className="object-cover" />
+        </div>
+        <p className="text-sm text-muted-foreground">{offer.item.description}</p>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <Button variant="outline" size="lg" className="h-11 font-bold rounded-full">Counter</Button>
+        <Button size="lg" className="h-11 font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full">Accept</Button>
+      </div>
+    </CardContent>
+  </Card>
+);
+
+
+function OffersPageContent({ onBack }: { onBack: () => void }) {
+    return (
+        <div className="animate-fade-in bg-background">
+            <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-center border-b">
+                <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
+                    <ChevronLeft className="w-6 h-6" />
+                </Button>
+                <h1 className="text-lg font-bold">Respond to offers</h1>
+            </header>
+            
+            <main className="p-4 space-y-4">
+              {offersData.map(offer => (
+                <OfferCard key={offer.id} offer={offer} />
+              ))}
+            </main>
+        </div>
+    );
+}
+
+
+export default function OffersRoute() {
+    const router = useRouter();
+
+    const handleTabChange = (tabId: Tab) => {
+        router.push(`/?tab=${tabId}`);
+    };
+
+    return (
+        <div className="bg-muted flex justify-center items-center min-h-screen">
+            <div className="w-full max-w-sm h-[844px] max-h-[844px] bg-background shadow-2xl rounded-3xl overflow-hidden flex flex-col relative">
+                <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
+                    <OffersPageContent onBack={() => router.push('/?tab=inbox')} />
+                </div>
+                <BottomNav activeTab="inbox" setActiveTab={handleTabChange} />
+            </div>
+        </div>
+    );
+}

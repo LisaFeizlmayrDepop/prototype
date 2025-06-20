@@ -6,15 +6,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Settings } from 'lucide-react';
 
 const userItems = [
-    { id: 1, src: 'https://placehold.co/400x500', hint: 'leather jacket', price: '$150' },
-    { id: 2, src: 'https://placehold.co/400x500', hint: 'band t-shirt', price: '$25' },
+    { id: 1, src: 'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=400&h=500&fit=crop', hint: 'leather jacket', price: '$150' },
+    { id: 2, src: 'https://images.unsplash.com/photo-1586716402221-98711464a034?w=400&h=500&fit=crop', hint: 'band t-shirt', price: '$25' },
 ];
 
 const savedItems = [
-    { id: 3, src: 'https://placehold.co/400x500', hint: 'designer jeans', price: '$120' },
-    { id: 4, src: 'https://placehold.co/400x500', hint: 'y2k top', price: '$45' },
-    { id: 5, src: 'https://placehold.co/400x500', hint: 'sneakers shoes', price: '$150' },
-    { id: 6, src: 'https://placehold.co/400x500', hint: 'graphic tee', price: '$30' },
+    { id: 3, src: 'https://images.unsplash.com/photo-1602293589914-9e19a9da2564?w=400&h=500&fit=crop', hint: 'designer jeans', price: '$120' },
+    { id: 4, src: 'https://images.unsplash.com/photo-1614619233034-75e158654854?w=400&h=500&fit=crop', hint: 'y2k top', price: '$45' },
+    { id: 5, src: 'https://images.unsplash.com/photo-1516478177764-9fe567e9777d?w=400&h=500&fit=crop', hint: 'sneakers shoes', price: '$150' },
+    { id: 6, src: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=500&fit=crop', hint: 'graphic tee', price: '$30' },
 ];
 
 function ItemGrid({ items }: { items: {id: number, src: string, hint: string, price: string}[] }) {
@@ -45,7 +45,7 @@ export default function MyDepopTab() {
             </div>
             <div className="flex items-center space-x-4">
                 <Avatar className="h-20 w-20 border-2 border-primary">
-                    <AvatarImage src="https://placehold.co/80x80" alt="User Name" />
+                    <AvatarImage src="https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?w=80&h=80&fit=crop&q=80" alt="User Name" />
                     <AvatarFallback>UN</AvatarFallback>
                 </Avatar>
                 <div className="flex items-center justify-around w-full text-center">

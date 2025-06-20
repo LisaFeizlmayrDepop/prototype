@@ -27,7 +27,7 @@ export default function DiscoverTab() {
         <div className="p-4">
           <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden group cursor-pointer">
             <Image
-              src="https://placehold.co/600x450"
+              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&h=450&fit=crop"
               alt="Festival accessories"
               data-ai-hint="festival accessories"
               fill
@@ -59,9 +59,9 @@ export default function DiscoverTab() {
         <div className="p-4 space-y-4">
           <div className="relative aspect-video w-full rounded-lg overflow-hidden group cursor-pointer">
             <Image
-              src="https://placehold.co/600x338"
+              src="https://images.unsplash.com/photo-1526178613552-2b45c6c302f0?w=600&h=338&fit=crop"
               alt="Deals"
-              data-ai-hint="man smiling"
+              data-ai-hint="sale sign"
               fill
               className="object-cover"
             />
@@ -72,9 +72,9 @@ export default function DiscoverTab() {
           </div>
           <div className="relative aspect-video w-full rounded-lg overflow-hidden group cursor-pointer">
             <Image
-              src="https://placehold.co/600x338"
+              src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&h=338&fit=crop"
               alt="Summer styles"
-              data-ai-hint="woman sunglasses"
+              data-ai-hint="woman summer"
               fill
               className="object-cover"
             />

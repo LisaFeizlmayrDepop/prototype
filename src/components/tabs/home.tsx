@@ -5,10 +5,10 @@ import { Input } from '@/components/ui/input';
 import { Heart, Search, ShoppingBag, Tag } from 'lucide-react';
 
 const suggestedItems = [
-  { id: 1, src: 'https://placehold.co/400x500', hint: 'nike sweatshirt', size: 'XL', price: '$25', oldPrice: '$30' },
-  { id: 2, src: 'https://placehold.co/400x500', hint: 'eagles jersey', size: 'L', price: '$40' },
-  { id: 3, src: 'https://placehold.co/400x500', hint: 'blue jacket', size: 'M', price: '$65' },
-  { id: 4, src: 'https://placehold.co/400x500', hint: 'graphic tee', size: 'L', price: '$20' },
+  { id: 1, src: 'https://images.unsplash.com/photo-1548398835-47f896a66692?w=400&h=500&fit=crop', hint: 'nike sweatshirt', size: 'XL', price: '$25', oldPrice: '$30' },
+  { id: 2, src: 'https://images.unsplash.com/photo-1599499820752-9430b307d0f1?w=400&h=500&fit=crop', hint: 'eagles jersey', size: 'L', price: '$40' },
+  { id: 3, src: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=500&fit=crop', hint: 'blue jacket', size: 'M', price: '$65' },
+  { id: 4, src: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop', hint: 'graphic tee', size: 'L', price: '$20' },
 ];
 
 export default function HomeTab() {
@@ -52,7 +52,7 @@ export default function HomeTab() {
                 <Button className="w-full mt-3 bg-gray-900 text-white hover:bg-gray-800 font-bold h-11 text-sm rounded-lg">View order</Button>
               </div>
               <div className="w-28 h-32 relative rounded-lg overflow-hidden shrink-0">
-                <Image src="https://placehold.co/400x500" alt="NY Jets Sweatshirt" data-ai-hint="jets sweatshirt" fill className="object-cover" />
+                <Image src="https://images.unsplash.com/photo-1618335492858-35050f204432?w=400&h=500&fit=crop" alt="NY Jets Sweatshirt" data-ai-hint="jets sweatshirt" fill className="object-cover" />
               </div>
             </CardContent>
           </Card>

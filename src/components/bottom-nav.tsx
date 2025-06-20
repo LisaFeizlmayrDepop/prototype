@@ -1,20 +1,20 @@
 "use client";
 
 import type { Dispatch, SetStateAction } from 'react';
-import { Home, Search, PlusSquare, Mail, User } from 'lucide-react';
+import { Home, Search, Plus, Mail, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
 interface BottomNavProps {
   activeTab: Tab;
-  setActiveTab: Dispatch<SetStateAction<Tab>>;
+  setActiveTab: (tab: Tab) => void;
 }
 
 const navItems = [
   { id: 'home', label: 'Home', icon: Home },
   { id: 'discover', label: 'Discover', icon: Search },
-  { id: 'sell', label: 'Sell', icon: PlusSquare },
+  { id: 'sell', label: 'Sell', icon: Plus },
   { id: 'inbox', label: 'Inbox', icon: Mail },
   { id: 'profile', label: 'My Depop', icon: User },
 ] as const;
@@ -33,9 +33,13 @@ export default function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
             aria-current={isActive ? 'page' : undefined}
           >
             <div className="relative">
-              <item.icon className={cn("h-6 w-6 transition-colors", isActive ? "text-foreground" : "text-neutral-500")} />
+              <item.icon className={cn(
+                  "h-7 w-7 transition-colors", 
+                  isActive ? "text-foreground" : "text-neutral-500",
+                  (item.id === 'inbox' && isActive) && "fill-current"
+                )} />
               {item.id === 'inbox' && (
-                <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-primary ring-1 ring-background" />
+                <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
               )}
             </div>
             <span className={cn("text-xs transition-colors", isActive ? "text-foreground font-bold" : "text-neutral-500")}>{item.label}</span>

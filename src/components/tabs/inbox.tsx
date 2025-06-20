@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Bell, Filter, Ticket } from 'lucide-react';
@@ -142,7 +143,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             </div>
             {msg.itemImage && (
                 <div className="ml-auto flex-shrink-0 w-12 h-12 rounded-md overflow-hidden bg-muted border">
-                    <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint} width={48} height={48} className="object-cover w-full h-full" />
+                    <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
                 </div>
             )}
         </li>
@@ -152,6 +153,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function InboxTab() {
   const [activeFilter, setActiveFilter] = useState('selling offers');
+  const router = useRouter();
   
   return (
     <div className="animate-fade-in bg-background">
@@ -162,7 +164,7 @@ export default function InboxTab() {
                 <Button variant="ghost" size="icon" className="h-9 w-9">
                     <Filter className="w-6 h-6" />
                 </Button>
-                <Button variant="ghost" size="icon" className="relative h-9 w-9">
+                <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
                     <Bell className="w-6 h-6" />
                     <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-red-500 ring-1 ring-background"></div>
                 </Button>

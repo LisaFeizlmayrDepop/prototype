@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Bell, Filter, Ticket } from 'lucide-react';
 import Image from 'next/image';
 
-type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'system' | 'special_offer' | 'dismissed_offer' | 'bought';
+type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'system' | 'special_offer' | 'dismissed_offer' | 'bought' | 'sold';
 
 interface Message {
   id: number;
@@ -40,9 +40,9 @@ const messages: Message[] = [
     },
     {
         id: 2,
-        type: 'buyer_offer',
+        type: 'sold',
         user: { name: 'buyer', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
-        text: '',
+        text: 'You sold this item for £50',
         price: '£50',
         time: '20m ago',
         unread: true,
@@ -76,6 +76,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
+            case 'sold':
                 return <p className="text-sm text-foreground truncate">{msg.text}</p>;
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.price}</span></p>;

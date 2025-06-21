@@ -57,10 +57,21 @@ const ItemPlaceholder = () => (
 export default function MyDepopTab() {
     const { saleCount, offerCount, disputeCount } = useSimulation();
     const [isMounted, setIsMounted] = React.useState(false);
+    const [acceptedOffers, setAcceptedOffers] = React.useState<Set<number>>(new Set());
+
 
     React.useEffect(() => {
         setIsMounted(true);
     }, []);
+
+    React.useEffect(() => {
+        setAcceptedOffers(new Set());
+    }, [offerCount]);
+
+    const handleAcceptOffer = (offerId: number) => {
+        setAcceptedOffers(prev => new Set(prev).add(offerId));
+    };
+
 
     const issues = [
         {
@@ -235,8 +246,14 @@ export default function MyDepopTab() {
                                     </div>
                                 </div>
                                 <div className="grid grid-cols-2 gap-2">
-                                    <Button variant="outline">Counter offer</Button>
-                                    <Button className="bg-foreground text-background hover:bg-foreground/90">Accept</Button>
+                                    <Button variant="outline" disabled={acceptedOffers.has(offer.id)}>Counter offer</Button>
+                                    {acceptedOffers.has(offer.id) ? (
+                                        <Button disabled className="bg-green-600 text-white hover:bg-green-600/90">
+                                            Accepted
+                                        </Button>
+                                    ) : (
+                                        <Button onClick={() => handleAcceptOffer(offer.id)} className="bg-foreground text-background hover:bg-foreground/90">Accept</Button>
+                                    )}
                                 </div>
                             </CardContent>
                         </Card>

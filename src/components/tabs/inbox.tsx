@@ -30,6 +30,56 @@ interface Message {
 
 const messages: Message[] = [
     {
+        id: 32,
+        type: 'message',
+        user: { name: 'threads_n_trends', avatar: 'https://images.unsplash.com/photo-1525134479668-1bee5c7c6845?w=40&h=40&fit=crop', avatarHint: 'woman looking down' },
+        text: 'Hey! Is this still up for grabs?',
+        time: '1m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1588117367389-92144391c4a3?w=64&h=64&fit=crop',
+        itemImageHint: 'checkered shirt'
+    },
+    {
+        id: 33,
+        type: 'message',
+        user: { name: 'archive_au', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=40&h=40&fit=crop', avatarHint: 'woman portrait smiling' },
+        text: 'Can I see more pictures?',
+        time: '2m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=64&h=64&fit=crop',
+        itemImageHint: 'yellow sneakers'
+    },
+    {
+        id: 34,
+        type: 'message',
+        user: { name: 'denim_dreams', avatar: 'https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?w=40&h=40&fit=crop', avatarHint: 'man with tattoos' },
+        text: 'What are the measurements?',
+        time: '3m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1604176354204-9268737828e4?w=64&h=64&fit=crop',
+        itemImageHint: 'blue jeans flat lay'
+    },
+    {
+        id: 35,
+        type: 'message',
+        user: { name: 'cozy_corner', avatar: 'https://images.unsplash.com/photo-1512413318999-52b5832c9bae?w=40&h=40&fit=crop', avatarHint: 'woman in sweater' },
+        text: 'is the price negotiable?',
+        time: '4m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1574945901103-3485a535b719?w=64&h=64&fit=crop',
+        itemImageHint: 'knitted sweater'
+    },
+    {
+        id: 36,
+        type: 'message',
+        user: { name: 'sunny_styles', avatar: 'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=40&h=40&fit=crop', avatarHint: 'woman in sunglasses' },
+        text: 'Hi, would you ship to Canada?',
+        time: '5m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=64&h=64&fit=crop',
+        itemImageHint: 'leather handbag'
+    },
+    {
         id: 27,
         type: 'bought',
         user: { name: 'retrorevival', avatar: 'https://placehold.co/40x40/d97706/FFFFFF.png?text=R', avatarHint: 'R logo' },
@@ -313,7 +363,7 @@ const messages: Message[] = [
         price: '$35',
         time: '1w ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1554970258-236582313674?w=64&h=64&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1554967533-b1567a978a48?w=64&h=64&fit=crop',
         itemImageHint: 'nature t-shirt'
     },
     {
@@ -418,7 +468,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function InboxTab() {
   const router = useRouter();
-  const { offerCount, saleCount, purchaseCount } = useSimulation();
+  const { offerCount, saleCount, purchaseCount, messageCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -428,11 +478,12 @@ export default function InboxTab() {
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
   const allSimulatedBought = messages.filter(msg => msg.type === 'bought' && msg.unread);
+  const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
 
   const displayedMessages = messages.filter(msg => {
     if (!isMounted) {
       // Before hydration, hide all simulated items
-      if (msg.type === 'buyer_offer' || (msg.type === 'sold' && msg.unread) || (msg.type === 'bought' && msg.unread)) {
+      if (msg.type === 'buyer_offer' || (msg.type === 'sold' && msg.unread) || (msg.type === 'bought' && msg.unread) || (msg.type === 'message' && msg.unread)) {
         return false;
       }
     } else {
@@ -448,6 +499,10 @@ export default function InboxTab() {
       if (msg.type === 'bought' && msg.unread) {
         const index = allSimulatedBought.findIndex(b => b.id === msg.id);
         return index < purchaseCount;
+      }
+      if (msg.type === 'message' && msg.unread) {
+        const index = allSimulatedMessages.findIndex(m => m.id === msg.id);
+        return index < messageCount;
       }
     }
     // Always show non-simulated messages

@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import BottomNav from '@/components/bottom-nav';
 import { useSimulation } from '@/contexts/simulation-context';
+import { cn } from '@/lib/utils';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -279,7 +280,7 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
     }
 
     return (
-        <div className="flex items-center gap-3 py-3 px-4 border-b">
+        <div className={cn("flex items-center gap-3 py-3 px-4 border-b", notification.unread && "bg-accent")}>
             {renderIconOrAvatar()}
             <div className="flex-grow min-w-0">
                 <p className="text-sm text-foreground">{notification.text}</p>

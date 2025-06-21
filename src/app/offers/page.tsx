@@ -166,7 +166,7 @@ function OffersPageContent({ onBack }: { onBack: () => void }) {
                 <h1 className="text-lg font-bold">Respond to offers {showOffers && `(${offerCount})`}</h1>
             </header>
             
-            <main className="p-4 space-y-4">
+            <main className="p-4 space-y-3">
               {showOffers ? (
                 offersData.slice(0, offerCount).map(offer => (
                     <Link href={`/chat/${offer.id}`} key={offer.id}>
@@ -207,5 +207,4 @@ export default function OffersRoute() {
         </div>
     );
 }
-
     

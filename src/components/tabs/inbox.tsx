@@ -30,6 +30,30 @@ interface Message {
 
 const messages: Message[] = [
     {
+        id: 46,
+        type: 'depop_message',
+        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        text: 'Your payout is on the way!',
+        time: '1m ago',
+        unread: true,
+    },
+    {
+        id: 47,
+        type: 'depop_message',
+        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        text: 'Action required: Please verify your identity.',
+        time: '2m ago',
+        unread: true,
+    },
+    {
+        id: 48,
+        type: 'depop_message',
+        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        text: 'Fee-free selling starts this weekend!',
+        time: '3m ago',
+        unread: true,
+    },
+    {
         id: 32,
         type: 'message',
         user: { name: 'threads_n_trends', avatar: 'https://images.unsplash.com/photo-1525134479668-1bee5c7c6845?w=40&h=40&fit=crop', avatarHint: 'woman looking down' },
@@ -560,7 +584,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function InboxTab() {
   const router = useRouter();
-  const { offerCount, saleCount, purchaseCount, messageCount } = useSimulation();
+  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -571,6 +595,7 @@ export default function InboxTab() {
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
   const allSimulatedBought = messages.filter(msg => msg.type === 'bought' && msg.unread);
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
+  const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
 
   const displayedMessages = messages.filter(msg => {
     // Always show static (already read) messages
@@ -600,6 +625,11 @@ export default function InboxTab() {
       const index = allSimulatedMessages.findIndex(m => m.id === msg.id);
       return index < messageCount;
     }
+    if (msg.type === 'depop_message' && msg.unread) {
+        const index = allDepopMessages.findIndex(m => m.id === msg.id);
+        return index < depopMessageCount;
+    }
+
 
     // Hide any other unread messages by default
     return false;

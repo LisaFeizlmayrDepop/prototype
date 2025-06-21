@@ -56,7 +56,7 @@ const ItemPlaceholder = () => (
 )
 
 export default function MyDepopTab() {
-    const { saleCount, offerCount } = useSimulation();
+    const { saleCount, offerCount, depopMessageCount } = useSimulation();
     const [isMounted, setIsMounted] = React.useState(false);
 
     React.useEffect(() => {
@@ -73,6 +73,21 @@ export default function MyDepopTab() {
             id: 2,
             respondBy: 'Respond in 1 day 4 hrs',
             item: { name: 'Vintage Jeans', reason: 'Not received' },
+        },
+        {
+            id: 3,
+            respondBy: 'Respond in 2 days',
+            item: { name: 'Nike Sneakers', reason: 'Item not as described' },
+        },
+        {
+            id: 4,
+            respondBy: 'Respond in 3 days',
+            item: { name: 'Summer Dress', reason: 'Damaged in transit' },
+        },
+        {
+            id: 5,
+            respondBy: 'Respond in 4 days',
+            item: { name: 'Leather Boots', reason: 'Not received' },
         },
     ];
 
@@ -135,7 +150,7 @@ export default function MyDepopTab() {
             shipBy: 'Ship in 4 days',
             item: { name: 'Summer Dress', details: '$30 • S' },
         },
-        {
+         {
             id: 5,
             shipBy: 'Ship in 1 day',
             item: { name: 'Leather Boots', details: '$120 • 8' },
@@ -271,6 +286,30 @@ export default function MyDepopTab() {
                                         </div>
                                     </DialogContent>
                                 </Dialog>
+                            </CardContent>
+                        </Card>
+                    ))}
+               </HorizontalScroller>
+            </Section>
+        )}
+
+        {isMounted && depopMessageCount > 0 && (
+            <Section title={`Order issues (${depopMessageCount})`} actionHref="/issues">
+               <HorizontalScroller>
+                    {issues.slice(0, depopMessageCount).map(item => (
+                        <Card key={item.id} className="w-64 flex-shrink-0">
+                            <CardContent className="p-3 space-y-2">
+                                <p className="text-destructive text-xs font-bold">{item.respondBy}</p>
+                                <div className="flex items-center gap-3">
+                                  <ItemPlaceholder />
+                                    <div>
+                                        <p className="font-bold text-sm">{item.item.name}</p>
+                                        <p className="text-xs text-muted-foreground">{item.item.reason}</p>
+                                    </div>
+                                </div>
+                                <Button className="w-full bg-foreground text-background hover:bg-foreground/90" asChild>
+                                    <Link href="/issues">Respond now</Link>
+                                </Button>
                             </CardContent>
                         </Card>
                     ))}

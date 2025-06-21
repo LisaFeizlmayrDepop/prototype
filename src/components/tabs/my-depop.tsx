@@ -130,7 +130,7 @@ export default function MyDepopTab() {
       </div>
       
       <div className="space-y-8">
-        <Section title="Order issues to respond to" actionHref="https://depophelp.zendesk.com/hc/en-gb/articles/4417829104657-Resolution-Centre-as-a-seller">
+        <Section title="Order issues to respond to" actionHref="/issues">
           <HorizontalScroller>
             <Card className="w-64 flex-shrink-0">
                 <CardContent className="p-3 space-y-2">

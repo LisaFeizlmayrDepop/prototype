@@ -114,7 +114,13 @@ const offersData: Offer[] = [
   }
 ];
 
-const OfferCard = ({ offer }: { offer: Offer }) => {
+interface OfferCardProps {
+  offer: Offer;
+  isAccepted: boolean;
+  onAccept: (offerId: number) => void;
+}
+
+const OfferCard = ({ offer, isAccepted, onAccept }: OfferCardProps) => {
   const router = useRouter();
 
   const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -155,8 +161,14 @@ const OfferCard = ({ offer }: { offer: Offer }) => {
           <p className="text-sm text-muted-foreground">{offer.item.description}</p>
         </div>
         <div className="grid grid-cols-2 gap-3 pt-1">
-            <Button variant="outline" className="font-bold">Counter</Button>
-            <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">Accept</Button>
+            <Button variant="outline" className="font-bold" disabled={isAccepted}>Counter</Button>
+            {isAccepted ? (
+                <Button disabled className="font-bold bg-green-600 text-white hover:bg-green-600/90">
+                    Accepted
+                </Button>
+            ) : (
+                <Button onClick={() => onAccept(offer.id)} className="font-bold bg-foreground text-background hover:bg-foreground/90">Accept</Button>
+            )}
         </div>
       </CardContent>
     </Card>
@@ -167,10 +179,20 @@ const OfferCard = ({ offer }: { offer: Offer }) => {
 function OffersPageContent({ onBack }: { onBack: () => void }) {
     const { offerCount } = useSimulation();
     const [isMounted, setIsMounted] = React.useState(false);
+    const [acceptedOffers, setAcceptedOffers] = React.useState<Set<number>>(new Set());
 
     React.useEffect(() => {
         setIsMounted(true);
     }, []);
+
+    // Reset accepted offers when offerCount changes
+    React.useEffect(() => {
+        setAcceptedOffers(new Set());
+    }, [offerCount]);
+
+    const handleAcceptOffer = (offerId: number) => {
+        setAcceptedOffers(prev => new Set(prev).add(offerId));
+    };
 
     const showOffers = isMounted && offerCount > 0;
 
@@ -186,7 +208,12 @@ function OffersPageContent({ onBack }: { onBack: () => void }) {
             <main className="p-4 space-y-3">
               {showOffers ? (
                 offersData.slice(0, offerCount).map(offer => (
-                  <OfferCard offer={offer} key={offer.id} />
+                  <OfferCard
+                    offer={offer}
+                    key={offer.id}
+                    isAccepted={acceptedOffers.has(offer.id)}
+                    onAccept={handleAcceptOffer}
+                  />
                 ))
               ) : (
                 <div className="text-center p-8 text-muted-foreground">

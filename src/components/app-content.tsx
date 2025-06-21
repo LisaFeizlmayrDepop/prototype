@@ -1,6 +1,10 @@
+
 "use client";
 
 import { useSearchParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { Cog } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
 import HomeTab from '@/components/tabs/home';
 import DiscoverTab from '@/components/tabs/discover';
@@ -49,6 +53,11 @@ export default function AppContent() {
           {renderContent()}
         </div>
         <BottomNav activeTab={activeTab} setActiveTab={handleSetTab} />
+        <Link href="/simulation" className="absolute bottom-24 right-4 z-20">
+            <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
+                <Cog className="h-6 w-6" />
+            </Button>
+        </Link>
       </div>
     </div>
   );

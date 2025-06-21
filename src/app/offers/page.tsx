@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
-import { ChevronLeft, X } from 'lucide-react';
+import { ChevronLeft, X, Cog } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
@@ -149,6 +149,11 @@ export default function OffersRoute() {
                     <OffersPageContent onBack={() => router.push('/?tab=inbox')} />
                 </div>
                 <BottomNav activeTab="inbox" setActiveTab={handleTabChange} />
+                <Link href="/simulation" className="absolute bottom-24 right-4 z-20">
+                    <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
+                        <Cog className="h-6 w-6" />
+                    </Button>
+                </Link>
             </div>
         </div>
     );

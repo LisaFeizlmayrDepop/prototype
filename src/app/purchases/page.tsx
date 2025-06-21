@@ -3,9 +3,10 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
-import { ChevronLeft, Shirt } from 'lucide-react';
+import { ChevronLeft, Shirt, Cog } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
@@ -80,6 +81,11 @@ export default function PurchasesRoute() {
                     <PurchasesPageContent onBack={() => router.push('/?tab=profile')} />
                 </div>
                 <BottomNav activeTab="profile" setActiveTab={handleTabChange} />
+                <Link href="/simulation" className="absolute bottom-24 right-4 z-20">
+                    <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
+                        <Cog className="h-6 w-6" />
+                    </Button>
+                </Link>
             </div>
         </div>
     );

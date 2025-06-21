@@ -4,9 +4,10 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ChevronLeft, LayoutGrid, ShoppingBag, Tag, Bell } from 'lucide-react';
+import { ChevronLeft, LayoutGrid, ShoppingBag, Tag, Bell, Cog } from 'lucide-react';
 import {
     Dialog,
     DialogContent,
@@ -259,6 +260,11 @@ export default function NotificationsPage() {
                 <div className="flex-grow overflow-y-auto pb-4 scrollbar-hide">
                     <NotificationsContent />
                 </div>
+                <Link href="/simulation" className="absolute bottom-4 right-4 z-20">
+                    <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
+                        <Cog className="h-6 w-6" />
+                    </Button>
+                </Link>
             </div>
         </div>
     );

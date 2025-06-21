@@ -5,7 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ChevronLeft, MoreHorizontal, ShieldCheck, ArrowRight, ShoppingBag, Eye, Shirt } from 'lucide-react';
+import { ChevronLeft, MoreHorizontal, ShieldCheck, ArrowRight, ShoppingBag, Eye, Shirt, Cog } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
 import {
@@ -628,6 +628,11 @@ const ChatPage = () => {
                         </Button>
                     </div>
                 </footer>
+                <Link href="/simulation" className="absolute bottom-24 right-4 z-20">
+                    <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
+                        <Cog className="h-6 w-6" />
+                    </Button>
+                </Link>
             </div>
         </div>
     )

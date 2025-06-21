@@ -9,6 +9,7 @@ import { ChevronLeft, X, Cog } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
+import { useSimulation } from '@/contexts/simulation-context';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -114,21 +115,29 @@ const OfferCard = ({ offer }: { offer: Offer }) => (
 
 
 function OffersPageContent({ onBack }: { onBack: () => void }) {
+    const { offerCount } = useSimulation();
+
     return (
         <div className="animate-fade-in bg-background">
             <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-center border-b">
                 <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
                     <ChevronLeft className="w-6 h-6" />
                 </Button>
-                <h1 className="text-lg font-bold">Respond to offers</h1>
+                <h1 className="text-lg font-bold">Respond to offers {offerCount > 0 && `(${offerCount})`}</h1>
             </header>
             
             <main className="p-4 space-y-4">
-              {offersData.map(offer => (
-                <Link href={`/chat/${offer.id}`} key={offer.id}>
-                    <OfferCard offer={offer} />
-                </Link>
-              ))}
+              {offerCount > 0 ? (
+                offersData.slice(0, offerCount).map(offer => (
+                    <Link href={`/chat/${offer.id}`} key={offer.id}>
+                        <OfferCard offer={offer} />
+                    </Link>
+                ))
+              ) : (
+                <div className="text-center p-8 text-muted-foreground">
+                    <p>No new offers to respond to.</p>
+                </div>
+              )}
             </main>
         </div>
     );

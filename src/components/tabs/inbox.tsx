@@ -140,7 +140,7 @@ const messages: Message[] = [
         user: {
           name: '5evak',
           avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop',
-          avatarHint: 'man profile picture'
+          avatarHint: 'man profile'
         },
         text: 'Offer received',
         price: '$820.00',
@@ -185,7 +185,7 @@ const messages: Message[] = [
         user: {
           name: 'thriftgod',
           avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop',
-          avatarHint: 'dog wearing glasses'
+          avatarHint: 'dog glasses'
         },
         text: 'Offer received',
         price: '$55.00',
@@ -245,7 +245,7 @@ const messages: Message[] = [
     {
         id: 20,
         type: 'sold',
-        user: { name: 'vintagevibes', avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop', avatarHint: 'dog wearing glasses' },
+        user: { name: 'vintagevibes', avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop', avatarHint: 'dog glasses' },
         text: 'You sold this item for $45',
         price: '$45',
         time: '3h ago',
@@ -263,34 +263,6 @@ const messages: Message[] = [
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=64&h=64&fit=crop',
         itemImageHint: 'summer dress',
-    },
-    {
-        id: 3,
-        type: 'depop_message',
-        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
-        text: 'Important update: Our selling fees are changing.',
-        time: '1h ago',
-        unread: false,
-    },
-    {
-        id: 4,
-        type: 'message',
-        user: { name: 'DenimDude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile' },
-        text: 'Hey! What\'s the waist measurement on those jeans?',
-        time: '3h ago',
-        unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop',
-        itemImageHint: 'denim jeans'
-    },
-    {
-        id: 5,
-        type: 'outgoing_read',
-        user: { name: 'molly mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
-        text: 'You: Hi! Is this dress still available?',
-        time: '4h ago',
-        unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=64&h=64&fit=crop',
-        itemImageHint: 'white dress'
     },
     {
         id: 6,
@@ -321,6 +293,35 @@ const messages: Message[] = [
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=64&h=64&fit=crop',
         itemImageHint: 'blue jeans'
+    },
+    // Static messages
+    {
+        id: 3,
+        type: 'depop_message',
+        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        text: 'Important update: Our selling fees are changing.',
+        time: '1h ago',
+        unread: false,
+    },
+    {
+        id: 4,
+        type: 'message',
+        user: { name: 'DenimDude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile' },
+        text: 'Hey! What\'s the waist measurement on those jeans?',
+        time: '3h ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop',
+        itemImageHint: 'denim jeans'
+    },
+    {
+        id: 5,
+        type: 'outgoing_read',
+        user: { name: 'molly mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
+        text: 'You: Hi! Is this dress still available?',
+        time: '4h ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=64&h=64&fit=crop',
+        itemImageHint: 'white dress'
     },
     {
         id: 10,
@@ -354,6 +355,97 @@ const messages: Message[] = [
         unread: false,
         itemImage: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=64&h=64&fit=crop',
         itemImageHint: 'handbag'
+    },
+    {
+        id: 37,
+        type: 'message',
+        user: { name: 'ThriftThreads', avatar: 'https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=40&h=40&fit=crop', avatarHint: 'woman yellow sweater' },
+        text: 'Can I get a discount for a bundle?',
+        time: '4d ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=64&h=64&fit=crop',
+        itemImageHint: 'woman t-shirt'
+    },
+    {
+        id: 38,
+        type: 'outgoing_read',
+        user: { name: 'grailed_gemz', avatar: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=40&h=40&fit=crop', avatarHint: 'man white t-shirt' },
+        text: 'You: Yep, still available!',
+        time: '4d ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=64&h=64&fit=crop',
+        itemImageHint: 'orange sneakers'
+    },
+    {
+        id: 39,
+        type: 'bought',
+        user: { name: 'seller6', avatar: 'https://placehold.co/40x40/c026d3/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        text: 'You bought this item for £25',
+        price: '£25',
+        time: '5d ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1579566346927-26d3d3f8c74d?w=64&h=64&fit=crop',
+        itemImageHint: 'hoodie'
+    },
+    {
+        id: 40,
+        type: 'message',
+        user: { name: 'VintageVogue', avatar: 'https://images.unsplash.com/photo-1488426862026-39b1ac7075d4?w=40&h=40&fit=crop', avatarHint: 'woman red hat' },
+        text: 'Do you have this in another size?',
+        time: '5d ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=64&h=64&fit=crop',
+        itemImageHint: 'plaid skirt'
+    },
+    {
+        id: 41,
+        type: 'sold',
+        user: { name: 'past_buyer_6', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        text: 'You sold this item for $42',
+        price: '$42',
+        time: '5d ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=64&h=64&fit=crop',
+        itemImageHint: 'fashionable woman'
+    },
+    {
+        id: 42,
+        type: 'message',
+        user: { name: '90s_Nostalgia', avatar: 'https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=40&h=40&fit=crop', avatarHint: 'woman bangs' },
+        text: 'Could you post a picture of the back?',
+        time: '6d ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1560256849-389b2a57567b?w=64&h=64&fit=crop',
+        itemImageHint: 'bomber jacket'
+    },
+    {
+        id: 43,
+        type: 'outgoing_read',
+        user: { name: 'style_hunter', avatar: 'https://images.unsplash.com/photo-1463453091185-61582044d556?w=40&h=40&fit=crop', avatarHint: 'man beard' },
+        text: 'You: Sorry, it just sold!',
+        time: '6d ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1581655353564-df123a5fa2d0?w=64&h=64&fit=crop',
+        itemImageHint: 'leather shoes'
+    },
+    {
+        id: 44,
+        type: 'bought',
+        user: { name: 'seller7', avatar: 'https://placehold.co/40x40/0891b2/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        text: 'You bought this item for £78',
+        price: '£78',
+        time: '1w ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1541089404513-5096a6a0d42a?w=64&h=64&fit=crop',
+        itemImageHint: 'winter coat'
+    },
+    {
+        id: 45,
+        type: 'depop_message',
+        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        text: 'Reminder: Update your shipping preferences.',
+        time: '1w ago',
+        unread: false,
     },
     {
         id: 22,
@@ -481,32 +573,36 @@ export default function InboxTab() {
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
 
   const displayedMessages = messages.filter(msg => {
-    if (!isMounted) {
-      // Before hydration, hide all simulated items
-      if (msg.type === 'buyer_offer' || (msg.type === 'sold' && msg.unread) || (msg.type === 'bought' && msg.unread) || (msg.type === 'message' && msg.unread)) {
-        return false;
-      }
-    } else {
-      // After hydration, filter based on simulation counts
-      if (msg.type === 'buyer_offer') {
-        const index = allBuyerOffers.findIndex(o => o.id === msg.id);
-        return index < offerCount;
-      }
-      if (msg.type === 'sold' && msg.unread) {
-        const index = allSimulatedSold.findIndex(s => s.id === msg.id);
-        return index < saleCount;
-      }
-      if (msg.type === 'bought' && msg.unread) {
-        const index = allSimulatedBought.findIndex(b => b.id === msg.id);
-        return index < purchaseCount;
-      }
-      if (msg.type === 'message' && msg.unread) {
-        const index = allSimulatedMessages.findIndex(m => m.id === msg.id);
-        return index < messageCount;
-      }
+    // Always show static (already read) messages
+    if (!msg.unread) {
+      return true;
     }
-    // Always show non-simulated messages
-    return true;
+
+    // Don't show any unread (simulated) messages on server/first render
+    if (!isMounted) {
+      return false;
+    }
+
+    // Show simulated messages based on their type and the simulation count
+    if (msg.type === 'buyer_offer') {
+      const index = allBuyerOffers.findIndex(o => o.id === msg.id);
+      return index < offerCount;
+    }
+    if (msg.type === 'sold' && msg.unread) {
+      const index = allSimulatedSold.findIndex(s => s.id === msg.id);
+      return index < saleCount;
+    }
+    if (msg.type === 'bought' && msg.unread) {
+      const index = allSimulatedBought.findIndex(b => b.id === msg.id);
+      return index < purchaseCount;
+    }
+    if (msg.type === 'message' && msg.unread) {
+      const index = allSimulatedMessages.findIndex(m => m.id === msg.id);
+      return index < messageCount;
+    }
+
+    // Hide any other unread messages by default
+    return false;
   });
   
   return (

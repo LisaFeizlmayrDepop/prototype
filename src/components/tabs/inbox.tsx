@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Bell, CheckCheck, Filter, Ticket, Copy, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useSimulation } from '@/contexts/simulation-context';
 
 type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'depop_message' | 'special_offer' | 'dismissed_offer' | 'bought' | 'sold' | 'outgoing_read';
 
@@ -254,6 +255,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function InboxTab() {
   const router = useRouter();
+  const { offerCount } = useSimulation();
   
   return (
     <div className="animate-fade-in bg-background">
@@ -271,19 +273,21 @@ export default function InboxTab() {
             </div>
         </header>
         
-        <div className="px-4 py-3 border-b">
-          <Link href="/offers" className="block cursor-pointer">
-            <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">
-                <Copy className="w-6 h-6 text-foreground" />
-                <span className="font-bold flex-grow">Respond to offers</span>
-                <div className="flex items-center gap-1.5">
-                    <div className="w-2 h-2 bg-destructive rounded-full"></div>
-                    <span className="text-destructive font-semibold text-sm">3 to action</span>
-                </div>
-                <ChevronRight className="w-5 h-5 text-muted-foreground" />
+        {offerCount > 0 && (
+            <div className="px-4 py-3 border-b">
+                <Link href="/offers" className="block cursor-pointer">
+                    <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">
+                        <Copy className="w-6 h-6 text-foreground" />
+                        <span className="font-bold flex-grow">Respond to offers</span>
+                        <div className="flex items-center gap-1.5">
+                            <div className="w-2 h-2 bg-destructive rounded-full"></div>
+                            <span className="text-destructive font-semibold text-sm">{offerCount} to action</span>
+                        </div>
+                        <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                    </div>
+                </Link>
             </div>
-          </Link>
-        </div>
+        )}
 
       <ul>
         {messages.map((msg) => (

@@ -16,6 +16,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog";
+import { useSimulation } from '@/contexts/simulation-context';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -103,19 +104,26 @@ const ShippingItemCard = ({ item }: { item: ShippingItem }) => (
 
 
 function ShippingPageContent({ onBack }: { onBack: () => void }) {
+    const { saleCount } = useSimulation();
+
     return (
         <div className="animate-fade-in bg-background">
             <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-center border-b">
                 <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
                     <ChevronLeft className="w-6 h-6" />
                 </Button>
-                <h1 className="text-lg font-bold">Orders to ship</h1>
+                <h1 className="text-lg font-bold">Orders to ship {saleCount > 0 && `(${saleCount})`}</h1>
             </header>
             
             <main>
-              {shippingData.map(item => (
+              {shippingData.slice(0, saleCount).map(item => (
                 <ShippingItemCard item={item} key={item.id} />
               ))}
+              {saleCount === 0 && (
+                <div className="text-center p-8 text-muted-foreground">
+                    <p>No orders to ship right now.</p>
+                </div>
+              )}
             </main>
         </div>
     );

@@ -1,0 +1,42 @@
+'use client';
+import { createContext, useContext, useState, ReactNode } from 'react';
+
+interface SimulationContextType {
+  saleCount: number;
+  setSaleCount: (count: number) => void;
+  offerCount: number;
+  setOfferCount: (count: number) => void;
+  alertCount: number;
+  setAlertCount: (count: number) => void;
+}
+
+const SimulationContext = createContext<SimulationContextType | undefined>(undefined);
+
+export function SimulationProvider({ children }: { children: ReactNode }) {
+  const [saleCount, setSaleCount] = useState(0);
+  const [offerCount, setOfferCount] = useState(0);
+  const [alertCount, setAlertCount] = useState(0);
+
+  const value = {
+    saleCount,
+    setSaleCount: (count: number) => setSaleCount(Math.max(0, count)),
+    offerCount,
+    setOfferCount: (count: number) => setOfferCount(Math.max(0, count)),
+    alertCount,
+    setAlertCount: (count: number) => setAlertCount(Math.max(0, count)),
+  };
+
+  return (
+    <SimulationContext.Provider value={value}>
+      {children}
+    </SimulationContext.Provider>
+  );
+}
+
+export function useSimulation() {
+  const context = useContext(SimulationContext);
+  if (context === undefined) {
+    throw new Error('useSimulation must be used within a SimulationProvider');
+  }
+  return context;
+}

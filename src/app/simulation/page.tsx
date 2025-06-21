@@ -1,25 +1,24 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import React from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ChevronLeft, ShoppingBag, Tag, AlertTriangle, Plus, Minus } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { useSimulation } from '@/contexts/simulation-context';
 
 function SimulationPageContent({ onBack }: { onBack: () => void }) {
-    const [saleCount, setSaleCount] = useState(0);
-    const [offerCount, setOfferCount] = useState(0);
-    const [alertCount, setAlertCount] = useState(0);
+    const { saleCount, setSaleCount, offerCount, setOfferCount, alertCount, setAlertCount } = useSimulation();
 
-    const Counter = ({ count, setCount }: { count: number, setCount: React.Dispatch<React.SetStateAction<number>> }) => (
+    const Counter = ({ count, setCount }: { count: number, setCount: (count: number) => void }) => (
         <div className="flex items-center gap-2">
-            <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => setCount(c => Math.max(0, c - 1))}>
+            <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => setCount(count - 1)}>
                 <Minus className="w-4 h-4" />
             </Button>
             <span className="font-mono text-center w-8 text-sm">{count}</span>
-            <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => setCount(c => c + 1)}>
+            <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => setCount(count + 1)}>
                 <Plus className="w-4 h-4" />
             </Button>
         </div>

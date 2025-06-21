@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useSimulation } from "@/contexts/simulation-context";
 
 const Section = ({ title, actionText = "See all", actionHref, children }: { title: string, actionText?: string, actionHref?: string, children: React.ReactNode }) => (
   <div className="space-y-3">
@@ -54,6 +55,8 @@ const ItemPlaceholder = () => (
 )
 
 export default function MyDepopTab() {
+    const { saleCount, offerCount, alertCount } = useSimulation();
+
     const issues = [
         {
             id: 1,
@@ -81,6 +84,13 @@ export default function MyDepopTab() {
         item: { description: 'Beige Trench Coat' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 21 hours'
+      },
+       {
+        id: 3,
+        user: { name: 'usretro' },
+        item: { description: 'Vintage Denim Jeans' },
+        offerPrice: '$820.00',
+        expiresIn: 'Expires in 14 hours'
       },
     ];
 
@@ -162,96 +172,102 @@ export default function MyDepopTab() {
       </div>
       
       <div className="space-y-8">
-        <Section title={`Order issues to respond to (${issues.length})`} actionHref="/issues">
-          <HorizontalScroller>
-            {issues.map(issue => (
-                <Card key={issue.id} className="w-64 flex-shrink-0">
-                    <CardContent className="p-3 space-y-2">
-                        <p className="text-destructive text-xs font-bold">{issue.respondBy}</p>
-                        <div className="flex items-center gap-3">
-                            <ItemPlaceholder />
-                            <div>
-                                <p className="font-bold text-sm">{issue.item.name}</p>
-                                <p className="text-xs text-muted-foreground">{issue.item.reason}</p>
-                            </div>
-                        </div>
-                        <Button asChild className="w-full bg-foreground text-background hover:bg-foreground/90">
-                        <Link href="https://depophelp.zendesk.com/hc/en-gb/articles/4417835938577-Resolution-Centre-for-buyers" target="_blank" rel="noopener noreferrer">
-                            Respond now
-                        </Link>
-                        </Button>
-                    </CardContent>
-                </Card>
-            ))}
-          </HorizontalScroller>
-        </Section>
-
-        <Section title={`Offers to review (${offers.length} offers)`} actionHref="/offers">
-           <HorizontalScroller>
-                {offers.map(offer => (
-                    <Card key={offer.id} className="w-64 flex-shrink-0">
+        {alertCount > 0 && (
+            <Section title={`Order issues to respond to (${alertCount})`} actionHref="/issues">
+              <HorizontalScroller>
+                {issues.slice(0, alertCount).map(issue => (
+                    <Card key={issue.id} className="w-64 flex-shrink-0">
                         <CardContent className="p-3 space-y-2">
-                            <div className="flex justify-between items-start">
-                                <p className="text-destructive text-xs font-bold">{offer.expiresIn}</p>
-                                <X className="w-4 h-4 text-muted-foreground cursor-pointer"/>
-                            </div>
-                            <div className="flex items-center gap-3">
-                              <ItemPlaceholder />
-                                <div>
-                                    <p className="font-bold text-sm">{offer.item.description}</p>
-                                    <p className="text-xs text-muted-foreground">{offer.offerPrice} • {offer.user.name}</p>
-                                </div>
-                            </div>
-                            <div className="grid grid-cols-2 gap-2">
-                                <Button variant="outline">Counter offer</Button>
-                                <Button className="bg-foreground text-background hover:bg-foreground/90">Accept</Button>
-                            </div>
-                        </CardContent>
-                    </Card>
-                ))}
-           </HorizontalScroller>
-        </Section>
-
-        <Section title={`Orders to ship (${shipping.length} orders)`} actionHref="/shipping">
-           <HorizontalScroller>
-                {shipping.map(item => (
-                    <Card key={item.id} className="w-64 flex-shrink-0">
-                        <CardContent className="p-3 space-y-2">
-                            <p className="text-destructive text-xs font-bold">{item.shipBy}</p>
+                            <p className="text-destructive text-xs font-bold">{issue.respondBy}</p>
                             <div className="flex items-center gap-3">
                                 <ItemPlaceholder />
                                 <div>
-                                    <p className="font-bold text-sm">{item.item.name}</p>
-                                    <p className="text-xs text-muted-foreground">{item.item.details}</p>
+                                    <p className="font-bold text-sm">{issue.item.name}</p>
+                                    <p className="text-xs text-muted-foreground">{issue.item.reason}</p>
                                 </div>
                             </div>
-                            <Dialog>
-                                <DialogTrigger asChild>
-                                    <Button className="w-full bg-foreground text-background hover:bg-foreground/90">View Shipping label</Button>
-                                </DialogTrigger>
-                                <DialogContent className="sm:max-w-[425px]">
-                                    <DialogHeader>
-                                        <DialogTitle>Shipping Label</DialogTitle>
-                                        <DialogDescription>
-                                            Scan this QR code at your shipping provider to print your label.
-                                        </DialogDescription>
-                                    </DialogHeader>
-                                    <div className="flex justify-center p-4">
-                                        <Image
-                                            src="https://placehold.co/256x256.png"
-                                            width={256}
-                                            height={256}
-                                            alt="Shipping QR Code"
-                                            data-ai-hint="qr code"
-                                        />
-                                    </div>
-                                </DialogContent>
-                            </Dialog>
+                            <Button asChild className="w-full bg-foreground text-background hover:bg-foreground/90">
+                            <Link href="https://depophelp.zendesk.com/hc/en-gb/articles/4417835938577-Resolution-Centre-for-buyers" target="_blank" rel="noopener noreferrer">
+                                Respond now
+                            </Link>
+                            </Button>
                         </CardContent>
                     </Card>
                 ))}
-           </HorizontalScroller>
-        </Section>
+              </HorizontalScroller>
+            </Section>
+        )}
+
+        {offerCount > 0 && (
+            <Section title={`Offers to review (${offerCount} offers)`} actionHref="/offers">
+               <HorizontalScroller>
+                    {offers.slice(0, offerCount).map(offer => (
+                        <Card key={offer.id} className="w-64 flex-shrink-0">
+                            <CardContent className="p-3 space-y-2">
+                                <div className="flex justify-between items-start">
+                                    <p className="text-destructive text-xs font-bold">{offer.expiresIn}</p>
+                                    <X className="w-4 h-4 text-muted-foreground cursor-pointer"/>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                  <ItemPlaceholder />
+                                    <div>
+                                        <p className="font-bold text-sm">{offer.item.description}</p>
+                                        <p className="text-xs text-muted-foreground">{offer.offerPrice} • {offer.user.name}</p>
+                                    </div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-2">
+                                    <Button variant="outline">Counter offer</Button>
+                                    <Button className="bg-foreground text-background hover:bg-foreground/90">Accept</Button>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    ))}
+               </HorizontalScroller>
+            </Section>
+        )}
+
+        {saleCount > 0 && (
+            <Section title={`Orders to ship (${saleCount} orders)`} actionHref="/shipping">
+               <HorizontalScroller>
+                    {shipping.slice(0, saleCount).map(item => (
+                        <Card key={item.id} className="w-64 flex-shrink-0">
+                            <CardContent className="p-3 space-y-2">
+                                <p className="text-destructive text-xs font-bold">{item.shipBy}</p>
+                                <div className="flex items-center gap-3">
+                                    <ItemPlaceholder />
+                                    <div>
+                                        <p className="font-bold text-sm">{item.item.name}</p>
+                                        <p className="text-xs text-muted-foreground">{item.item.details}</p>
+                                    </div>
+                                </div>
+                                <Dialog>
+                                    <DialogTrigger asChild>
+                                        <Button className="w-full bg-foreground text-background hover:bg-foreground/90">View Shipping label</Button>
+                                    </DialogTrigger>
+                                    <DialogContent className="sm:max-w-[425px]">
+                                        <DialogHeader>
+                                            <DialogTitle>Shipping Label</DialogTitle>
+                                            <DialogDescription>
+                                                Scan this QR code at your shipping provider to print your label.
+                                            </DialogDescription>
+                                        </DialogHeader>
+                                        <div className="flex justify-center p-4">
+                                            <Image
+                                                src="https://placehold.co/256x256.png"
+                                                width={256}
+                                                height={256}
+                                                alt="Shipping QR Code"
+                                                data-ai-hint="qr code"
+                                            />
+                                        </div>
+                                    </DialogContent>
+                                </Dialog>
+                            </CardContent>
+                        </Card>
+                    ))}
+               </HorizontalScroller>
+            </Section>
+        )}
         
         <Section title="Likes & Boards">
             <div className="grid grid-cols-2 gap-4 px-4">

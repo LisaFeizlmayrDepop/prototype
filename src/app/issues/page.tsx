@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
 import { ChevronLeft, Shirt } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import Link from 'next/link';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -52,7 +53,11 @@ const IssueItemCard = ({ item }: { item: IssueItem }) => (
                 <p className="font-bold text-sm">{item.item.name}</p>
                 <p className="text-xs text-muted-foreground">{item.item.reason}</p>
             </div>
-            <Button size="sm" className="h-9 bg-foreground text-background hover:bg-foreground/90 font-bold px-4">Respond now</Button>
+            <Button size="sm" className="h-9 bg-foreground text-background hover:bg-foreground/90 font-bold px-4" asChild>
+                <Link href="https://depophelp.zendesk.com/hc/en-gb/articles/4417835938577-Resolution-Centre-for-buyers" target="_blank" rel="noopener noreferrer">
+                    Respond now
+                </Link>
+            </Button>
         </div>
     </CardContent>
   </Card>

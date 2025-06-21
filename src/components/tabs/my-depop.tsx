@@ -41,11 +41,17 @@ const chartConfig = {
   },
 };
 
-const Section = ({ title, actionText = "See all", children }: { title: string, actionText?: string, children: React.ReactNode }) => (
+const Section = ({ title, actionText = "See all", actionHref, children }: { title: string, actionText?: string, actionHref?: string, children: React.ReactNode }) => (
   <div className="space-y-3">
     <div className="flex justify-between items-center px-4">
       <h2 className="font-bold text-lg">{title}</h2>
-      <Button variant="link" className="text-sm p-0 h-auto">{actionText}</Button>
+      {actionHref ? (
+        <Button variant="link" className="text-sm p-0 h-auto" asChild>
+          <Link href={actionHref}>{actionText}</Link>
+        </Button>
+      ) : (
+        <Button variant="link" className="text-sm p-0 h-auto">{actionText}</Button>
+      )}
     </div>
     {children}
   </div>
@@ -143,7 +149,7 @@ export default function MyDepopTab() {
           </HorizontalScroller>
         </Section>
 
-        <Section title="Offers to review (3 offers)">
+        <Section title="Offers to review (3 offers)" actionHref="/offers">
            <HorizontalScroller>
                 <Card className="w-64 flex-shrink-0">
                     <CardContent className="p-3 space-y-2">

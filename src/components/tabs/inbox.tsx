@@ -328,6 +328,14 @@ const messages: Message[] = [
         unread: false,
     },
     {
+        id: 45,
+        type: 'depop_message',
+        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        text: 'Reminder: Update your shipping preferences.',
+        time: '1w ago',
+        unread: false,
+    },
+    {
         id: 4,
         type: 'message',
         user: { name: 'DenimDude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile' },
@@ -464,14 +472,6 @@ const messages: Message[] = [
         itemImageHint: 'winter coat'
     },
     {
-        id: 45,
-        type: 'depop_message',
-        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
-        text: 'Reminder: Update your shipping preferences.',
-        time: '1w ago',
-        unread: false,
-    },
-    {
         id: 22,
         type: 'sold',
         user: { name: 'past_buyer_1', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
@@ -586,6 +586,7 @@ export default function InboxTab() {
   const router = useRouter();
   const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
+  const [showUnreadOnly, setShowUnreadOnly] = React.useState(false);
 
   React.useEffect(() => {
     setIsMounted(true);
@@ -597,7 +598,7 @@ export default function InboxTab() {
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
   const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
 
-  const displayedMessages = messages.filter(msg => {
+  let displayedMessages = messages.filter(msg => {
     // Always show static (already read) messages
     if (!msg.unread) {
       return true;
@@ -635,13 +636,17 @@ export default function InboxTab() {
     return false;
   });
   
+  if (showUnreadOnly) {
+    displayedMessages = displayedMessages.filter(msg => msg.unread);
+  }
+  
   return (
     <div className="animate-fade-in bg-background">
         <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-2 flex justify-between items-center border-b">
             <div className="w-20"></div> {/* Spacer */}
             <h1 className="text-xl font-bold text-center">Inbox</h1>
             <div className="flex items-center gap-0 w-20 justify-end">
-                <Button variant="ghost" size="icon" className="h-9 w-9">
+                <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
                     <Filter className="w-6 h-6" />
                 </Button>
                 <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
@@ -651,7 +656,7 @@ export default function InboxTab() {
             </div>
         </header>
         
-        {isMounted && offerCount > 0 && (
+        {isMounted && offerCount > 0 && !showUnreadOnly && (
             <div className="px-4 py-3 border-b">
                 <Link href="/offers" className="block cursor-pointer">
                     <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">

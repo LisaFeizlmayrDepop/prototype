@@ -53,15 +53,48 @@ const notificationsData: Notification[] = [
         itemImage: { src: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=100&h=100&fit=crop', hint: 'cream top' },
         text: <>Congrats! You sold an item to <b>babyguava</b>.</>,
         time: '5 MINUTES AGO',
-        cta: { text: 'Ship it' }
+        cta: { text: 'Ship it' },
+        unread: true,
     },
     {
-        id: 2,
+        id: 50,
         type: 'sold',
-        user: { name: 'babyguava' },
-        itemImage: { src: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=100&h=100&fit=crop', hint: 'cream top' },
-        text: <>Congrats! You sold an item to <b>babyguava</b>.</>,
-        time: '5 MINUTES AGO',
+        user: { name: 'sneakerfan' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop', hint: 'red sneaker' },
+        text: <>Congrats! You sold an item to <b>sneakerfan</b>.</>,
+        time: '10 MINUTES AGO',
+        cta: { text: 'Ship it' },
+        unread: true,
+    },
+    {
+        id: 51,
+        type: 'sold',
+        user: { name: 'vintagevibes' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1584735174965-48c48d7edfde?w=100&h=100&fit=crop', hint: 'denim jacket' },
+        text: <>Congrats! You sold an item to <b>vintagevibes</b>.</>,
+        time: '12 MINUTES AGO',
+        cta: { text: 'Ship it' },
+        unread: true,
+    },
+    {
+        id: 52,
+        type: 'sold',
+        user: { name: 'dresslover' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=100&h=100&fit=crop', hint: 'summer dress' },
+        text: <>Congrats! You sold an item to <b>dresslover</b>.</>,
+        time: '15 MINUTES AGO',
+        cta: { text: 'Ship it' },
+        unread: true,
+    },
+    {
+        id: 53,
+        type: 'sold',
+        user: { name: 'bootcollector' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=100&h=100&fit=crop', hint: 'leather boots' },
+        text: <>Congrats! You sold an item to <b>bootcollector</b>.</>,
+        time: '20 MINUTES AGO',
+        cta: { text: 'Ship it' },
+        unread: true,
     },
     {
         id: 3,
@@ -299,34 +332,40 @@ export default function NotificationsPage() {
     const handleTabChange = (tabId: Tab) => {
         router.push(`/?tab=${tabId}`);
     };
-    const { likeCount } = useSimulation();
+    const { saleCount, likeCount } = useSimulation();
     const [isMounted, setIsMounted] = React.useState(false);
 
     React.useEffect(() => {
         setIsMounted(true);
     }, []);
 
+    const allSimulatedSales = notificationsData.filter(n => n.type === 'sold' && n.unread);
     const allSimulatedLikes = notificationsData.filter(n => n.type === 'liked' && n.unread);
 
     const displayedNotifications = notificationsData.filter(notification => {
-        // Show non-unread (static) notifications, unless they are of type 'liked'
+        // Static notifications
         if (!notification.unread) {
-            return notification.type !== 'liked';
+            return true;
         }
 
-        // Don't show any unread (simulated) messages on server/first render
+        // Don't render simulated notifications on server
         if (!isMounted) {
             return false;
         }
 
-        // Handle simulated 'liked' notifications
+        // Simulated notifications
+        if (notification.type === 'sold') {
+            const index = allSimulatedSales.findIndex(n => n.id === notification.id);
+            return index < saleCount;
+        }
+        
         if (notification.type === 'liked') {
             const index = allSimulatedLikes.findIndex(n => n.id === notification.id);
             return index < likeCount;
         }
 
-        // Show other unread notifications (if any were added for other simulations)
-        return true;
+        // Hide any other unread notifications
+        return false;
     });
 
     return (

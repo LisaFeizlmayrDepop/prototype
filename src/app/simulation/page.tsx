@@ -75,8 +75,8 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <Separator />
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <Bell className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">Depop message received</span>
+                                <AlertTriangle className="w-5 h-5 text-muted-foreground" />
+                                <span className="text-sm font-medium">Dispute</span>
                             </div>
                             <Counter count={depopMessageCount} setCount={setDepopMessageCount} />
                         </div>

@@ -262,6 +262,12 @@ export default function InboxTab() {
   React.useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
+  const otherMessages = messages.filter(msg => msg.type !== 'buyer_offer');
+  
+  const displayedBuyerOffers = isMounted ? allBuyerOffers.slice(0, offerCount) : [];
+  const displayedMessages = [...displayedBuyerOffers, ...otherMessages];
   
   return (
     <div className="animate-fade-in bg-background">
@@ -296,7 +302,7 @@ export default function InboxTab() {
         )}
 
       <ul>
-        {messages.map((msg) => (
+        {displayedMessages.map((msg) => (
           <MessageItem key={msg.id} msg={msg} />
         ))}
       </ul>

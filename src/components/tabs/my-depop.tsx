@@ -179,7 +179,7 @@ export default function MyDepopTab() {
             </div>
           </div>
         </div>
-        <Button variant="outline" className="w-full font-bold" asChild>
+        <Button className="w-full font-bold bg-foreground text-background hover:bg-foreground/90" asChild>
           <Link href="/shop">View shop</Link>
         </Button>
       </div>

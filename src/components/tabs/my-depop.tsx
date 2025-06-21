@@ -120,7 +120,11 @@ export default function MyDepopTab() {
                     <ReceiptText className="w-6 h-6 mb-1"/> Sold
                 </Link>
             </Button>
-          <Button variant="outline" className="flex-col h-20"><Percent className="w-6 h-6 mb-1"/> Purchases</Button>
+            <Button variant="outline" className="flex-col h-20" asChild>
+              <Link href="/purchases">
+                <Percent className="w-6 h-6 mb-1"/> Purchases
+              </Link>
+            </Button>
           <Button variant="outline" className="flex-col h-20" asChild>
             <Link href="/offers">
                 <Info className="w-6 h-6 mb-1"/> Offers

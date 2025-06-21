@@ -125,7 +125,11 @@ export default function MyDepopTab() {
         </div>
         <div className="grid grid-cols-2 gap-2">
           <Button variant="outline" className="flex-col h-20"><Wallet className="w-6 h-6 mb-1"/> Balance</Button>
-          <Button variant="outline" className="flex-col h-20"><LifeBuoy className="w-6 h-6 mb-1"/> Support</Button>
+          <Button variant="outline" className="flex-col h-20" asChild>
+            <Link href="https://depophelp.zendesk.com/hc/en-gb/requests/new?ticket_form_id=6804528236049" target="_blank" rel="noopener noreferrer">
+              <LifeBuoy className="w-6 h-6 mb-1"/> Support
+            </Link>
+          </Button>
         </div>
       </div>
       

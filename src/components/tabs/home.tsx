@@ -90,27 +90,24 @@ const TasksOverview = () => {
 
     return (
         <div>
-            <div className="flex justify-between items-center mb-2">
+            <div className="flex justify-between items-center mb-3">
               <h2 className="font-bold text-lg">Things to do</h2>
             </div>
-            <Card className="shadow-none rounded-lg border">
-                <CardContent className="p-0">
-                   <ul className="divide-y divide-border">
-                        {tasks.map(task => (
-                           <li key={task.id}>
-                             <Link href={task.href} className="flex items-center gap-4 p-4 hover:bg-accent active:bg-neutral-100 transition-colors">
-                               <task.icon className="w-5 h-5 text-muted-foreground" />
-                               <div className="flex-grow">
-                                 <p className="font-semibold text-sm">{task.title}</p>
-                                 <p className="text-xs text-muted-foreground">{task.description}</p>
-                               </div>
-                               <ChevronRight className="w-5 h-5 text-muted-foreground" />
-                             </Link>
-                           </li>
-                        ))}
-                   </ul>
-                </CardContent>
-            </Card>
+            <div className="flex overflow-x-auto gap-3 pb-2 scrollbar-hide -mx-4 px-4">
+                {tasks.map(task => (
+                    <Link key={task.id} href={task.href} className="block w-44 flex-shrink-0">
+                        <Card className="h-full hover:bg-accent/80 shadow-none border rounded-xl">
+                            <CardContent className="p-3">
+                                <div className="bg-primary/10 text-primary rounded-lg p-2 w-fit mb-3">
+                                    <task.icon className="w-5 h-5" />
+                                </div>
+                                <p className="font-bold text-sm leading-tight">{task.title}</p>
+                                <p className="text-xs text-muted-foreground mt-1">{task.description}</p>
+                            </CardContent>
+                        </Card>
+                    </Link>
+                ))}
+            </div>
         </div>
     );
 };

@@ -10,7 +10,7 @@ import { Separator } from '@/components/ui/separator';
 import { useSimulation } from '@/contexts/simulation-context';
 
 function SimulationPageContent({ onBack }: { onBack: () => void }) {
-    const { saleCount, setSaleCount, offerCount, setOfferCount, purchaseCount, setPurchaseCount, messageCount, setMessageCount, depopMessageCount, setDepopMessageCount } = useSimulation();
+    const { saleCount, setSaleCount, offerCount, setOfferCount, purchaseCount, setPurchaseCount, messageCount, setMessageCount, disputeCount, setDisputeCount, depopMessageCount, setDepopMessageCount } = useSimulation();
 
     const Counter = ({ count, setCount }: { count: number, setCount: (count: number) => void }) => (
         <div className="flex items-center gap-2">
@@ -75,10 +75,18 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <Separator />
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
+                                <Bell className="w-5 h-5 text-muted-foreground" />
+                                <span className="text-sm font-medium">Depop message received</span>
+                            </div>
+                            <Counter count={depopMessageCount} setCount={setDepopMessageCount} />
+                        </div>
+                        <Separator />
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-3">
                                 <AlertTriangle className="w-5 h-5 text-muted-foreground" />
                                 <span className="text-sm font-medium">Dispute</span>
                             </div>
-                            <Counter count={depopMessageCount} setCount={setDepopMessageCount} />
+                            <Counter count={disputeCount} setCount={setDisputeCount} />
                         </div>
                     </CardContent>
                 </Card>

@@ -56,7 +56,7 @@ const ItemPlaceholder = () => (
 )
 
 export default function MyDepopTab() {
-    const { saleCount, offerCount, depopMessageCount } = useSimulation();
+    const { saleCount, offerCount, disputeCount } = useSimulation();
     const [isMounted, setIsMounted] = React.useState(false);
 
     React.useEffect(() => {
@@ -293,10 +293,10 @@ export default function MyDepopTab() {
             </Section>
         )}
 
-        {isMounted && depopMessageCount > 0 && (
-            <Section title={`Order issues (${depopMessageCount})`} actionHref="/issues">
+        {isMounted && disputeCount > 0 && (
+            <Section title={`Order issues (${disputeCount})`} actionHref="/issues">
                <HorizontalScroller>
-                    {issues.slice(0, depopMessageCount).map(item => (
+                    {issues.slice(0, disputeCount).map(item => (
                         <Card key={item.id} className="w-64 flex-shrink-0">
                             <CardContent className="p-3 space-y-2">
                                 <p className="text-destructive text-xs font-bold">{item.respondBy}</p>

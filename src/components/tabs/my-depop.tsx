@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -316,7 +315,7 @@ export default function MyDepopTab() {
                </HorizontalScroller>
             </Section>
         )}
-        
+
         <Section title="Likes & Boards">
             <div className="grid grid-cols-2 gap-4 px-4">
                 <Card>

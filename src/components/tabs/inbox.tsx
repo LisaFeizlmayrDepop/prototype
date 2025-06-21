@@ -774,6 +774,12 @@ export default function InboxTab() {
   if (showUnreadOnly) {
     displayedMessages = displayedMessages.filter(msg => msg.unread);
   }
+
+  displayedMessages.sort((a, b) => {
+    if (a.unread && !b.unread) return -1;
+    if (!a.unread && b.unread) return 1;
+    return 0;
+  });
   
   return (
     <div className="animate-fade-in bg-background">

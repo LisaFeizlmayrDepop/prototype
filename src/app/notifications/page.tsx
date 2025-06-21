@@ -117,13 +117,6 @@ const notificationsData: Notification[] = [
         text: <><b>kortum</b> started following you.</>,
         time: '5 MINUTES AGO',
         cta: { text: 'Follow' }
-    },
-    {
-        id: 10,
-        type: 'fb_friend',
-        user: { name: 'smanazo', avatar: 'https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?w=50&h=50&fit=crop', avatarHint: 'man with glasses', verified: true },
-        text: <>Your Facebook friend Sofia is now using Depop with the username <b>smanazo</b></>,
-        time: '5 MINUTES AGO',
     }
 ];
 

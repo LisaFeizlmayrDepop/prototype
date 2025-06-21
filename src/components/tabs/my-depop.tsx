@@ -13,7 +13,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
-  ChevronRight,
   Info,
   LifeBuoy,
   Percent,
@@ -164,16 +163,9 @@ export default function MyDepopTab() {
     <div className="animate-fade-in bg-background pb-24">
        <header className="p-4 flex justify-between items-center">
         <h1 className="text-2xl font-bold font-headline">My Depop</h1>
-        <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" asChild>
-                <Link href="/shop">
-                    <ChevronRight className="w-6 h-6" />
-                </Link>
-            </Button>
-        </div>
       </header>
 
-      <div className="px-4 pb-6">
+      <div className="px-4 pb-6 space-y-4">
         <div className="flex items-center space-x-4">
           <Avatar className="h-16 w-16">
             <AvatarImage src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=64&h=64&fit=crop" data-ai-hint="profile avatar" alt="ayla_vintage" />
@@ -187,6 +179,9 @@ export default function MyDepopTab() {
             </div>
           </div>
         </div>
+        <Button variant="outline" className="w-full font-bold" asChild>
+          <Link href="/shop">View shop</Link>
+        </Button>
       </div>
 
       <div className="px-4 pb-6 space-y-2">

@@ -124,7 +124,11 @@ export default function MyDepopTab() {
           </Button>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <Button variant="outline" className="flex-col h-20"><Wallet className="w-6 h-6 mb-1"/> Balance</Button>
+           <Button variant="outline" className="flex-col h-20" asChild>
+            <Link href="/balance">
+              <Wallet className="w-6 h-6 mb-1"/> Balance
+            </Link>
+          </Button>
           <Button variant="outline" className="flex-col h-20" asChild>
             <Link href="/support">
               <LifeBuoy className="w-6 h-6 mb-1"/> Support

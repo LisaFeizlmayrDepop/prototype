@@ -114,37 +114,54 @@ const offersData: Offer[] = [
   }
 ];
 
-const OfferCard = ({ offer }: { offer: Offer }) => (
-  <Card className="overflow-hidden shadow-none border-none bg-secondary/70 rounded-xl hover:bg-secondary">
-    <CardContent className="p-4 space-y-4">
-      <div className="flex justify-between items-start">
-        <p className="text-sm text-muted-foreground">{offer.expiresIn}</p>
-        <Button variant="ghost" size="icon" className="h-6 w-6 -mr-2 -mt-1 text-muted-foreground">
-          <X className="w-5 h-5" />
-        </Button>
-      </div>
-      <div className="flex items-center justify-between">
+const OfferCard = ({ offer }: { offer: Offer }) => {
+  const router = useRouter();
+
+  const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Prevent navigation if a button inside the card is clicked.
+    if ((e.target as HTMLElement).closest('button')) {
+      e.stopPropagation();
+      return;
+    }
+    router.push(`/chat/${offer.id}`);
+  };
+  
+  return (
+    <Card className="overflow-hidden shadow-none border-none bg-secondary/70 rounded-xl hover:bg-secondary cursor-pointer" onClick={handleCardClick}>
+      <CardContent className="p-4 space-y-4">
+        <div className="flex justify-between items-start">
+          <p className="text-sm text-muted-foreground">{offer.expiresIn}</p>
+          <Button variant="ghost" size="icon" className="h-6 w-6 -mr-2 -mt-1 text-muted-foreground">
+            <X className="w-5 h-5" />
+          </Button>
+        </div>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Avatar className="h-8 w-8">
+              <AvatarImage src={offer.user.avatar} data-ai-hint={offer.user.avatarHint} />
+              <AvatarFallback>{offer.user.name.substring(0, 1)}</AvatarFallback>
+            </Avatar>
+            <p className="font-bold text-sm">{offer.user.name}</p>
+          </div>
+          <div className="text-right">
+              <p className="font-bold text-base">{offer.offerPrice}</p>
+              <p className="text-sm text-muted-foreground line-through">{offer.originalPrice}</p>
+          </div>
+        </div>
         <div className="flex items-center gap-3">
-          <Avatar className="h-8 w-8">
-            <AvatarImage src={offer.user.avatar} data-ai-hint={offer.user.avatarHint} />
-            <AvatarFallback>{offer.user.name.substring(0, 1)}</AvatarFallback>
-          </Avatar>
-          <p className="font-bold text-sm">{offer.user.name}</p>
+          <div className="w-16 h-16 bg-muted rounded-lg overflow-hidden flex-shrink-0">
+            <Image src={offer.item.image} alt={offer.item.imageHint} data-ai-hint={offer.item.imageHint} width={64} height={64} className="object-cover" />
+          </div>
+          <p className="text-sm text-muted-foreground">{offer.item.description}</p>
         </div>
-        <div className="text-right">
-            <p className="font-bold text-base">{offer.offerPrice}</p>
-            <p className="text-sm text-muted-foreground line-through">{offer.originalPrice}</p>
+        <div className="grid grid-cols-2 gap-3 pt-1">
+            <Button variant="outline" className="font-bold">Counter</Button>
+            <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">Accept</Button>
         </div>
-      </div>
-      <div className="flex items-center gap-3">
-        <div className="w-16 h-16 bg-muted rounded-lg overflow-hidden flex-shrink-0">
-          <Image src={offer.item.image} alt={offer.item.imageHint} data-ai-hint={offer.item.imageHint} width={64} height={64} className="object-cover" />
-        </div>
-        <p className="text-sm text-muted-foreground">{offer.item.description}</p>
-      </div>
-    </CardContent>
-  </Card>
-);
+      </CardContent>
+    </Card>
+  );
+};
 
 
 function OffersPageContent({ onBack }: { onBack: () => void }) {
@@ -169,9 +186,7 @@ function OffersPageContent({ onBack }: { onBack: () => void }) {
             <main className="p-4 space-y-3">
               {showOffers ? (
                 offersData.slice(0, offerCount).map(offer => (
-                    <Link href={`/chat/${offer.id}`} key={offer.id}>
-                        <OfferCard offer={offer} />
-                    </Link>
+                  <OfferCard offer={offer} key={offer.id} />
                 ))
               ) : (
                 <div className="text-center p-8 text-muted-foreground">

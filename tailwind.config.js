@@ -97,6 +97,10 @@ module.exports = {
         'fade-in-up': {
           'from': { opacity: '0', transform: 'translateY(20px)' },
           'to': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fall': {
+          '0%': { transform: 'translateY(-10vh) rotate(0deg)', opacity: '1' },
+          '100%': { transform: 'translateY(110vh) rotate(720deg)', opacity: '0' },
         }
       },
       animation: {
@@ -106,6 +110,7 @@ module.exports = {
         'spin-slow': 'spin 5s linear infinite',
         'cha-ching-text': 'cha-ching-text 1s ease-in-out forwards, fade-in 0.5s ease-out forwards',
         'fade-in-up': 'fade-in-up 0.5s ease-out 0.2s forwards',
+        'fall': 'fall 4s linear infinite',
       },
     },
   },

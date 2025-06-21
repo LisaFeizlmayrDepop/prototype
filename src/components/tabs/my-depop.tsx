@@ -78,25 +78,39 @@ export default function MyDepopTab() {
 
     const offers = [
       {
-        id: 1,
+        id: 13,
         user: { name: '5evak' },
         item: { description: 'Vintage T-Shirt' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 21 hours'
       },
       {
-        id: 2,
+        id: 14,
         user: { name: 'payne_ella136' },
         item: { description: 'Beige Trench Coat' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 21 hours'
       },
-       {
-        id: 3,
+      {
+        id: 15,
         user: { name: 'usretro' },
         item: { description: 'Vintage Denim Jeans' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 14 hours'
+      },
+      {
+        id: 16,
+        user: { name: 'thriftgod' },
+        item: { description: 'Patterned T-Shirt' },
+        offerPrice: '$55.00',
+        expiresIn: 'Expires in 10 hours'
+      },
+      {
+        id: 17,
+        user: { name: 'stylequeen' },
+        item: { description: 'Brown Jacket' },
+        offerPrice: '$95.00',
+        expiresIn: 'Expires in 18 hours'
       },
     ];
 
@@ -307,3 +321,5 @@ export default function MyDepopTab() {
     </div>
   );
 }
+
+    

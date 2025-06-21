@@ -361,7 +361,43 @@ const chats = {
             { type: 'date', content: 'June 20 2024' },
             { type: 'user', content: 'Can you do $820?', time: '11:15' },
         ]
-    }
+    },
+    '16': {
+        username: 'thriftgod',
+        userAvatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop',
+        userAvatarHint: 'dog wearing glasses',
+        offerReceived: true,
+        sold: false,
+        item: {
+            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&h=100&fit=crop',
+            imageHint: 'patterned t-shirt',
+            name: 'Patterned T-Shirt',
+            description: 'Original Price: $70.00',
+            offerPrice: '$55.00',
+        },
+        messages: [
+            { type: 'date', content: 'June 21 2024' },
+            { type: 'user', content: 'Would you take $55?', time: '14:00' },
+        ]
+    },
+    '17': {
+        username: 'stylequeen',
+        userAvatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman fashion model',
+        offerReceived: true,
+        sold: false,
+        item: {
+            image: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=100&h=100&fit=crop',
+            imageHint: 'brown jacket',
+            name: 'Brown Jacket',
+            description: 'Original Price: $120.00',
+            offerPrice: '$95.00',
+        },
+        messages: [
+            { type: 'date', content: 'June 21 2024' },
+            { type: 'user', content: 'I can do $95 for this', time: '14:30' },
+        ]
+    },
 };
 
 type ChatId = keyof typeof chats;
@@ -639,3 +675,5 @@ const ChatPage = () => {
 }
 
 export default ChatPage;
+
+    

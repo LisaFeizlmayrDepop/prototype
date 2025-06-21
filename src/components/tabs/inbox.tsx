@@ -75,6 +75,36 @@ const messages: Message[] = [
         itemImageHint: 'denim jeans',
     },
     {
+        id: 16,
+        type: 'buyer_offer',
+        user: {
+          name: 'thriftgod',
+          avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop',
+          avatarHint: 'dog wearing glasses'
+        },
+        text: 'Offer received',
+        price: '$55.00',
+        time: '30m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop',
+        itemImageHint: 'patterned t-shirt',
+    },
+    {
+        id: 17,
+        type: 'buyer_offer',
+        user: {
+          name: 'stylequeen',
+          avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop',
+          avatarHint: 'woman fashion model'
+        },
+        text: 'Offer received',
+        price: '$95.00',
+        time: '35m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=100&h=100&fit=crop',
+        itemImageHint: 'brown jacket',
+    },
+    {
         id: 1,
         type: 'bought',
         user: { name: 'seller', avatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=U', avatarHint: 'U logo' },
@@ -309,3 +339,5 @@ export default function InboxTab() {
     </div>
   );
 }
+
+    

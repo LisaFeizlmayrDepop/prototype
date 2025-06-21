@@ -80,6 +80,38 @@ const offersData: Offer[] = [
     originalPrice: '$1,000.00',
     expiresIn: 'Expires in 14 hours'
   },
+  {
+    id: 16,
+    user: {
+      name: 'thriftgod',
+      avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop',
+      avatarHint: 'dog wearing glasses'
+    },
+    item: {
+      image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=80&h=80&fit=crop',
+      imageHint: 'patterned t-shirt',
+      description: 'Patterned T-Shirt'
+    },
+    offerPrice: '$55.00',
+    originalPrice: '$70.00',
+    expiresIn: 'Expires in 10 hours'
+  },
+  {
+    id: 17,
+    user: {
+      name: 'stylequeen',
+      avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop',
+      avatarHint: 'woman fashion model'
+    },
+    item: {
+      image: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=80&h=80&fit=crop',
+      imageHint: 'brown jacket',
+      description: 'Brown Jacket'
+    },
+    offerPrice: '$95.00',
+    originalPrice: '$120.00',
+    expiresIn: 'Expires in 18 hours'
+  }
 ];
 
 const OfferCard = ({ offer }: { offer: Offer }) => (
@@ -175,3 +207,5 @@ export default function OffersRoute() {
         </div>
     );
 }
+
+    

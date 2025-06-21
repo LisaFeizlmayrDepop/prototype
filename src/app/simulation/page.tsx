@@ -52,7 +52,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <Tag className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">New User Offer</span>
+                                <span className="text-sm font-medium">New offer from buyer</span>
                             </div>
                             <Counter count={offerCount} setCount={setOfferCount} />
                         </div>

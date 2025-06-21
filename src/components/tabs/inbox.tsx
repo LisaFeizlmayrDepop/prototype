@@ -286,7 +286,7 @@ const messages: Message[] = [
         time: '4h ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=64&h=64&fit=crop',
-        itemImageHint: 'summer dress',
+        itemImageHint: 'summer dress'
     },
     {
         id: 6,
@@ -584,13 +584,15 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function InboxTab() {
   const router = useRouter();
-  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount } = useSimulation();
+  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   const [showUnreadOnly, setShowUnreadOnly] = React.useState(false);
 
   React.useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  const hasUnreadNotifications = isMounted && likeCount > 0;
 
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
@@ -651,7 +653,9 @@ export default function InboxTab() {
                 </Button>
                 <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
                     <Bell className="w-6 h-6" />
-                    <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-red-500 ring-1 ring-background"></div>
+                    {hasUnreadNotifications && (
+                        <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-red-500 ring-1 ring-background"></div>
+                    )}
                 </Button>
             </div>
         </header>

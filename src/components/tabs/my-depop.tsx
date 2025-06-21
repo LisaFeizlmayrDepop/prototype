@@ -158,7 +158,11 @@ export default function MyDepopTab() {
                             <p className="text-xs text-muted-foreground">Item not as described</p>
                         </div>
                     </div>
-                    <Button className="w-full bg-foreground text-background hover:bg-foreground/90">Respond now</Button>
+                    <Button asChild className="w-full bg-foreground text-background hover:bg-foreground/90">
+                      <Link href="https://depophelp.zendesk.com/hc/en-gb/articles/4417835938577-Resolution-Centre-for-buyers" target="_blank" rel="noopener noreferrer">
+                        Respond now
+                      </Link>
+                    </Button>
                 </CardContent>
             </Card>
              <Card className="w-64 flex-shrink-0">
@@ -171,7 +175,11 @@ export default function MyDepopTab() {
                             <p className="text-xs text-muted-foreground">Not received</p>
                         </div>
                     </div>
-                    <Button className="w-full bg-foreground text-background hover:bg-foreground/90">Respond now</Button>
+                    <Button asChild className="w-full bg-foreground text-background hover:bg-foreground/90">
+                      <Link href="https://depophelp.zendesk.com/hc/en-gb/articles/4417835938577-Resolution-Centre-for-buyers" target="_blank" rel="noopener noreferrer">
+                        Respond now
+                      </Link>
+                    </Button>
                 </CardContent>
             </Card>
           </HorizontalScroller>

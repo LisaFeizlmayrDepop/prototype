@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -315,6 +316,19 @@ export default function MyDepopTab() {
                </HorizontalScroller>
             </Section>
         )}
+
+        <Section title="Your stats" actionText="View all" actionHref="#">
+          <div className="px-4">
+            <Image
+              src="https://placehold.co/600x300.png"
+              alt="A line graph showing sales trends over the last 30 days."
+              data-ai-hint="sales graph"
+              width={600}
+              height={300}
+              className="w-full h-auto rounded-lg border"
+            />
+          </div>
+        </Section>
 
         <Section title="Likes & Boards">
             <div className="grid grid-cols-2 gap-4 px-4">

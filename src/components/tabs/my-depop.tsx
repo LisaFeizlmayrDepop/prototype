@@ -200,7 +200,7 @@ export default function MyDepopTab() {
            </HorizontalScroller>
         </Section>
 
-        <Section title="Orders to ship (12 orders)">
+        <Section title="Orders to ship (12 orders)" actionHref="/shipping">
            <HorizontalScroller>
                 <Card className="w-64 flex-shrink-0">
                     <CardContent className="p-3 space-y-2">

@@ -3,98 +3,139 @@
 
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Send, SlidersHorizontal } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Search, Heart, ShoppingBag, Tag } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import { useSimulation } from '@/contexts/simulation-context';
 
-const feedItems = [
+const suggestedItems = [
   {
     id: 1,
-    user: { name: 'Sustainably_Stylin', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=40&h=40&fit=crop' },
-    item: {
-      src: 'https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=500&h=500&fit=crop',
-      hint: 'striped shirt',
-      name: 'Vintage Striped Button-Up',
-      price: '$35.00',
-      size: 'M',
-      likes: 12,
-    },
-    followers: [
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=20&h=20&fit=crop',
-      'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=20&h=20&fit=crop',
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=20&h=20&fit=crop',
-    ],
-    followerLikes: 'and 3 others liked this',
+    src: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop',
+    hint: 'grey nike sweatshirt',
+    size: 'XL',
+    price: '$25',
+    oldPrice: '$30',
   },
   {
     id: 2,
-    user: { name: 'Retro_Finds', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop' },
-    item: {
-      src: 'https://images.unsplash.com/photo-1584735174965-48c48d7edfde?w=500&h=500&fit=crop',
-      hint: 'denim jacket',
-      name: 'Classic 80s Denim Jacket',
-      price: '$75.00',
-      size: 'L',
-      likes: 45,
-    },
-    followers: [
-      'https://images.unsplash.com/photo-1521119989659-a83eee488004?w=20&h=20&fit=crop',
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=20&h=20&fit=crop',
-    ],
-    followerLikes: 'and 12 others liked this',
-  }
+    src: 'https://images.unsplash.com/photo-1611751518159-458153a3b044?w=500&h=500&fit=crop',
+    hint: 'philadelphia eagles jersey',
+    size: 'L',
+    price: '$40',
+  },
+  {
+    id: 3,
+    src: 'https://images.unsplash.com/photo-1596755094514-7e842b8e9d29?w=500&h=500&fit=crop',
+    hint: 'blue denim shirt',
+    price: '$18',
+  },
+  {
+    id: 4,
+    src: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=500&fit=crop',
+    hint: 'funny vintage t-shirt',
+    price: '$22',
+  },
+   {
+    id: 5,
+    src: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop",
+    hint: "white t-shirt",
+    price: '$15',
+    size: 'M',
+  },
+  {
+    id: 6,
+    src: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&h=500&fit=crop",
+    hint: "black hoodie",
+    price: '$50',
+    size: 'L',
+  },
 ];
 
+
+const DontForgetToShip = () => (
+  <Card className="shadow-none rounded-lg border">
+    <div className="p-4 flex gap-4">
+      <div className="flex-grow space-y-2 flex flex-col">
+        <div className="flex items-center gap-2">
+          <Tag className="w-4 h-4 text-muted-foreground" />
+          <p className="text-sm font-semibold">Item sold</p>
+        </div>
+        <div className="flex-grow">
+          <p className="font-semibold">Vintage NY Jets Sweatshirt</p>
+          <p className="text-sm text-muted-foreground">Early ... <span className="text-green-600 font-semibold">Ship now</span></p>
+          <p className="font-bold text-lg mt-1">$27.54</p>
+        </div>
+        <Button className="w-full bg-foreground text-background hover:bg-foreground/90 font-bold">View order</Button>
+      </div>
+      <div className="w-28 h-auto flex-shrink-0">
+          <Image src="https://images.unsplash.com/photo-1628921019683-19a96e952f40?w=200&h=200&fit=crop" data-ai-hint="jets sweatshirt" alt="Vintage NY Jets Sweatshirt" width={112} height={112} className="rounded-lg object-cover aspect-square" />
+      </div>
+    </div>
+  </Card>
+);
+
 export default function HomeTab() {
+  const { saleCount } = useSimulation();
+
   return (
-    <div className="animate-fade-in">
-      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-3 border-b flex justify-between items-center">
-        <h1 className="text-2xl font-bold font-headline">depop</h1>
-        <div className="flex items-center gap-4">
-          <button className="focus:outline-none">
-            <SlidersHorizontal className="h-6 w-6 text-foreground" />
+    <div className="animate-fade-in bg-background">
+      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-3 border-b">
+        <div className="flex items-center gap-3">
+          <div className="relative flex-grow">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input placeholder="Search for anything" className="pl-10 bg-muted border-none rounded-lg text-base h-10" />
+          </div>
+          <button className="focus:outline-none p-1">
+            <Heart className="h-7 w-7 text-foreground" />
           </button>
-          <button className="focus:outline-none">
-            <Send className="h-6 w-6 text-foreground" />
-          </button>
+          <div className="relative">
+            <button className="focus:outline-none p-1">
+              <ShoppingBag className="h-7 w-7 text-foreground" />
+            </button>
+            <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-background">
+              2
+            </div>
+          </div>
         </div>
       </header>
       
-      <main>
-        {feedItems.map((feedItem) => (
-          <div key={feedItem.id} className="border-b">
-            <div className="flex items-center justify-between p-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full overflow-hidden">
-                  <Image src={feedItem.user.avatar} alt={feedItem.user.name} width={40} height={40} />
-                </div>
-                <span className="font-bold text-sm">{feedItem.user.name}</span>
-              </div>
-              <Button variant="outline" className="h-8 text-xs font-bold rounded-full">Follow</Button>
+      <main className="p-4 space-y-6">
+        {saleCount > 0 && (
+          <div>
+            <div className="flex justify-between items-center mb-2">
+              <h2 className="font-bold text-lg">Don't forget to ship</h2>
+              <Button variant="link" className="text-sm p-0 h-auto">See all</Button>
             </div>
-            
-            <div className="relative aspect-square w-full">
-              <Image src={feedItem.item.src} alt={feedItem.item.hint} data-ai-hint={feedItem.item.hint} fill className="object-cover" />
-            </div>
-
-            <div className="p-3">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-lg">{feedItem.item.price}</span>
-                <span className="text-sm bg-muted px-2 py-1 rounded-md font-semibold">Size: {feedItem.item.size}</span>
-              </div>
-              <p className="text-sm mt-1">{feedItem.item.name}</p>
-              
-              <div className="flex items-center gap-2 mt-3 text-sm text-muted-foreground">
-                <div className="flex -space-x-2">
-                  {feedItem.followers.map((follower, i) => (
-                    <div key={i} className="w-5 h-5 rounded-full overflow-hidden border-2 border-background">
-                       <Image src={follower} alt={`follower ${i}`} width={20} height={20} />
-                    </div>
-                  ))}
-                </div>
-                <span>{feedItem.followerLikes}</span>
-              </div>
-            </div>
+            <DontForgetToShip />
           </div>
-        ))}
+        )}
+
+        <div>
+            <div className="flex justify-between items-center mb-3">
+              <h2 className="font-bold text-lg">Suggested for you</h2>
+              <Button variant="link" className="text-sm p-0 h-auto">See all</Button>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {suggestedItems.map((item) => (
+                <div key={item.id} className="group">
+                  <div className="relative aspect-square w-full rounded-lg overflow-hidden">
+                    <Image src={item.src} alt={item.hint} data-ai-hint={item.hint} fill className="object-cover" />
+                    <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 bg-black/30 hover:bg-black/50 text-white rounded-full">
+                       <Heart className="w-5 h-5" />
+                    </Button>
+                  </div>
+                  <div className="mt-2">
+                    {item.size && <p className="text-sm text-muted-foreground">{item.size}</p>}
+                    <div className="flex items-center gap-2">
+                       <p className="font-bold">{item.price}</p>
+                       {item.oldPrice && <p className="text-sm text-muted-foreground line-through">{item.oldPrice}</p>}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+        </div>
       </main>
     </div>
   );

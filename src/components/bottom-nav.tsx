@@ -11,22 +11,24 @@ interface BottomNavProps {
   activeTab: Tab;
   setActiveTab: (tab: Tab) => void;
   hasUnreadInbox?: boolean;
+  hasUnreadMyDepop?: boolean;
 }
 
 const navItems = [
   { id: 'home', label: 'Home', icon: Home },
-  { id: 'discover', label: 'Search', icon: Search },
+  { id: 'discover', label: 'Discover', icon: Search },
   { id: 'sell', label: 'Sell', icon: Plus },
   { id: 'inbox', label: 'Inbox', icon: Mail },
   { id: 'profile', label: 'My Depop', icon: User },
 ] as const;
 
 
-export default function BottomNav({ activeTab, setActiveTab, hasUnreadInbox }: BottomNavProps) {
+export default function BottomNav({ activeTab, setActiveTab, hasUnreadInbox, hasUnreadMyDepop }: BottomNavProps) {
   return (
     <nav className="absolute bottom-0 left-0 right-0 h-20 bg-background/95 backdrop-blur-sm border-t border-neutral-200 flex justify-around items-center">
       {navItems.map((item) => {
         const isActive = activeTab === item.id;
+        const Icon = item.icon;
         return (
           <button
             key={item.id}
@@ -36,15 +38,21 @@ export default function BottomNav({ activeTab, setActiveTab, hasUnreadInbox }: B
             aria-current={isActive ? 'page' : undefined}
           >
             <div className="relative">
-              <item.icon className={cn(
+              <Icon 
+                className={cn(
                   "h-7 w-7 transition-colors", 
-                  isActive ? "text-foreground" : "text-neutral-500",
-                  (item.id === 'inbox' && isActive) && "fill-current"
-                )} />
+                  isActive ? "text-foreground" : "text-muted-foreground"
+                )}
+                fill={(isActive && ['home', 'inbox', 'profile'].includes(item.id)) ? 'currentColor' : 'none'}
+              />
               {item.id === 'inbox' && hasUnreadInbox && (
                 <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
               )}
+               {item.id === 'profile' && hasUnreadMyDepop && (
+                <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
+              )}
             </div>
+            <span className={cn("text-xs", isActive ? "text-foreground font-bold" : "text-muted-foreground")}>{item.label}</span>
           </button>
         );
       })}

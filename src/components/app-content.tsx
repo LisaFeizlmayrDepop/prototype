@@ -27,12 +27,15 @@ export default function AppContent() {
   
   const activeTab: Tab = isTab(tabParam) ? tabParam : 'home';
 
-  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount } = useSimulation();
+  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, disputeCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   React.useEffect(() => {
     setIsMounted(true);
   }, []);
-  const hasUnreadInbox = isMounted && (offerCount > 0 || saleCount > 0 || purchaseCount > 0 || messageCount > 0 || depopMessageCount > 0);
+  
+  const hasUnreadInbox = isMounted && (purchaseCount > 0 || messageCount > 0 || depopMessageCount > 0);
+  const hasUnreadMyDepop = isMounted && (saleCount > 0 || offerCount > 0 || disputeCount > 0);
+
 
   const handleSetTab = (tab: Tab) => {
     router.push(`/?tab=${tab}`, { scroll: false });
@@ -61,7 +64,7 @@ export default function AppContent() {
         <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
           {renderContent()}
         </div>
-        <BottomNav activeTab={activeTab} setActiveTab={handleSetTab} hasUnreadInbox={hasUnreadInbox} />
+        <BottomNav activeTab={activeTab} setActiveTab={handleSetTab} hasUnreadInbox={hasUnreadInbox} hasUnreadMyDepop={hasUnreadMyDepop} />
         <Link href="/simulation" className="absolute bottom-24 right-4 z-20">
             <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
                 <Cog className="h-6 w-6" />

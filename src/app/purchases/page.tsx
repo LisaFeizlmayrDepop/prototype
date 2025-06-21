@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
 import { ChevronLeft, Shirt, Cog } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { useSimulation } from '@/contexts/simulation-context';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -19,12 +20,18 @@ interface PurchaseItem {
   seller: string;
 }
 
-const purchaseData: PurchaseItem[] = [
-    { id: 1, name: 'Fedora Hat', datePurchased: '20 Jun 2024', price: '£18.00', seller: 'seller' },
-    { id: 2, name: 'Streetwear Outfit', datePurchased: '19 Jun 2024', price: '£25.00', seller: 'seller2' },
+const staticPurchaseData: PurchaseItem[] = [
     { id: 3, name: 'Beige Coat', datePurchased: '17 Jun 2024', price: '£42.00', seller: 'seller3' },
     { id: 4, name: 'Striped Shirt', datePurchased: '15 Jun 2024', price: '£15.00', seller: 'seller4' },
     { id: 5, name: 'Designer Handbag', datePurchased: '12 Jun 2024', price: '£90.00', seller: 'seller5' },
+];
+
+const simulatedPurchaseData: PurchaseItem[] = [
+    { id: 27, name: 'Graphic T-shirt', datePurchased: '21 Jun 2024', price: '$28.00', seller: 'retrorevival' },
+    { id: 28, name: 'Colorful Sneakers', datePurchased: '21 Jun 2024', price: '$65.00', seller: 'urbanthreads' },
+    { id: 29, name: 'Denim Shorts', datePurchased: '21 Jun 2024', price: '$45.00', seller: 'stylesource' },
+    { id: 30, name: 'Leather Handbag', datePurchased: '21 Jun 2024', price: '$120.00', seller: 'chicfinds' },
+    { id: 31, name: 'Grey Tracksuit', datePurchased: '21 Jun 2024', price: '$32.00', seller: 'nextup' },
 ];
 
 
@@ -43,6 +50,16 @@ const PurchaseItemRow = ({ item }: { item: PurchaseItem }) => (
 
 
 function PurchasesPageContent({ onBack }: { onBack: () => void }) {
+    const { purchaseCount } = useSimulation();
+    const [isMounted, setIsMounted] = React.useState(false);
+
+    React.useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    const simulatedItems = isMounted ? simulatedPurchaseData.slice(0, purchaseCount) : [];
+    const itemsToDisplay = [...simulatedItems, ...staticPurchaseData];
+
     return (
         <div className="animate-fade-in bg-background">
             <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-center border-b">
@@ -54,7 +71,7 @@ function PurchasesPageContent({ onBack }: { onBack: () => void }) {
             
             <main className="px-4">
                  <div>
-                    {purchaseData.map((item, index) => (
+                    {itemsToDisplay.map((item, index) => (
                         <React.Fragment key={item.id}>
                            {index > 0 && <Separator />}
                            <PurchaseItemRow item={item} />

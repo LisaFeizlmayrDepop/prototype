@@ -5,12 +5,12 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ChevronLeft, ShoppingBag, Tag, AlertTriangle, Plus, Minus } from 'lucide-react';
+import { ChevronLeft, ShoppingBag, Tag, AlertTriangle, Plus, Minus, CreditCard } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { useSimulation } from '@/contexts/simulation-context';
 
 function SimulationPageContent({ onBack }: { onBack: () => void }) {
-    const { saleCount, setSaleCount, offerCount, setOfferCount, alertCount, setAlertCount } = useSimulation();
+    const { saleCount, setSaleCount, offerCount, setOfferCount, alertCount, setAlertCount, purchaseCount, setPurchaseCount } = useSimulation();
 
     const Counter = ({ count, setCount }: { count: number, setCount: (count: number) => void }) => (
         <div className="flex items-center gap-2">
@@ -55,6 +55,14 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                                 <span className="text-sm font-medium">New offer from buyer</span>
                             </div>
                             <Counter count={offerCount} setCount={setOfferCount} />
+                        </div>
+                        <Separator />
+                         <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <CreditCard className="w-5 h-5 text-muted-foreground" />
+                                <span className="text-sm font-medium">New Item Purchase</span>
+                            </div>
+                            <Counter count={purchaseCount} setCount={setPurchaseCount} />
                         </div>
                         <Separator />
                         <div className="flex items-center justify-between">

@@ -30,6 +30,61 @@ interface Message {
 
 const messages: Message[] = [
     {
+        id: 27,
+        type: 'bought',
+        user: { name: 'retrorevival', avatar: 'https://placehold.co/40x40/d97706/FFFFFF.png?text=R', avatarHint: 'R logo' },
+        text: 'You bought this item for $28',
+        price: '$28',
+        time: '1m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a4a2?w=64&h=64&fit=crop',
+        itemImageHint: 'graphic t-shirt'
+    },
+    {
+        id: 28,
+        type: 'bought',
+        user: { name: 'urbanthreads', avatar: 'https://placehold.co/40x40/4f46e5/FFFFFF.png?text=U', avatarHint: 'U logo' },
+        text: 'You bought this item for $65',
+        price: '$65',
+        time: '2m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=64&h=64&fit=crop',
+        itemImageHint: 'colorful sneakers'
+    },
+    {
+        id: 29,
+        type: 'bought',
+        user: { name: 'stylesource', avatar: 'https://placehold.co/40x40/db2777/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        text: 'You bought this item for $45',
+        price: '$45',
+        time: '3m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1596755094514-7e842b8e9d29?w=64&h=64&fit=crop',
+        itemImageHint: 'denim shorts'
+    },
+    {
+        id: 30,
+        type: 'bought',
+        user: { name: 'chicfinds', avatar: 'https://placehold.co/40x40/10b981/FFFFFF.png?text=C', avatarHint: 'C logo' },
+        text: 'You bought this item for $120',
+        price: '$120',
+        time: '4m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=64&h=64&fit=crop',
+        itemImageHint: 'leather handbag'
+    },
+    {
+        id: 31,
+        type: 'bought',
+        user: { name: 'nextup', avatar: 'https://placehold.co/40x40/0ea5e9/FFFFFF.png?text=N', avatarHint: 'N logo' },
+        text: 'You bought this item for $32',
+        price: '$32',
+        time: '5m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=64&h=64&fit=crop',
+        itemImageHint: 'grey tracksuit'
+    },
+    {
         id: 13,
         type: 'buyer_offer',
         user: {
@@ -103,17 +158,6 @@ const messages: Message[] = [
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=100&h=100&fit=crop',
         itemImageHint: 'brown jacket',
-    },
-    {
-        id: 1,
-        type: 'bought',
-        user: { name: 'seller', avatar: 'https://placehold.co/40x40/7c3aed/FFFFFF.png?text=U', avatarHint: 'U logo' },
-        text: 'You bought this item for £18',
-        price: '£18',
-        time: '5m ago',
-        unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=64&h=64&fit=crop',
-        itemImageHint: 'fedora hat'
     },
     {
         id: 2,
@@ -227,17 +271,6 @@ const messages: Message[] = [
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=64&h=64&fit=crop',
         itemImageHint: 'blue jeans'
-    },
-    {
-        id: 9,
-        type: 'bought',
-        user: { name: 'seller2', avatar: 'https://placehold.co/40x40/1d4ed8/FFFFFF.png?text=S', avatarHint: 'S logo' },
-        text: 'You bought this item for £25',
-        price: '£25',
-        time: '1d ago',
-        unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=64&h=64&fit=crop',
-        itemImageHint: 'streetwear outfit'
     },
     {
         id: 10,
@@ -385,7 +418,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function InboxTab() {
   const router = useRouter();
-  const { offerCount, saleCount } = useSimulation();
+  const { offerCount, saleCount, purchaseCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -394,11 +427,12 @@ export default function InboxTab() {
 
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
+  const allSimulatedBought = messages.filter(msg => msg.type === 'bought' && msg.unread);
 
   const displayedMessages = messages.filter(msg => {
     if (!isMounted) {
       // Before hydration, hide all simulated items
-      if (msg.type === 'buyer_offer' || (msg.type === 'sold' && msg.unread)) {
+      if (msg.type === 'buyer_offer' || (msg.type === 'sold' && msg.unread) || (msg.type === 'bought' && msg.unread)) {
         return false;
       }
     } else {
@@ -410,6 +444,10 @@ export default function InboxTab() {
       if (msg.type === 'sold' && msg.unread) {
         const index = allSimulatedSold.findIndex(s => s.id === msg.id);
         return index < saleCount;
+      }
+      if (msg.type === 'bought' && msg.unread) {
+        const index = allSimulatedBought.findIndex(b => b.id === msg.id);
+        return index < purchaseCount;
       }
     }
     // Always show non-simulated messages

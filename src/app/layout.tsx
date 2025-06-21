@@ -1,6 +1,8 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import Link from 'next/link';
+import { Cog } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Depop app mockup',
@@ -22,6 +24,9 @@ export default function RootLayout({
       <body className="font-body antialiased">
         {children}
         <Toaster />
+        <Link href="/admin" className="fixed bottom-4 right-4 bg-foreground text-background p-3 rounded-full shadow-lg z-50">
+            <Cog className="w-6 h-6" />
+        </Link>
       </body>
     </html>
   );

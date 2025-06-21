@@ -107,24 +107,6 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Simulation Control</CardTitle>
-                        <CardDescription>Start, stop, or reset the simulation.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex justify-around items-center gap-2">
-                        <Button variant="outline" size="lg" className="flex-1">
-                            <Play className="mr-2 h-4 w-4" /> Start
-                        </Button>
-                        <Button variant="outline" size="lg" className="flex-1">
-                            <Pause className="mr-2 h-4 w-4" /> Pause
-                        </Button>
-                        <Button variant="destructive" size="lg" className="flex-1">
-                            <RefreshCw className="mr-2 h-4 w-4" /> Reset
-                        </Button>
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardHeader>
                         <CardTitle>System Status</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">

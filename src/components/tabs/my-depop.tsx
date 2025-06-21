@@ -13,7 +13,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
-  ArrowDown,
   ChevronRight,
   Info,
   LifeBuoy,
@@ -25,12 +24,6 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import dynamic from "next/dynamic";
-
-const SalesChart = dynamic(() => import('@/components/sales-chart'), { 
-  ssr: false,
-  loading: () => <div className="h-40 w-full bg-muted rounded-md animate-pulse" />
-});
 
 const Section = ({ title, actionText = "See all", actionHref, children }: { title: string, actionText?: string, actionHref?: string, children: React.ReactNode }) => (
   <div className="space-y-3">
@@ -103,11 +96,6 @@ export default function MyDepopTab() {
             item: { name: 'Nike Sneakers', details: '$85 • 9.5' },
         },
     ];
-
-    const salesChartInfo = {
-      total: '$4,382',
-      change: '12.3'
-    };
 
     const likes = [{}, {}, {}, {}];
     const boards = [{}, {}, {}, {}];
@@ -265,26 +253,6 @@ export default function MyDepopTab() {
            </HorizontalScroller>
         </Section>
         
-        <Section title="Stats">
-            <div className="px-4">
-                <Card>
-                    <CardContent className="p-4">
-                        <p className="text-sm font-semibold">Sales</p>
-                        <div className="flex items-baseline gap-2">
-                            <p className="text-2xl font-bold">{salesChartInfo.total}</p>
-                            <p className="text-sm text-muted-foreground flex items-center">
-                                <ArrowDown className="w-4 h-4 text-destructive mr-1"/>
-                                {salesChartInfo.change}% vs the last 7 days
-                            </p>
-                        </div>
-                         <div className="h-40 w-full mt-4">
-                            <SalesChart />
-                        </div>
-                    </CardContent>
-                </Card>
-            </div>
-        </Section>
-
         <Section title="Likes & Boards">
             <div className="grid grid-cols-2 gap-4 px-4">
                 <Card>

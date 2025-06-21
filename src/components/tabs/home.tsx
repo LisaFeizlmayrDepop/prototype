@@ -95,7 +95,7 @@ const TasksOverview = () => {
             </div>
             <div className="flex overflow-x-auto gap-3 pb-2 scrollbar-hide -mx-4 px-4">
                 {tasks.map(task => (
-                    <Link key={task.id} href={task.href} className="block w-44 flex-shrink-0">
+                    <Link key={task.id} href={task.href || '#'} className="block w-44 flex-shrink-0">
                         <Card className="h-full hover:bg-accent/80 shadow-none border rounded-xl">
                             <CardContent className="p-3">
                                 <div className="bg-primary/10 text-primary rounded-lg p-2 w-fit mb-3">

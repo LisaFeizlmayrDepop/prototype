@@ -127,6 +127,50 @@ const messages: Message[] = [
         itemImageHint: 'black coat'
     },
     {
+        id: 18,
+        type: 'sold',
+        user: { name: 'fashionista', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop', avatarHint: 'woman posing' },
+        text: 'You sold this item for $10',
+        price: '$10',
+        time: '1h ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=64&h=64&fit=crop',
+        itemImageHint: 'plain t-shirt',
+    },
+    {
+        id: 19,
+        type: 'sold',
+        user: { name: 'sneakerhead', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop', avatarHint: 'woman portrait' },
+        text: 'You sold this item for $85',
+        price: '$85',
+        time: '2h ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop',
+        itemImageHint: 'red sneaker',
+    },
+    {
+        id: 20,
+        type: 'sold',
+        user: { name: 'vintagevibes', avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop', avatarHint: 'dog wearing glasses' },
+        text: 'You sold this item for $45',
+        price: '$45',
+        time: '3h ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1584735174965-48c48d7edfde?w=64&h=64&fit=crop',
+        itemImageHint: 'denim jacket',
+    },
+    {
+        id: 21,
+        type: 'sold',
+        user: { name: 'dresslover', avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop', avatarHint: 'woman fashion model' },
+        text: 'You sold this item for $30',
+        price: '$30',
+        time: '4h ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=64&h=64&fit=crop',
+        itemImageHint: 'summer dress',
+    },
+    {
         id: 3,
         type: 'depop_message',
         user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
@@ -286,7 +330,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function InboxTab() {
   const router = useRouter();
-  const { offerCount } = useSimulation();
+  const { offerCount, saleCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -294,10 +338,12 @@ export default function InboxTab() {
   }, []);
 
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
-  const otherMessages = messages.filter(msg => msg.type !== 'buyer_offer');
+  const allSoldItems = messages.filter(msg => msg.type === 'sold');
+  const otherMessages = messages.filter(msg => msg.type !== 'buyer_offer' && msg.type !== 'sold');
   
   const displayedBuyerOffers = isMounted ? allBuyerOffers.slice(0, offerCount) : [];
-  const displayedMessages = [...displayedBuyerOffers, ...otherMessages];
+  const displayedSoldItems = isMounted ? allSoldItems.slice(0, saleCount) : [];
+  const displayedMessages = [...displayedBuyerOffers, ...displayedSoldItems, ...otherMessages];
   
   return (
     <div className="animate-fade-in bg-background">
@@ -339,5 +385,3 @@ export default function InboxTab() {
     </div>
   );
 }
-
-    

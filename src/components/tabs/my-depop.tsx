@@ -125,6 +125,21 @@ export default function MyDepopTab() {
             shipBy: 'Ship in 1 day',
             item: { name: 'Nike Sneakers', details: '$85 • 9.5' },
         },
+        {
+            id: 3,
+            shipBy: 'Ship in 2 days',
+            item: { name: 'Vintage Denim Jacket', details: '$45 • M' },
+        },
+        {
+            id: 4,
+            shipBy: 'Ship in 4 days',
+            item: { name: 'Summer Dress', details: '$30 • S' },
+        },
+        {
+            id: 5,
+            shipBy: 'Ship in 1 day',
+            item: { name: 'Leather Boots', details: '$120 • 8' },
+        },
     ];
 
     const likes = [{}, {}, {}, {}];

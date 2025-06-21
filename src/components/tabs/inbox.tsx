@@ -592,7 +592,7 @@ export default function InboxTab() {
     setIsMounted(true);
   }, []);
 
-  const hasUnreadNotifications = isMounted && likeCount > 0;
+  const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
 
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);

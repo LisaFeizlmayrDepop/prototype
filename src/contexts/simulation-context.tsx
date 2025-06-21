@@ -6,8 +6,6 @@ interface SimulationContextType {
   setSaleCount: (count: number) => void;
   offerCount: number;
   setOfferCount: (count: number) => void;
-  alertCount: number;
-  setAlertCount: (count: number) => void;
   purchaseCount: number;
   setPurchaseCount: (count: number) => void;
   messageCount: number;
@@ -19,7 +17,6 @@ const SimulationContext = createContext<SimulationContextType | undefined>(undef
 export function SimulationProvider({ children }: { children: ReactNode }) {
   const [saleCount, setSaleCount] = useState(0);
   const [offerCount, setOfferCount] = useState(0);
-  const [alertCount, setAlertCount] = useState(0);
   const [purchaseCount, setPurchaseCount] = useState(0);
   const [messageCount, setMessageCount] = useState(0);
 
@@ -28,8 +25,6 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     setSaleCount: (count: number) => setSaleCount(Math.max(0, count)),
     offerCount,
     setOfferCount: (count: number) => setOfferCount(Math.max(0, count)),
-    alertCount,
-    setAlertCount: (count: number) => setAlertCount(Math.max(0, count)),
     purchaseCount,
     setPurchaseCount: (count: number) => setPurchaseCount(Math.max(0, count)),
     messageCount,

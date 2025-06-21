@@ -10,7 +10,7 @@ import { Separator } from '@/components/ui/separator';
 import { useSimulation } from '@/contexts/simulation-context';
 
 function SimulationPageContent({ onBack }: { onBack: () => void }) {
-    const { saleCount, setSaleCount, offerCount, setOfferCount, alertCount, setAlertCount, purchaseCount, setPurchaseCount, messageCount, setMessageCount } = useSimulation();
+    const { saleCount, setSaleCount, offerCount, setOfferCount, purchaseCount, setPurchaseCount, messageCount, setMessageCount } = useSimulation();
 
     const Counter = ({ count, setCount }: { count: number, setCount: (count: number) => void }) => (
         <div className="flex items-center gap-2">
@@ -52,7 +52,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <Tag className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">New offer from buyer</span>
+                                <span className="text-sm font-medium">new offer from buyer</span>
                             </div>
                             <Counter count={offerCount} setCount={setOfferCount} />
                         </div>
@@ -71,14 +71,6 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                                 <span className="text-sm font-medium">New message received</span>
                             </div>
                             <Counter count={messageCount} setCount={setMessageCount} />
-                        </div>
-                        <Separator />
-                        <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                                <AlertTriangle className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">System Alert</span>
-                            </div>
-                            <Counter count={alertCount} setCount={setAlertCount} />
                         </div>
                     </CardContent>
                 </Card>

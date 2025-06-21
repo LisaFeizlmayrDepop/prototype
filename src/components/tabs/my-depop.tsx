@@ -56,7 +56,7 @@ const ItemPlaceholder = () => (
 )
 
 export default function MyDepopTab() {
-    const { saleCount, offerCount, alertCount } = useSimulation();
+    const { saleCount, offerCount } = useSimulation();
     const [isMounted, setIsMounted] = React.useState(false);
 
     React.useEffect(() => {
@@ -207,32 +207,6 @@ export default function MyDepopTab() {
       </div>
       
       <div className="space-y-8">
-        {isMounted && alertCount > 0 && (
-            <Section title={`Order issues to respond to (${alertCount})`} actionHref="/issues">
-              <HorizontalScroller>
-                {issues.slice(0, alertCount).map(issue => (
-                    <Card key={issue.id} className="w-64 flex-shrink-0">
-                        <CardContent className="p-3 space-y-2">
-                            <p className="text-destructive text-xs font-bold">{issue.respondBy}</p>
-                            <div className="flex items-center gap-3">
-                                <ItemPlaceholder />
-                                <div>
-                                    <p className="font-bold text-sm">{issue.item.name}</p>
-                                    <p className="text-xs text-muted-foreground">{issue.item.reason}</p>
-                                </div>
-                            </div>
-                            <Button asChild className="w-full bg-foreground text-background hover:bg-foreground/90">
-                            <Link href="https://depophelp.zendesk.com/hc/en-gb/articles/4417835938577-Resolution-Centre-for-buyers" target="_blank" rel="noopener noreferrer">
-                                Respond now
-                            </Link>
-                            </Button>
-                        </CardContent>
-                    </Card>
-                ))}
-              </HorizontalScroller>
-            </Section>
-        )}
-
         {isMounted && offerCount > 0 && (
             <Section title={`Offers to review (${offerCount} offers)`} actionHref="/offers">
                <HorizontalScroller>

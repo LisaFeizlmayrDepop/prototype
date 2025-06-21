@@ -2,8 +2,6 @@
 "use client";
 
 import { useSearchParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { Cog } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
 import HomeTab from '@/components/tabs/home';
@@ -13,6 +11,7 @@ import InboxTab from '@/components/tabs/inbox';
 import MyDepopTab from '@/components/tabs/my-depop';
 import { useSimulation } from '@/contexts/simulation-context';
 import React from 'react';
+import FloatingActionButtons from './floating-action-buttons';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -33,8 +32,8 @@ export default function AppContent() {
     setIsMounted(true);
   }, []);
   
-  const hasUnreadInbox = isMounted && (purchaseCount > 0 || messageCount > 0 || depopMessageCount > 0);
-  const hasUnreadMyDepop = isMounted && (saleCount > 0 || offerCount > 0 || disputeCount > 0);
+  const hasUnreadInbox = isMounted && (purchaseCount > 0 || messageCount > 0 || depopMessageCount > 0 || offerCount > 0);
+  const hasUnreadMyDepop = isMounted && (saleCount > 0 || disputeCount > 0);
 
 
   const handleSetTab = (tab: Tab) => {
@@ -65,11 +64,7 @@ export default function AppContent() {
           {renderContent()}
         </div>
         <BottomNav activeTab={activeTab} setActiveTab={handleSetTab} hasUnreadInbox={hasUnreadInbox} hasUnreadMyDepop={hasUnreadMyDepop} />
-        <Link href="/simulation" className="absolute bottom-24 right-4 z-20">
-            <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
-                <Cog className="h-6 w-6" />
-            </Button>
-        </Link>
+        <FloatingActionButtons />
       </div>
     </div>
   );

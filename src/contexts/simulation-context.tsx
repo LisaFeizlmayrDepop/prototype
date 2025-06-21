@@ -16,6 +16,8 @@ interface SimulationContextType {
   setDepopMessageCount: (count: number) => void;
   likeCount: number;
   setLikeCount: (count: number) => void;
+  showConfetti: boolean;
+  triggerConfetti: () => void;
 }
 
 const SimulationContext = createContext<SimulationContextType | undefined>(undefined);
@@ -28,6 +30,14 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
   const [disputeCount, setDisputeCount] = useState(0);
   const [depopMessageCount, setDepopMessageCount] = useState(0);
   const [likeCount, setLikeCount] = useState(0);
+  const [showConfetti, setShowConfetti] = useState(false);
+
+  const triggerConfetti = () => {
+    setShowConfetti(true);
+    setTimeout(() => {
+      setShowConfetti(false);
+    }, 4000); // Confetti celebration lasts 4 seconds
+  };
 
   const value = {
     saleCount,
@@ -44,6 +54,8 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     setDepopMessageCount: (count: number) => setDepopMessageCount(Math.max(0, count)),
     likeCount,
     setLikeCount: (count: number) => setLikeCount(Math.max(0, count)),
+    showConfetti,
+    triggerConfetti,
   };
 
   return (

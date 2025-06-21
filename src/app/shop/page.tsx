@@ -6,9 +6,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
-import { Plus, Menu, SlidersHorizontal, Eye, Star, CheckCircle, Tag, ChevronRight, ChevronLeft, Cog } from 'lucide-react';
+import { Plus, Menu, SlidersHorizontal, Eye, Star, CheckCircle, Tag, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from '@/components/ui/card';
+import FloatingActionButtons from '@/components/floating-action-buttons';
 
 const listings = [
     { id: 1, src: "https://images.unsplash.com/photo-1619485188830-449776999a94?w=500&h=500&fit=crop", hint: "orange bandana", views: 141 },
@@ -135,11 +136,7 @@ export default function ShopRoute() {
                     <ShopPageContent onBack={() => router.push('/?tab=profile')} />
                 </div>
                 <BottomNav activeTab="profile" setActiveTab={handleTabChange} />
-                <Link href="/simulation" className="absolute bottom-24 right-4 z-20">
-                    <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
-                        <Cog className="h-6 w-6" />
-                    </Button>
-                </Link>
+                <FloatingActionButtons />
             </div>
         </div>
     );

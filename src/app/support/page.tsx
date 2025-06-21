@@ -4,7 +4,8 @@
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, Cog } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
+import FloatingActionButtons from '@/components/floating-action-buttons';
 
 export default function SupportPage() {
     const router = useRouter();
@@ -26,11 +27,7 @@ export default function SupportPage() {
                         title="Depop Support"
                     ></iframe>
                 </div>
-                <Link href="/simulation" className="absolute bottom-4 right-4 z-20">
-                    <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
-                        <Cog className="h-6 w-6" />
-                    </Button>
-                </Link>
+                <FloatingActionButtons />
             </div>
         </div>
     )

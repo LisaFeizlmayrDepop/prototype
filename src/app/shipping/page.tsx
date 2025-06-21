@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
-import { ChevronLeft, Shirt, Cog } from 'lucide-react';
+import { ChevronLeft, Shirt } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import {
     Dialog,
@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { useSimulation } from '@/contexts/simulation-context';
 import React from 'react';
+import FloatingActionButtons from '@/components/floating-action-buttons';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -153,11 +154,7 @@ export default function ShippingRoute() {
                     <ShippingPageContent onBack={() => router.push('/?tab=profile')} />
                 </div>
                 <BottomNav activeTab="profile" setActiveTab={handleTabChange} />
-                <Link href="/simulation" className="absolute bottom-24 right-4 z-20">
-                    <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
-                        <Cog className="h-6 w-6" />
-                    </Button>
-                </Link>
+                <FloatingActionButtons />
             </div>
         </div>
     );

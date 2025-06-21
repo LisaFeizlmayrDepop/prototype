@@ -7,7 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ChevronLeft, Cog, DollarSign, Heart, Percent, ShoppingBag, Check } from 'lucide-react';
+import { ChevronLeft, DollarSign, Heart, Percent, ShoppingBag, Check } from 'lucide-react';
 import {
     Dialog,
     DialogContent,
@@ -19,6 +19,7 @@ import {
 import BottomNav from '@/components/bottom-nav';
 import { useSimulation } from '@/contexts/simulation-context';
 import { cn } from '@/lib/utils';
+import FloatingActionButtons from '@/components/floating-action-buttons';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -425,11 +426,7 @@ export default function NotificationsPage() {
 
                 <BottomNav activeTab="inbox" setActiveTab={handleTabChange} />
 
-                <Link href="/simulation" className="absolute bottom-24 right-4 z-20">
-                    <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
-                        <Cog className="h-6 w-6" />
-                    </Button>
-                </Link>
+                <FloatingActionButtons />
             </div>
         </div>
     );

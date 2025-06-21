@@ -1,6 +1,7 @@
 
 "use client";
 
+import React from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -404,7 +405,7 @@ const chats = {
         userAvatarHint: 'R logo',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a2?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a4a2?w=64&h=64&fit=crop',
             imageHint: 'graphic t-shirt',
             name: 'Graphic T-shirt',
             status: 'Awaiting shipment',
@@ -656,8 +657,13 @@ const ChatPage = () => {
     const router = useRouter();
     const params = useParams();
     const chatId = params.id as ChatId;
+    const [isAccepted, setIsAccepted] = React.useState(false);
 
     const chatData = chats[chatId] || chats['4']; // Fallback to a default chat
+
+    const handleAccept = () => {
+        setIsAccepted(true);
+    };
 
     return (
          <div className="bg-muted flex justify-center items-center min-h-screen">
@@ -811,8 +817,16 @@ const ChatPage = () => {
                                         </div>
                                     ) : (chatData as any).offerReceived ? (
                                         <div className="grid grid-cols-2 gap-3 mt-3">
-                                            <Button variant="outline" size="lg" className="h-11 font-bold rounded-full">Counter</Button>
-                                            <Button size="lg" className="h-11 font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full">Accept</Button>
+                                            <Button variant="outline" size="lg" className="h-11 font-bold rounded-full" disabled={isAccepted}>Counter</Button>
+                                            {isAccepted ? (
+                                                <Button size="lg" className="h-11 font-bold bg-green-600 text-white hover:bg-green-600/90 rounded-full" disabled>
+                                                    Accepted
+                                                </Button>
+                                            ) : (
+                                                <Button onClick={handleAccept} size="lg" className="h-11 font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full">
+                                                    Accept
+                                                </Button>
+                                            )}
                                         </div>
                                     ) : (
                                         <Button className="w-full mt-3 font-bold" variant="outline">Offer {(chatData.item as any).offerPrice}</Button>

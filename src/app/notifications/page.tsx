@@ -373,7 +373,7 @@ export default function NotificationsPage() {
     const handleTabChange = (tabId: Tab) => {
         router.push(`/?tab=${tabId}`);
     };
-    const { saleCount, likeCount, sellerOfferCount } = useSimulation();
+    const { saleCount, likeCount } = useSimulation();
     const [isMounted, setIsMounted] = React.useState(false);
 
     React.useEffect(() => {
@@ -382,7 +382,6 @@ export default function NotificationsPage() {
 
     const allSimulatedSales = notificationsData.filter(n => n.type === 'sold' && n.unread);
     const allSimulatedLikes = notificationsData.filter(n => n.type === 'liked' && n.unread);
-    const allSimulatedDiscounts = notificationsData.filter(n => n.type === 'discounted' && n.unread);
 
     const displayedNotifications = notificationsData.filter(notification => {
         // Static notifications
@@ -404,11 +403,6 @@ export default function NotificationsPage() {
         if (notification.type === 'liked') {
             const index = allSimulatedLikes.findIndex(n => n.id === notification.id);
             return index < likeCount;
-        }
-        
-        if (notification.type === 'discounted') {
-            const index = allSimulatedDiscounts.findIndex(n => n.id === notification.id);
-            return index < sellerOfferCount;
         }
 
         // Hide any other unread notifications

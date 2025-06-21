@@ -20,7 +20,7 @@ import BottomNav from '@/components/bottom-nav';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
-type NotificationType = 'sold' | 'followed' | 'liked' | 'discounted' | 'bagged' | 'new_drop' | 'fb_friend' | 'liked_with_image';
+type NotificationType = 'sold' | 'followed' | 'liked' | 'discounted' | 'bagged' | 'offer_sent';
 
 interface Notification {
     id: number;
@@ -78,11 +78,67 @@ const notificationsData: Notification[] = [
     },
     {
         id: 5,
-        type: 'liked_with_image',
+        type: 'offer_sent',
         user: { name: 'jrodgers', avatar: 'https://images.unsplash.com/photo-1521146764736-56c929d59c83?w=50&h=50&fit=crop', avatarHint: 'woman face' },
         itemImage: { src: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=100&h=100&fit=crop', hint: 'cream top' },
-        text: <><b>jrodgers</b> likes your item.</>,
+        text: <>You sent an offer to <b>jrodgers</b>.</>,
         time: '5 MINUTES AGO',
+    },
+    {
+        id: 10,
+        type: 'offer_sent',
+        user: { name: 'style_savvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=50&h=50&fit=crop', avatarHint: 'woman looking away' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop', hint: 'blue jeans' },
+        text: <>You sent an offer to <b>style_savvy</b>.</>,
+        time: '15 MINUTES AGO',
+    },
+    {
+        id: 11,
+        type: 'offer_sent',
+        user: { name: 'retro_gems', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop', hint: 'plain t-shirt' },
+        text: <>You sent an offer to <b>retro_gems</b>.</>,
+        time: '20 MINUTES AGO',
+    },
+    {
+        id: 12,
+        type: 'offer_sent',
+        user: { name: 'denim_dude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop', hint: 'denim jeans' },
+        text: <>You sent an offer to <b>denim_dude</b>.</>,
+        time: '22 MINUTES AGO',
+    },
+    {
+        id: 13,
+        type: 'offer_sent',
+        user: { name: 'molly_mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop', hint: 'white dress' },
+        text: <>You sent an offer to <b>molly_mae</b>.</>,
+        time: '30 MINUTES AGO',
+    },
+    {
+        id: 14,
+        type: 'offer_sent',
+        user: { name: 'vintage_finds', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=50&h=50&fit=crop', avatarHint: 'woman posing' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop', hint: 'leather jacket' },
+        text: <>You sent an offer to <b>vintage_finds</b>.</>,
+        time: '35 MINUTES AGO',
+    },
+    {
+        id: 15,
+        type: 'offer_sent',
+        user: { name: '5evak', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile picture' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop', hint: 'plain t-shirt' },
+        text: <>You sent an offer to <b>5evak</b>.</>,
+        time: '40 MINUTES AGO',
+    },
+    {
+        id: 16,
+        type: 'offer_sent',
+        user: { name: 'payne_ella136', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop', avatarHint: 'woman smiling' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=100&h=100&fit=crop', hint: 'beige coat' },
+        text: <>You sent an offer to <b>payne_ella136</b>.</>,
+        time: '45 MINUTES AGO',
     },
     {
         id: 6,
@@ -161,13 +217,10 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
     }
 
     const renderAction = () => {
-        if (notification.type === 'liked_with_image' && notification.itemImage) {
+        if (notification.type === 'offer_sent' && notification.itemImage) {
             return (
-                <div className="w-12 h-12 rounded-md overflow-hidden flex-shrink-0 bg-muted relative">
+                <div className="w-12 h-12 rounded-md overflow-hidden flex-shrink-0 bg-muted">
                     <Image src={notification.itemImage.src} alt={notification.itemImage.hint} data-ai-hint={notification.itemImage.hint} width={48} height={48} className="object-cover w-full h-full" />
-                    <div className="absolute top-1 right-1 bg-white/80 rounded-full p-0.5">
-                       <Heart className="w-3 h-3 text-red-500 fill-red-500"/>
-                    </div>
                 </div>
             )
         }

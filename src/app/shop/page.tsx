@@ -39,19 +39,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                 </div>
             </header>
 
-            <div className="px-4 pb-3 border-b">
-                <div className="flex justify-around items-center text-sm font-bold text-muted-foreground">
-                    <button className="text-foreground border-b-2 border-foreground pb-2 px-2">Shop</button>
-                    <button className="relative pb-2 px-2">
-                        Sold
-                        <span className="absolute top-0 -right-1 text-xs bg-red-500 text-white rounded-full h-4 w-4 flex items-center justify-center">1</span>
-                    </button>
-                    <button className="pb-2 px-2">Purchases</button>
-                    <button className="pb-2 px-2">Likes</button>
-                </div>
-            </div>
-
-            <div className="p-4">
+            <div className="p-4 border-b">
                 <div className="flex items-center gap-4">
                     <div className="relative">
                         <Avatar className="h-16 w-16">
@@ -89,7 +77,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                 </p>
             </div>
 
-            <div className="px-4">
+            <div className="px-4 py-4">
                 <Card className="overflow-hidden shadow-sm border rounded-lg">
                     <CardContent className="p-3 flex items-center justify-between cursor-pointer hover:bg-accent">
                        <div className="flex items-center gap-4">

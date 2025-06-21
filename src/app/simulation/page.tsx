@@ -67,19 +67,6 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         </div>
                     </CardContent>
                 </Card>
-                
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Event Log</CardTitle>
-                        <CardDescription>Real-time stream of simulation events.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="bg-muted h-48 rounded-md p-2 font-mono text-xs overflow-y-auto">
-                        <p>[11:53:05] Simulation initialized.</p>
-                        <p>[11:53:06] Agent 'buyer-1' created.</p>
-                        <p>[11:53:07] Agent 'seller-1' listed item 'Vintage Tee'.</p>
-                        <p>[11:53:08] Agent 'buyer-1' made offer on 'Vintage Tee'.</p>
-                    </CardContent>
-                </Card>
             </main>
         </div>
     );

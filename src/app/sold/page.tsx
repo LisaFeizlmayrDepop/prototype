@@ -7,8 +7,8 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
 import { ChevronLeft, Shirt, Cog } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { useSimulation } from '@/contexts/simulation-context';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -48,6 +48,15 @@ const SoldItemRow = ({ item }: { item: SoldItem }) => (
 
 
 function SoldPageContent({ onBack }: { onBack: () => void }) {
+    const { saleCount } = useSimulation();
+    const [isMounted, setIsMounted] = React.useState(false);
+
+    React.useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    const showSoldItems = isMounted && saleCount > 0;
+
     return (
         <div className="animate-fade-in bg-background">
             <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-center border-b">
@@ -60,15 +69,23 @@ function SoldPageContent({ onBack }: { onBack: () => void }) {
             <main className="px-4">
                 <div className="py-4">
                     <h2 className="text-lg font-bold">This month</h2>
-                    <p className="text-sm text-muted-foreground">You sold 6 items</p>
+                    <p className="text-sm text-muted-foreground">
+                      {showSoldItems ? `You sold ${saleCount} item${saleCount > 1 ? 's' : ''}` : 'You have not sold any items this month.'}
+                    </p>
                 </div>
                  <div>
-                    {soldData.map((item, index) => (
-                        <React.Fragment key={item.id}>
-                           {index > 0 && <Separator />}
-                           <SoldItemRow item={item} />
-                        </React.Fragment>
-                    ))}
+                    {showSoldItems ? (
+                      soldData.slice(0, saleCount).map((item, index) => (
+                          <React.Fragment key={item.id}>
+                            {index > 0 && <Separator />}
+                            <SoldItemRow item={item} />
+                          </React.Fragment>
+                      ))
+                    ) : (
+                      <div className="text-center py-8 text-muted-foreground">
+                          <p>Once you sell an item, it will appear here.</p>
+                      </div>
+                    )}
                 </div>
             </main>
         </div>

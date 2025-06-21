@@ -103,14 +103,6 @@ const notificationsData: Notification[] = [
         cta: { text: 'Send offer' }
     },
     {
-        id: 8,
-        type: 'new_drop',
-        user: { name: '@username', avatar: 'https://images.unsplash.com/photo-1521146764736-56c929d59c83?w=50&h=50&fit=crop', avatarHint: 'woman face' },
-        text: <>New in from <b>@username</b>. Be the first to shop their new drop.</>,
-        time: '5 MINUTES AGO',
-        cta: { text: 'Shop' }
-    },
-    {
         id: 9,
         type: 'followed',
         user: { name: 'kortum', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=50&h=50&fit=crop', avatarHint: 'man in hat', verified: true },

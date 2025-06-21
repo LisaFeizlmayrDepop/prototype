@@ -5,11 +5,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from '@/components/ui/card';
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart";
-import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -30,14 +25,12 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
+import dynamic from "next/dynamic";
 
-const chartConfig = {
-  sales: {
-    label: "Sales",
-    color: "hsl(var(--primary))",
-  },
-};
+const SalesChart = dynamic(() => import('@/components/sales-chart'), { 
+  ssr: false,
+  loading: () => <div className="h-40 w-full bg-muted rounded-md animate-pulse" />
+});
 
 const Section = ({ title, actionText = "See all", actionHref, children }: { title: string, actionText?: string, actionHref?: string, children: React.ReactNode }) => (
   <div className="space-y-3">
@@ -111,18 +104,9 @@ export default function MyDepopTab() {
         },
     ];
 
-    const salesChart = {
+    const salesChartInfo = {
       total: '$4,382',
-      change: '12.3',
-      data: [
-        { day: 'Mon', sales: 200 },
-        { day: 'Tue', sales: 300 },
-        { day: 'Wed', sales: 250 },
-        { day: 'Thu', sales: 400 },
-        { day: 'Fri', sales: 350 },
-        { day: 'Sat', sales: 500 },
-        { day: 'Sun', sales: 450 },
-      ]
+      change: '12.3'
     };
 
     const likes = [{}, {}, {}, {}];
@@ -287,22 +271,14 @@ export default function MyDepopTab() {
                     <CardContent className="p-4">
                         <p className="text-sm font-semibold">Sales</p>
                         <div className="flex items-baseline gap-2">
-                            <p className="text-2xl font-bold">{salesChart.total}</p>
+                            <p className="text-2xl font-bold">{salesChartInfo.total}</p>
                             <p className="text-sm text-muted-foreground flex items-center">
                                 <ArrowDown className="w-4 h-4 text-destructive mr-1"/>
-                                {salesChart.change}% vs the last 7 days
+                                {salesChartInfo.change}% vs the last 7 days
                             </p>
                         </div>
                          <div className="h-40 w-full mt-4">
-                            <ChartContainer config={chartConfig} className="h-full w-full">
-                                <LineChart data={salesChart.data} margin={{ top: 5, right: 10, left: -20, bottom: -10 }}>
-                                    <CartesianGrid vertical={false} strokeDasharray="3 3" />
-                                    <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} tick={{ fontSize: 12 }} />
-                                    <YAxis tickLine={false} axisLine={false} tickMargin={8} tick={{ fontSize: 12 }}/>
-                                    <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
-                                    <Line dataKey="sales" type="monotone" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
-                                </LineChart>
-                            </ChartContainer>
+                            <SalesChart />
                         </div>
                     </CardContent>
                 </Card>

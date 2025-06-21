@@ -8,6 +8,14 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
   ArrowDown,
   Bell,
   Heart,
@@ -204,7 +212,28 @@ export default function MyDepopTab() {
                                 <p className="text-xs text-muted-foreground">$10 • L</p>
                             </div>
                         </div>
-                        <Button className="w-full bg-foreground text-background hover:bg-foreground/90">View Shipping label</Button>
+                        <Dialog>
+                            <DialogTrigger asChild>
+                                <Button className="w-full bg-foreground text-background hover:bg-foreground/90">View Shipping label</Button>
+                            </DialogTrigger>
+                            <DialogContent className="sm:max-w-[425px]">
+                                <DialogHeader>
+                                    <DialogTitle>Shipping Label</DialogTitle>
+                                    <DialogDescription>
+                                        Scan this QR code at your shipping provider to print your label.
+                                    </DialogDescription>
+                                </DialogHeader>
+                                <div className="flex justify-center p-4">
+                                    <Image
+                                        src="https://placehold.co/256x256.png"
+                                        width={256}
+                                        height={256}
+                                        alt="Shipping QR Code"
+                                        data-ai-hint="qr code"
+                                    />
+                                </div>
+                            </DialogContent>
+                        </Dialog>
                     </CardContent>
                 </Card>
                 <Card className="w-64 flex-shrink-0">
@@ -217,7 +246,28 @@ export default function MyDepopTab() {
                                 <p className="text-xs text-muted-foreground">$85 • 9.5</p>
                             </div>
                         </div>
-                        <Button className="w-full bg-foreground text-background hover:bg-foreground/90">View Shipping label</Button>
+                        <Dialog>
+                            <DialogTrigger asChild>
+                                <Button className="w-full bg-foreground text-background hover:bg-foreground/90">View Shipping label</Button>
+                            </DialogTrigger>
+                            <DialogContent className="sm:max-w-[425px]">
+                                <DialogHeader>
+                                    <DialogTitle>Shipping Label</DialogTitle>
+                                    <DialogDescription>
+                                        Scan this QR code at your shipping provider to print your label.
+                                    </DialogDescription>
+                                </DialogHeader>
+                                <div className="flex justify-center p-4">
+                                    <Image
+                                        src="https://placehold.co/256x256.png"
+                                        width={256}
+                                        height={256}
+                                        alt="Shipping QR Code"
+                                        data-ai-hint="qr code"
+                                    />
+                                </div>
+                            </DialogContent>
+                        </Dialog>
                     </CardContent>
                 </Card>
            </HorizontalScroller>

@@ -271,6 +271,61 @@ const messages: Message[] = [
         unread: false,
         itemImage: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=64&h=64&fit=crop',
         itemImageHint: 'handbag'
+    },
+    {
+        id: 22,
+        type: 'sold',
+        user: { name: 'past_buyer_1', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        text: 'You sold this item for $35',
+        price: '$35',
+        time: '1w ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1554970258-236582313674?w=64&h=64&fit=crop',
+        itemImageHint: 'nature t-shirt'
+    },
+    {
+        id: 23,
+        type: 'sold',
+        user: { name: 'past_buyer_2', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        text: 'You sold this item for $18',
+        price: '$18',
+        time: '1w ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=64&h=64&fit=crop',
+        itemImageHint: 'fedora hat'
+    },
+    {
+        id: 24,
+        type: 'sold',
+        user: { name: 'past_buyer_3', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        text: 'You sold this item for $22',
+        price: '$22',
+        time: '2w ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=64&h=64&fit=crop',
+        itemImageHint: 'denim shorts'
+    },
+    {
+        id: 25,
+        type: 'sold',
+        user: { name: 'past_buyer_4', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        text: 'You sold this item for $30',
+        price: '$30',
+        time: '2w ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1594904351111-a072f877249a?w=64&h=64&fit=crop',
+        itemImageHint: 'flowy blouse'
+    },
+    {
+        id: 26,
+        type: 'sold',
+        user: { name: 'past_buyer_5', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        text: 'You sold this item for $60',
+        price: '$60',
+        time: '3w ago',
+        unread: false,
+        itemImage: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=64&h=64&fit=crop',
+        itemImageHint: 'ankle boots'
     }
 ];
 
@@ -338,12 +393,28 @@ export default function InboxTab() {
   }, []);
 
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
-  const allSoldItems = messages.filter(msg => msg.type === 'sold');
-  const otherMessages = messages.filter(msg => msg.type !== 'buyer_offer' && msg.type !== 'sold');
-  
-  const displayedBuyerOffers = isMounted ? allBuyerOffers.slice(0, offerCount) : [];
-  const displayedSoldItems = isMounted ? allSoldItems.slice(0, saleCount) : [];
-  const displayedMessages = [...displayedBuyerOffers, ...displayedSoldItems, ...otherMessages];
+  const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
+
+  const displayedMessages = messages.filter(msg => {
+    if (!isMounted) {
+      // Before hydration, hide all simulated items
+      if (msg.type === 'buyer_offer' || (msg.type === 'sold' && msg.unread)) {
+        return false;
+      }
+    } else {
+      // After hydration, filter based on simulation counts
+      if (msg.type === 'buyer_offer') {
+        const index = allBuyerOffers.findIndex(o => o.id === msg.id);
+        return index < offerCount;
+      }
+      if (msg.type === 'sold' && msg.unread) {
+        const index = allSimulatedSold.findIndex(s => s.id === msg.id);
+        return index < saleCount;
+      }
+    }
+    // Always show non-simulated messages
+    return true;
+  });
   
   return (
     <div className="animate-fade-in bg-background">

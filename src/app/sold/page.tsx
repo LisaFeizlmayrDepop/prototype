@@ -29,7 +29,14 @@ const soldData: SoldItem[] = [
     { id: 3, name: 'Nike Sneakers', dateSold: '17 Jun 2024', price: '$85.00' },
     { id: 4, name: 'Graphic Hoodie', dateSold: '15 Jun 2024', price: '$40.00' },
     { id: 5, name: 'Leather Jacket', dateSold: '12 Jun 2024', price: '$150.00' },
-    { id: 6, name: 'Summer Dress', dateSold: '10 Jun 2024', price: '$35.00' },
+];
+
+const staticSoldData: SoldItem[] = [
+    { id: 6, name: 'Summer Dress', dateSold: '10 May 2024', price: '$35.00' },
+    { id: 7, name: 'Fedora Hat', dateSold: '08 May 2024', price: '$18.00' },
+    { id: 8, name: 'Denim Shorts', dateSold: '05 May 2024', price: '$22.00' },
+    { id: 9, name: 'Flowy Blouse', dateSold: '02 May 2024', price: '$30.00' },
+    { id: 10, name: 'Ankle Boots', dateSold: '01 May 2024', price: '$60.00' },
 ];
 
 
@@ -55,7 +62,8 @@ function SoldPageContent({ onBack }: { onBack: () => void }) {
         setIsMounted(true);
     }, []);
 
-    const showSoldItems = isMounted && saleCount > 0;
+    const simulatedItems = isMounted ? soldData.slice(0, saleCount) : [];
+    const itemsToDisplay = [...simulatedItems, ...staticSoldData];
 
     return (
         <div className="animate-fade-in bg-background">
@@ -70,22 +78,16 @@ function SoldPageContent({ onBack }: { onBack: () => void }) {
                 <div className="py-4">
                     <h2 className="text-lg font-bold">This month</h2>
                     <p className="text-sm text-muted-foreground">
-                      {showSoldItems ? `You sold ${saleCount} item${saleCount > 1 ? 's' : ''}` : 'You have not sold any items this month.'}
+                      {isMounted && saleCount > 0 ? `You sold ${saleCount} item${saleCount > 1 ? 's' : ''}` : 'You have not sold any items this month.'}
                     </p>
                 </div>
                  <div>
-                    {showSoldItems ? (
-                      soldData.slice(0, saleCount).map((item, index) => (
-                          <React.Fragment key={item.id}>
-                            {index > 0 && <Separator />}
-                            <SoldItemRow item={item} />
-                          </React.Fragment>
-                      ))
-                    ) : (
-                      <div className="text-center py-8 text-muted-foreground">
-                          <p>Once you sell an item, it will appear here.</p>
-                      </div>
-                    )}
+                    {itemsToDisplay.map((item, index) => (
+                        <React.Fragment key={item.id}>
+                          {index > 0 && <Separator />}
+                          <SoldItemRow item={item} />
+                        </React.Fragment>
+                    ))}
                 </div>
             </main>
         </div>

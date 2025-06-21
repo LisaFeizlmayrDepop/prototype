@@ -2,10 +2,11 @@
 "use client";
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Search, Heart, ShoppingBag, Tag } from 'lucide-react';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
+import { Search, Heart, ShoppingBag, Tag, Copy, AlertTriangle, ChevronRight } from 'lucide-react';
 import { useSimulation } from '@/contexts/simulation-context';
 
 const suggestedItems = [
@@ -53,31 +54,69 @@ const suggestedItems = [
 ];
 
 
-const DontForgetToShip = () => (
-  <Card className="shadow-none rounded-lg border">
-    <div className="p-4 flex gap-4">
-      <div className="flex-grow space-y-2 flex flex-col">
-        <div className="flex items-center gap-2">
-          <Tag className="w-4 h-4 text-muted-foreground" />
-          <p className="text-sm font-semibold">Item sold</p>
+const TasksOverview = () => {
+    const { saleCount, offerCount, disputeCount } = useSimulation();
+
+    const tasks = [
+        { 
+            count: saleCount, 
+            title: `${saleCount} item${saleCount > 1 ? 's' : ''} to ship`, 
+            description: "Ship soon to get paid", 
+            icon: Tag, 
+            href: '/shipping',
+            id: 'shipping'
+        },
+        { 
+            count: offerCount, 
+            title: `${offerCount} offer${offerCount > 1 ? 's' : ''} to review`, 
+            description: "Respond before they expire", 
+            icon: Copy, 
+            href: '/offers',
+            id: 'offers'
+        },
+        { 
+            count: disputeCount, 
+            title: `${disputeCount} order issue${disputeCount > 1 ? 's' : ''}`, 
+            description: "Resolve to get paid", 
+            icon: AlertTriangle, 
+            href: '/issues',
+            id: 'issues'
+        }
+    ].filter(task => task.count > 0);
+
+    if (tasks.length === 0) {
+        return null;
+    }
+
+    return (
+        <div>
+            <div className="flex justify-between items-center mb-2">
+              <h2 className="font-bold text-lg">Things to do</h2>
+            </div>
+            <Card className="shadow-none rounded-lg border">
+                <CardContent className="p-0">
+                   <ul className="divide-y divide-border">
+                        {tasks.map(task => (
+                           <li key={task.id}>
+                             <Link href={task.href} className="flex items-center gap-4 p-4 hover:bg-accent active:bg-neutral-100 transition-colors">
+                               <task.icon className="w-5 h-5 text-muted-foreground" />
+                               <div className="flex-grow">
+                                 <p className="font-semibold text-sm">{task.title}</p>
+                                 <p className="text-xs text-muted-foreground">{task.description}</p>
+                               </div>
+                               <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                             </Link>
+                           </li>
+                        ))}
+                   </ul>
+                </CardContent>
+            </Card>
         </div>
-        <div className="flex-grow">
-          <p className="font-semibold">Vintage NY Jets Sweatshirt</p>
-          <p className="text-sm text-muted-foreground">Early ... <span className="text-green-600 font-semibold">Ship now</span></p>
-          <p className="font-bold text-lg mt-1">$27.54</p>
-        </div>
-        <Button className="w-full bg-foreground text-background hover:bg-foreground/90 font-bold">View order</Button>
-      </div>
-      <div className="w-28 h-auto flex-shrink-0">
-          <Image src="https://images.unsplash.com/photo-1628921019683-19a96e952f40?w=200&h=200&fit=crop" data-ai-hint="jets sweatshirt" alt="Vintage NY Jets Sweatshirt" width={112} height={112} className="rounded-lg object-cover aspect-square" />
-      </div>
-    </div>
-  </Card>
-);
+    );
+};
+
 
 export default function HomeTab() {
-  const { saleCount } = useSimulation();
-
   return (
     <div className="animate-fade-in bg-background">
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-3 border-b">
@@ -101,15 +140,7 @@ export default function HomeTab() {
       </header>
       
       <main className="p-4 space-y-6">
-        {saleCount > 0 && (
-          <div>
-            <div className="flex justify-between items-center mb-2">
-              <h2 className="font-bold text-lg">Don't forget to ship</h2>
-              <Button variant="link" className="text-sm p-0 h-auto">See all</Button>
-            </div>
-            <DontForgetToShip />
-          </div>
-        )}
+        <TasksOverview />
 
         <div>
             <div className="flex justify-between items-center mb-3">

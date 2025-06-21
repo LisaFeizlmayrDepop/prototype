@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
+import React from 'react';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -116,6 +117,13 @@ const OfferCard = ({ offer }: { offer: Offer }) => (
 
 function OffersPageContent({ onBack }: { onBack: () => void }) {
     const { offerCount } = useSimulation();
+    const [isMounted, setIsMounted] = React.useState(false);
+
+    React.useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    const showOffers = isMounted && offerCount > 0;
 
     return (
         <div className="animate-fade-in bg-background">
@@ -123,11 +131,11 @@ function OffersPageContent({ onBack }: { onBack: () => void }) {
                 <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
                     <ChevronLeft className="w-6 h-6" />
                 </Button>
-                <h1 className="text-lg font-bold">Respond to offers {offerCount > 0 && `(${offerCount})`}</h1>
+                <h1 className="text-lg font-bold">Respond to offers {showOffers && `(${offerCount})`}</h1>
             </header>
             
             <main className="p-4 space-y-4">
-              {offerCount > 0 ? (
+              {showOffers ? (
                 offersData.slice(0, offerCount).map(offer => (
                     <Link href={`/chat/${offer.id}`} key={offer.id}>
                         <OfferCard offer={offer} />

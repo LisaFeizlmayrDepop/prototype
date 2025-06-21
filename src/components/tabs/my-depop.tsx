@@ -25,6 +25,7 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from "@/contexts/simulation-context";
+import React from "react";
 
 const Section = ({ title, actionText = "See all", actionHref, children }: { title: string, actionText?: string, actionHref?: string, children: React.ReactNode }) => (
   <div className="space-y-3">
@@ -56,6 +57,11 @@ const ItemPlaceholder = () => (
 
 export default function MyDepopTab() {
     const { saleCount, offerCount, alertCount } = useSimulation();
+    const [isMounted, setIsMounted] = React.useState(false);
+
+    React.useEffect(() => {
+        setIsMounted(true);
+    }, []);
 
     const issues = [
         {
@@ -172,7 +178,7 @@ export default function MyDepopTab() {
       </div>
       
       <div className="space-y-8">
-        {alertCount > 0 && (
+        {isMounted && alertCount > 0 && (
             <Section title={`Order issues to respond to (${alertCount})`} actionHref="/issues">
               <HorizontalScroller>
                 {issues.slice(0, alertCount).map(issue => (
@@ -198,7 +204,7 @@ export default function MyDepopTab() {
             </Section>
         )}
 
-        {offerCount > 0 && (
+        {isMounted && offerCount > 0 && (
             <Section title={`Offers to review (${offerCount} offers)`} actionHref="/offers">
                <HorizontalScroller>
                     {offers.slice(0, offerCount).map(offer => (
@@ -226,7 +232,7 @@ export default function MyDepopTab() {
             </Section>
         )}
 
-        {saleCount > 0 && (
+        {isMounted && saleCount > 0 && (
             <Section title={`Orders to ship (${saleCount} orders)`} actionHref="/shipping">
                <HorizontalScroller>
                     {shipping.slice(0, saleCount).map(item => (

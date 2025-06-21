@@ -8,6 +8,7 @@ import { Bell, CheckCheck, Filter, Ticket, Copy, ChevronRight } from 'lucide-rea
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
+import React from 'react';
 
 type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'depop_message' | 'special_offer' | 'dismissed_offer' | 'bought' | 'sold' | 'outgoing_read';
 
@@ -256,6 +257,11 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 export default function InboxTab() {
   const router = useRouter();
   const { offerCount } = useSimulation();
+  const [isMounted, setIsMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
   
   return (
     <div className="animate-fade-in bg-background">
@@ -273,7 +279,7 @@ export default function InboxTab() {
             </div>
         </header>
         
-        {offerCount > 0 && (
+        {isMounted && offerCount > 0 && (
             <div className="px-4 py-3 border-b">
                 <Link href="/offers" className="block cursor-pointer">
                     <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">

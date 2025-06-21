@@ -30,6 +30,138 @@ interface Message {
 
 const messages: Message[] = [
     {
+        id: 101,
+        type: 'seller_offer',
+        user: { name: 'retro_chic', avatar: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=50&h=50&fit=crop', avatarHint: 'woman in blazer' },
+        text: 'You sent an offer',
+        price: '$45.00',
+        time: '1m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=100&h=100&fit=crop',
+        itemImageHint: 'colorful sneakers'
+    },
+    {
+        id: 102,
+        type: 'seller_offer',
+        user: { name: 'denim_dreams', avatar: 'https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?w=40&h=40&fit=crop', avatarHint: 'man with tattoos' },
+        text: 'You sent an offer',
+        price: '$38.00',
+        time: '2m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
+        itemImageHint: 'denim jeans'
+    },
+    {
+        id: 103,
+        type: 'seller_offer',
+        user: { name: 'style_savvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=50&h=50&fit=crop', avatarHint: 'woman looking away' },
+        text: 'You sent an offer',
+        price: '$22.00',
+        time: '5m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop',
+        itemImageHint: 'blue jeans'
+    },
+    {
+        id: 104,
+        type: 'seller_offer',
+        user: { name: 'retro_gems', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
+        text: 'You sent an offer',
+        price: '$8.00',
+        time: '10m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
+        itemImageHint: 'plain t-shirt'
+    },
+    {
+        id: 105,
+        type: 'seller_offer',
+        user: { name: 'denim_dude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile' },
+        text: 'You sent an offer',
+        price: '$35.00',
+        time: '12m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
+        itemImageHint: 'denim jeans'
+    },
+    {
+        id: 106,
+        type: 'seller_offer',
+        user: { name: 'molly_mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
+        text: 'You sent an offer',
+        price: '$20.00',
+        time: '15m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop',
+        itemImageHint: 'white dress'
+    },
+    {
+        id: 107,
+        type: 'seller_offer',
+        user: { name: 'vintage_finds', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=50&h=50&fit=crop', avatarHint: 'woman posing' },
+        text: 'You sent an offer',
+        price: '$70.00',
+        time: '20m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop',
+        itemImageHint: 'leather jacket'
+    },
+    {
+        id: 108,
+        type: 'seller_offer',
+        user: { name: '5evak', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile picture' },
+        text: 'You sent an offer',
+        price: '$900.00',
+        time: '22m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
+        itemImageHint: 'plain t-shirt'
+    },
+    {
+        id: 109,
+        type: 'seller_offer',
+        user: { name: 'payne_ella136', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
+        text: 'You sent an offer',
+        price: '$950.00',
+        time: '25m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=100&h=100&fit=crop',
+        itemImageHint: 'beige coat'
+    },
+    {
+        id: 110,
+        type: 'seller_offer',
+        user: { name: 'usretro', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
+        text: 'You sent an offer',
+        price: '$920.00',
+        time: '30m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
+        itemImageHint: 'denim jeans'
+    },
+    {
+        id: 111,
+        type: 'seller_offer',
+        user: { name: 'thriftgod', avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop', avatarHint: 'dog wearing glasses' },
+        text: 'You sent an offer',
+        price: '$60.00',
+        time: '32m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&h=100&fit=crop',
+        itemImageHint: 'patterned t-shirt'
+    },
+    {
+        id: 112,
+        type: 'seller_offer',
+        user: { name: 'stylequeen', avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop', avatarHint: 'woman fashion model' },
+        text: 'You sent an offer',
+        price: '$100.00',
+        time: '35m ago',
+        unread: true,
+        itemImage: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=100&h=100&fit=crop',
+        itemImageHint: 'brown jacket'
+    },
+    {
         id: 46,
         type: 'depop_message',
         user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
@@ -540,7 +672,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4 text-muted-foreground" /> <span>{msg.price}</span></p>;
+                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4 text-muted-foreground" /> <span>{msg.text}: {msg.price}</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
@@ -592,13 +724,14 @@ export default function InboxTab() {
     setIsMounted(true);
   }, []);
 
-  const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0 || sellerOfferCount > 0);
+  const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
 
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
   const allSimulatedBought = messages.filter(msg => msg.type === 'bought' && msg.unread);
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
   const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
+  const allSimulatedSellerOffers = messages.filter(msg => msg.type === 'seller_offer' && msg.unread);
 
   let displayedMessages = messages.filter(msg => {
     // Always show static (already read) messages
@@ -631,6 +764,10 @@ export default function InboxTab() {
     if (msg.type === 'depop_message' && msg.unread) {
         const index = allDepopMessages.findIndex(m => m.id === msg.id);
         return index < depopMessageCount;
+    }
+    if (msg.type === 'seller_offer' && msg.unread) {
+        const index = allSimulatedSellerOffers.findIndex(o => o.id === msg.id);
+        return index < sellerOfferCount;
     }
 
 

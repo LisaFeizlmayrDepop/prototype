@@ -10,6 +10,7 @@ type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 interface BottomNavProps {
   activeTab: Tab;
   setActiveTab: (tab: Tab) => void;
+  hasUnreadInbox?: boolean;
 }
 
 const navItems = [
@@ -21,7 +22,7 @@ const navItems = [
 ] as const;
 
 
-export default function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
+export default function BottomNav({ activeTab, setActiveTab, hasUnreadInbox }: BottomNavProps) {
   return (
     <nav className="absolute bottom-0 left-0 right-0 h-20 bg-background/95 backdrop-blur-sm border-t border-neutral-200 flex justify-around items-center">
       {navItems.map((item) => {
@@ -40,7 +41,7 @@ export default function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
                   isActive ? "text-foreground" : "text-neutral-500",
                   (item.id === 'inbox' && isActive) && "fill-current"
                 )} />
-              {item.id === 'inbox' && isActive && (
+              {item.id === 'inbox' && hasUnreadInbox && (
                 <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
               )}
             </div>

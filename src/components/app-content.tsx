@@ -11,6 +11,8 @@ import DiscoverTab from '@/components/tabs/discover';
 import SellTab from '@/components/tabs/sell';
 import InboxTab from '@/components/tabs/inbox';
 import MyDepopTab from '@/components/tabs/my-depop';
+import { useSimulation } from '@/contexts/simulation-context';
+import React from 'react';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -24,6 +26,13 @@ export default function AppContent() {
   const tabParam = searchParams.get('tab');
   
   const activeTab: Tab = isTab(tabParam) ? tabParam : 'home';
+
+  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount } = useSimulation();
+  const [isMounted, setIsMounted] = React.useState(false);
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
+  const hasUnreadInbox = isMounted && (offerCount > 0 || saleCount > 0 || purchaseCount > 0 || messageCount > 0 || depopMessageCount > 0);
 
   const handleSetTab = (tab: Tab) => {
     router.push(`/?tab=${tab}`, { scroll: false });
@@ -52,7 +61,7 @@ export default function AppContent() {
         <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
           {renderContent()}
         </div>
-        <BottomNav activeTab={activeTab} setActiveTab={handleSetTab} />
+        <BottomNav activeTab={activeTab} setActiveTab={handleSetTab} hasUnreadInbox={hasUnreadInbox} />
         <Link href="/simulation" className="absolute bottom-24 right-4 z-20">
             <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">
                 <Cog className="h-6 w-6" />

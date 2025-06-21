@@ -17,6 +17,7 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog";
 import BottomNav from '@/components/bottom-nav';
+import { useSimulation } from '@/contexts/simulation-context';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -40,6 +41,7 @@ interface Notification {
     cta?: {
         text: string;
     };
+    unread?: boolean;
 }
 
 const notificationsData: Notification[] = [
@@ -74,7 +76,28 @@ const notificationsData: Notification[] = [
         itemImage: { src: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=100&h=100&fit=crop', hint: 'cream top' },
         text: <><b>liviaevans</b> likes your item.</>,
         time: '5 MINUTES AGO',
-        cta: { text: 'Send offer' }
+        cta: { text: 'Send offer' },
+        unread: true,
+    },
+    {
+        id: 17,
+        type: 'liked',
+        user: { name: 'retro_chic', avatar: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=50&h=50&fit=crop', avatarHint: 'woman in blazer' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=100&h=100&fit=crop', hint: 'colorful sneakers' },
+        text: <><b>retro_chic</b> likes your item.</>,
+        time: '6 MINUTES AGO',
+        cta: { text: 'Send offer' },
+        unread: true,
+    },
+    {
+        id: 18,
+        type: 'liked',
+        user: { name: 'denim_dreams', avatar: 'https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?w=40&h=40&fit=crop', avatarHint: 'man with tattoos' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop', hint: 'denim jeans' },
+        text: <><b>denim_dreams</b> likes your item.</>,
+        time: '7 MINUTES AGO',
+        cta: { text: 'Send offer' },
+        unread: true,
     },
     {
         id: 5,
@@ -275,6 +298,35 @@ export default function NotificationsPage() {
     const handleTabChange = (tabId: Tab) => {
         router.push(`/?tab=${tabId}`);
     };
+    const { likeCount } = useSimulation();
+    const [isMounted, setIsMounted] = React.useState(false);
+
+    React.useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    const allSimulatedLikes = notificationsData.filter(n => n.type === 'liked' && n.unread);
+
+    const displayedNotifications = notificationsData.filter(notification => {
+        // Show non-unread (static) notifications, unless they are of type 'liked'
+        if (!notification.unread) {
+            return notification.type !== 'liked';
+        }
+
+        // Don't show any unread (simulated) messages on server/first render
+        if (!isMounted) {
+            return false;
+        }
+
+        // Handle simulated 'liked' notifications
+        if (notification.type === 'liked') {
+            const index = allSimulatedLikes.findIndex(n => n.id === notification.id);
+            return index < likeCount;
+        }
+
+        // Show other unread notifications (if any were added for other simulations)
+        return true;
+    });
 
     return (
         <div className="bg-muted flex justify-center items-center min-h-screen">
@@ -287,7 +339,7 @@ export default function NotificationsPage() {
                 </header>
                 
                 <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
-                    {notificationsData.map((item) => <NotificationItem key={item.id} notification={item} />)}
+                    {displayedNotifications.map((item) => <NotificationItem key={item.id} notification={item} />)}
                 </div>
 
                 <BottomNav activeTab="inbox" setActiveTab={handleTabChange} />

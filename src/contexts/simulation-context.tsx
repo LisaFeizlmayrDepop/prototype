@@ -14,6 +14,8 @@ interface SimulationContextType {
   setDisputeCount: (count: number) => void;
   depopMessageCount: number;
   setDepopMessageCount: (count: number) => void;
+  likeCount: number;
+  setLikeCount: (count: number) => void;
 }
 
 const SimulationContext = createContext<SimulationContextType | undefined>(undefined);
@@ -25,6 +27,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
   const [messageCount, setMessageCount] = useState(0);
   const [disputeCount, setDisputeCount] = useState(0);
   const [depopMessageCount, setDepopMessageCount] = useState(0);
+  const [likeCount, setLikeCount] = useState(0);
 
   const value = {
     saleCount,
@@ -39,6 +42,8 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     setDisputeCount: (count: number) => setDisputeCount(Math.max(0, count)),
     depopMessageCount,
     setDepopMessageCount: (count: number) => setDepopMessageCount(Math.max(0, count)),
+    likeCount,
+    setLikeCount: (count: number) => setLikeCount(Math.max(0, count)),
   };
 
   return (

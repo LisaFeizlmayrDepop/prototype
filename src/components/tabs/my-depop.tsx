@@ -44,7 +44,7 @@ const Section = ({ title, actionText = "See all", actionHref, children }: { titl
 );
 
 const HorizontalScroller = ({ children }: { children: React.ReactNode }) => (
-  <div className="flex overflow-x-auto gap-3 px-4 scrollbar-hide">
+  <div className="flex overflow-x-auto gap-4 px-4 scrollbar-hide">
     {children}
   </div>
 );
@@ -321,5 +321,3 @@ export default function MyDepopTab() {
     </div>
   );
 }
-
-    

@@ -31,7 +31,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                     </Button>
                 </div>
                 <div className="flex items-center gap-2">
-                    <h1 className="text-xl font-bold">hipsterhut</h1>
+                    <h1 className="text-xl font-bold">ayla_vintage</h1>
                     <CheckCircle className="w-5 h-5 text-blue-500 fill-blue-500 text-white" />
                 </div>
                 <div className="absolute right-2 flex items-center gap-1">
@@ -44,8 +44,8 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                 <div className="flex items-center gap-4">
                     <div className="relative">
                         <Avatar className="h-16 w-16">
-                            <AvatarImage src="https://placehold.co/64x64/d1d5db/1f2937.png?text=HH" data-ai-hint="logo initial" alt="hipsterhut" />
-                            <AvatarFallback>HH</AvatarFallback>
+                            <AvatarImage src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=64&h=64&fit=crop" data-ai-hint="profile avatar" alt="ayla_vintage" />
+                            <AvatarFallback>AV</AvatarFallback>
                         </Avatar>
                         <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-px">
                            <CheckCircle className="w-5 h-5 text-blue-500 fill-blue-500 text-white" />

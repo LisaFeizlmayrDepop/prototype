@@ -398,6 +398,181 @@ const chats = {
             { type: 'user', content: 'I can do $95 for this', time: '14:30' },
         ]
     },
+    '27': {
+        username: 'retrorevival',
+        userAvatar: 'https://placehold.co/40x40/d97706/FFFFFF.png?text=R',
+        userAvatarHint: 'R logo',
+        purchased: true,
+        item: {
+            image: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a2?w=64&h=64&fit=crop',
+            imageHint: 'graphic t-shirt',
+            name: 'Graphic T-shirt',
+            status: 'Awaiting shipment',
+            price: '$28.00',
+            originalPrice: '$35.00',
+            progress: 20,
+        },
+        receipt: {
+            orderNumber: '67890-12345',
+            purchaseDate: 'June 21, 2024',
+            paymentMethod: '**** **** **** 1111',
+            subtotal: '$28.00',
+            shipping: '$5.00',
+            total: '$33.00'
+        },
+        messages: [
+            { type: 'date', content: 'June 21 2024' },
+            { type: 'self', content: 'Hi, is this still available?' },
+            { type: 'user', content: 'Yes it is!' },
+            {
+                type: 'system_visibility',
+                title: 'You bought this item',
+                content: "The seller has received your order. Most sellers ship within 3 days. We'll keep you posted with updates at the top of this chat."
+            },
+        ]
+    },
+    '28': {
+        username: 'urbanthreads',
+        userAvatar: 'https://placehold.co/40x40/4f46e5/FFFFFF.png?text=U',
+        userAvatarHint: 'U logo',
+        purchased: true,
+        item: {
+            image: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=64&h=64&fit=crop',
+            imageHint: 'colorful sneakers',
+            name: 'Colorful Sneakers',
+            status: 'Awaiting shipment',
+            price: '$65.00',
+            originalPrice: '$80.00',
+            progress: 20,
+        },
+        receipt: {
+            orderNumber: '78901-23456',
+            purchaseDate: 'June 21, 2024',
+            paymentMethod: '**** **** **** 2222',
+            subtotal: '$65.00',
+            shipping: '$7.00',
+            total: '$72.00'
+        },
+        messages: [
+            { type: 'date', content: 'June 21 2024' },
+            {
+                type: 'system_visibility',
+                title: 'You bought this item',
+                content: "The seller has received your order. Most sellers ship within 3 days. We'll keep you posted with updates at the top of this chat."
+            },
+        ]
+    },
+    '29': {
+        username: 'stylesource',
+        userAvatar: 'https://placehold.co/40x40/db2777/FFFFFF.png?text=S',
+        userAvatarHint: 'S logo',
+        purchased: true,
+        item: {
+            image: 'https://images.unsplash.com/photo-1596755094514-7e842b8e9d29?w=64&h=64&fit=crop',
+            imageHint: 'denim shorts',
+            name: 'Denim Shorts',
+            status: 'Order delivered',
+            price: '$45.00',
+            originalPrice: '$55.00',
+            progress: 100,
+        },
+        receipt: {
+            orderNumber: '89012-34567',
+            purchaseDate: 'June 21, 2024',
+            paymentMethod: '**** **** **** 3333',
+            subtotal: '$45.00',
+            shipping: '$5.00',
+            total: '$50.00'
+        },
+        messages: [
+            { type: 'date', content: 'June 21 2024' },
+            {
+                type: 'system_visibility',
+                title: 'You bought this item',
+                content: "The seller has received your order."
+            },
+            { type: 'date', content: 'June 22 2024' },
+            {
+                type: 'system_visibility',
+                title: 'Your order has shipped',
+                content: "It's on the way!"
+            },
+            { type: 'date', content: 'June 24 2024' },
+            {
+                type: 'system_visibility',
+                title: 'Your order was delivered',
+                content: "We hope you love it!"
+            },
+        ]
+    },
+    '30': {
+        username: 'chicfinds',
+        userAvatar: 'https://placehold.co/40x40/10b981/FFFFFF.png?text=C',
+        userAvatarHint: 'C logo',
+        purchased: true,
+        item: {
+            image: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=64&h=64&fit=crop',
+            imageHint: 'leather handbag',
+            name: 'Leather Handbag',
+            status: 'Order in transit',
+            price: '$120.00',
+            originalPrice: '$150.00',
+            progress: 75,
+        },
+        receipt: {
+            orderNumber: '90123-45678',
+            purchaseDate: 'June 21, 2024',
+            paymentMethod: '**** **** **** 4444',
+            subtotal: '$120.00',
+            shipping: '$10.00',
+            total: '$130.00'
+        },
+        messages: [
+            { type: 'date', content: 'June 21 2024' },
+            {
+                type: 'system_visibility',
+                title: 'You bought this item',
+                content: "The seller has received your order."
+            },
+            { type: 'date', content: 'June 22 2024' },
+            {
+                type: 'system_visibility',
+                title: 'Your order has shipped',
+                content: "It's on the way! You can track its progress from the card at the top of this chat."
+            },
+        ]
+    },
+    '31': {
+        username: 'nextup',
+        userAvatar: 'https://placehold.co/40x40/0ea5e9/FFFFFF.png?text=N',
+        userAvatarHint: 'N logo',
+        purchased: true,
+        item: {
+            image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=64&h=64&fit=crop',
+            imageHint: 'grey tracksuit',
+            name: 'Grey Tracksuit',
+            status: 'Awaiting shipment',
+            price: '$32.00',
+            originalPrice: '$40.00',
+            progress: 20,
+        },
+        receipt: {
+            orderNumber: '01234-56789',
+            purchaseDate: 'June 21, 2024',
+            paymentMethod: '**** **** **** 5555',
+            subtotal: '$32.00',
+            shipping: '$5.00',
+            total: '$37.00'
+        },
+        messages: [
+            { type: 'date', content: 'June 21 2024' },
+            {
+                type: 'system_visibility',
+                title: 'You bought this item',
+                content: "The seller has received your order. Most sellers ship within 3 days. We'll keep you posted with updates at the top of this chat."
+            },
+        ]
+    },
 };
 
 type ChatId = keyof typeof chats;
@@ -546,7 +721,11 @@ const ChatPage = () => {
                                                 <div className="space-y-4 pt-4">
                                                     <div className="flex items-center gap-4">
                                                         <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0">
-                                                            <Shirt className="w-8 h-8 text-muted-foreground" />
+                                                            {chatData.item.image ? (
+                                                                <Image src={chatData.item.image} data-ai-hint={(chatData.item as any).imageHint} alt={chatData.item.name} width={64} height={64} className="object-cover"/>
+                                                            ) : (
+                                                                <Shirt className="w-8 h-8 text-muted-foreground" />
+                                                            )}
                                                         </div>
                                                         <div>
                                                             <p className="font-bold">{(chatData.item as any).name}</p>
@@ -675,5 +854,7 @@ const ChatPage = () => {
 }
 
 export default ChatPage;
+
+    
 
     

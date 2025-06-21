@@ -584,7 +584,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function InboxTab() {
   const router = useRouter();
-  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount } = useSimulation();
+  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount, sellerOfferCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   const [showUnreadOnly, setShowUnreadOnly] = React.useState(false);
 
@@ -592,7 +592,7 @@ export default function InboxTab() {
     setIsMounted(true);
   }, []);
 
-  const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
+  const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0 || sellerOfferCount > 0);
 
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);

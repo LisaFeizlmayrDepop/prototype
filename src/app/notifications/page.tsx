@@ -204,7 +204,48 @@ const notificationsData: Notification[] = [
         itemImage: { src: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=100&h=100&fit=crop', hint: 'cream top' },
         text: <><b>babyguava</b> discounted an item you liked to <b>£30</b></>,
         time: '5 MINUTES AGO',
-        cta: { text: 'Buy now' }
+        cta: { text: 'Buy now' },
+        unread: true,
+    },
+    {
+        id: 60,
+        type: 'discounted',
+        user: { name: 'retro_chic' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=100&h=100&fit=crop', hint: 'colorful sneakers' },
+        text: <><b>retro_chic</b> discounted an item you liked to <b>$55</b></>,
+        time: '10 MINUTES AGO',
+        cta: { text: 'Buy now' },
+        unread: true,
+    },
+    {
+        id: 61,
+        type: 'discounted',
+        user: { name: 'denim_dreams' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop', hint: 'denim jeans' },
+        text: <><b>denim_dreams</b> discounted an item you liked to <b>$40</b></>,
+        time: '15 MINUTES AGO',
+        cta: { text: 'Buy now' },
+        unread: true,
+    },
+    {
+        id: 62,
+        type: 'discounted',
+        user: { name: 'style_savvy' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop', hint: 'blue jeans' },
+        text: <><b>style_savvy</b> discounted an item you liked to <b>$25</b></>,
+        time: '20 MINUTES AGO',
+        cta: { text: 'Buy now' },
+        unread: true,
+    },
+    {
+        id: 63,
+        type: 'discounted',
+        user: { name: 'vintage_finds' },
+        itemImage: { src: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop', hint: 'leather jacket' },
+        text: <><b>vintage_finds</b> discounted an item you liked to <b>$65</b></>,
+        time: '25 MINUTES AGO',
+        cta: { text: 'Buy now' },
+        unread: true,
     },
     {
         id: 7,
@@ -332,7 +373,7 @@ export default function NotificationsPage() {
     const handleTabChange = (tabId: Tab) => {
         router.push(`/?tab=${tabId}`);
     };
-    const { saleCount, likeCount } = useSimulation();
+    const { saleCount, likeCount, sellerOfferCount } = useSimulation();
     const [isMounted, setIsMounted] = React.useState(false);
 
     React.useEffect(() => {
@@ -341,6 +382,7 @@ export default function NotificationsPage() {
 
     const allSimulatedSales = notificationsData.filter(n => n.type === 'sold' && n.unread);
     const allSimulatedLikes = notificationsData.filter(n => n.type === 'liked' && n.unread);
+    const allSimulatedDiscounts = notificationsData.filter(n => n.type === 'discounted' && n.unread);
 
     const displayedNotifications = notificationsData.filter(notification => {
         // Static notifications
@@ -362,6 +404,11 @@ export default function NotificationsPage() {
         if (notification.type === 'liked') {
             const index = allSimulatedLikes.findIndex(n => n.id === notification.id);
             return index < likeCount;
+        }
+        
+        if (notification.type === 'discounted') {
+            const index = allSimulatedDiscounts.findIndex(n => n.id === notification.id);
+            return index < sellerOfferCount;
         }
 
         // Hide any other unread notifications

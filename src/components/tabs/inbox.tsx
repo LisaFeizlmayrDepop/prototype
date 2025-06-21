@@ -9,6 +9,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
 import React from 'react';
+import { cn } from '@/lib/utils';
 
 type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'depop_message' | 'special_offer' | 'dismissed_offer' | 'bought' | 'sold' | 'outgoing_read';
 
@@ -672,7 +673,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4 text-muted-foreground" /> <span>{msg.text}: {msg.price}</span></p>;
+                return <p className={cn("text-sm flex items-center gap-1.5", msg.unread ? "font-semibold" : "font-normal")}><Ticket className="w-4 h-4 text-muted-foreground" /> <span>{msg.text}: {msg.price}</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">

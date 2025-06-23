@@ -56,19 +56,6 @@ export default function DiscoverTab() {
         <div className="p-4 space-y-4">
           <div className="relative aspect-video w-full rounded-lg overflow-hidden group cursor-pointer">
             <Image
-              src="https://images.unsplash.com/photo-1526178613552-2b45c6c302f0?w=600&h=338&fit=crop"
-              alt="Deals"
-              data-ai-hint="sale sign"
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-            <div className="absolute bottom-4 left-4 text-white">
-              <h2 className="text-2xl font-bold">Deals</h2>
-            </div>
-          </div>
-          <div className="relative aspect-video w-full rounded-lg overflow-hidden group cursor-pointer">
-            <Image
               src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&h=338&fit=crop"
               alt="Summer styles"
               data-ai-hint="woman summer"

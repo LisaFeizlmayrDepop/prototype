@@ -24,7 +24,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from "@/contexts/simulation-context";
 import React from "react";
-import SalesChart from '@/components/sales-chart';
 
 const Section = ({ title, actionText = "See all", actionHref, children }: { title: string, actionText?: string, actionHref?: string, children: React.ReactNode }) => (
   <div className="space-y-3">
@@ -340,8 +339,15 @@ export default function MyDepopTab() {
         )}
 
         <Section title="Your stats" actionText="View all" actionHref="#">
-          <div className="px-4 h-48">
-            <SalesChart />
+          <div className="px-4">
+            <Image
+              src="https://images.unsplash.com/photo-1611799222453-659837941795?w=800&h=400&fit=crop"
+              alt="Sales chart"
+              data-ai-hint="sales chart graph"
+              width={800}
+              height={400}
+              className="w-full h-auto rounded-lg"
+            />
           </div>
         </Section>
 
@@ -377,5 +383,3 @@ export default function MyDepopTab() {
     </div>
   );
 }
-
-    

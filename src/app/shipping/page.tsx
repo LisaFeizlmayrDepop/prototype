@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
-import { ChevronLeft, Shirt } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import {
     Dialog,
@@ -26,8 +26,8 @@ interface ShippingItem {
   id: number;
   shipBy: string;
   item: {
-    image?: string;
-    imageHint?: string;
+    image: string;
+    imageHint: string;
     name: string;
     details: string;
   };
@@ -37,40 +37,36 @@ const shippingData: ShippingItem[] = [
     {
         id: 1,
         shipBy: 'Ship in 3 days',
-        item: { name: 'Branded T-shirt', details: '$10 • L' },
+        item: { name: 'Branded T-shirt', details: '$10 • L', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop', imageHint: 'patterned t-shirt' },
     },
     {
         id: 2,
         shipBy: 'Ship in 1 day',
-        item: { name: 'Nike Sneakers', details: '$85 • 9.5' },
+        item: { name: 'Nike Sneakers', details: '$85 • 9.5', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop', imageHint: 'red sneaker' },
     },
     {
         id: 3,
         shipBy: 'Ship in 2 days',
-        item: { name: 'Vintage Denim Jacket', details: '$45 • M' },
+        item: { name: 'Vintage Denim Jacket', details: '$45 • M', image: 'https://images.unsplash.com/photo-1584735174965-48c48d7edfde?w=64&h=64&fit=crop', imageHint: 'denim jacket' },
     },
     {
         id: 4,
         shipBy: 'Ship in 4 days',
-        item: { name: 'Summer Dress', details: '$30 • S' },
+        item: { name: 'Summer Dress', details: '$30 • S', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=64&h=64&fit=crop', imageHint: 'summer dress' },
     },
      {
         id: 5,
         shipBy: 'Ship in 1 day',
-        item: { name: 'Leather Boots', details: '$120 • 8' },
+        item: { name: 'Leather Boots', details: '$120 • 8', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=64&h=64&fit=crop', imageHint: 'leather boots' },
     },
 ];
-
-const ItemPlaceholder = () => (
-    <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0">
-        <Shirt className="w-8 h-8 text-muted-foreground" />
-    </div>
-)
 
 const ShippingItemCard = ({ item }: { item: ShippingItem }) => (
   <Card className="overflow-hidden shadow-none border-0 rounded-none border-b">
     <CardContent className="p-4 flex items-center gap-4">
-        <ItemPlaceholder />
+        <div className="w-16 h-16 bg-muted rounded-md flex-shrink-0 overflow-hidden">
+            <Image src={item.item.image} alt={item.item.name} data-ai-hint={item.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
+        </div>
         <div className="flex-grow space-y-3">
             <p className="text-destructive text-xs font-bold">{item.shipBy}</p>
             <div>

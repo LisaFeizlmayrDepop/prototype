@@ -6,10 +6,11 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
-import { ChevronLeft, Shirt } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { useSimulation } from '@/contexts/simulation-context';
 import FloatingActionButtons from '@/components/floating-action-buttons';
+import Image from 'next/image';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -19,27 +20,29 @@ interface PurchaseItem {
   datePurchased: string;
   price: string;
   seller: string;
+  image: string;
+  imageHint: string;
 }
 
 const staticPurchaseData: PurchaseItem[] = [
-    { id: 3, name: 'Beige Coat', datePurchased: '17 Jun 2024', price: '£42.00', seller: 'seller3' },
-    { id: 4, name: 'Striped Shirt', datePurchased: '15 Jun 2024', price: '£15.00', seller: 'seller4' },
-    { id: 5, name: 'Designer Handbag', datePurchased: '12 Jun 2024', price: '£90.00', seller: 'seller5' },
+    { id: 3, name: 'Beige Coat', datePurchased: '17 Jun 2024', price: '£42.00', seller: 'seller3', image: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=64&h=64&fit=crop', imageHint: 'beige coat' },
+    { id: 4, name: 'Striped Shirt', datePurchased: '15 Jun 2024', price: '£15.00', seller: 'seller4', image: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=64&h=64&fit=crop', imageHint: 'striped shirt' },
+    { id: 5, name: 'Designer Handbag', datePurchased: '12 Jun 2024', price: '£90.00', seller: 'seller5', image: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=64&h=64&fit=crop', imageHint: 'handbag' },
 ];
 
 const simulatedPurchaseData: PurchaseItem[] = [
-    { id: 27, name: 'Graphic T-shirt', datePurchased: '21 Jun 2024', price: '$28.00', seller: 'retrorevival' },
-    { id: 28, name: 'Colorful Sneakers', datePurchased: '21 Jun 2024', price: '$65.00', seller: 'urbanthreads' },
-    { id: 29, name: 'Denim Shorts', datePurchased: '21 Jun 2024', price: '$45.00', seller: 'stylesource' },
-    { id: 30, name: 'Leather Handbag', datePurchased: '21 Jun 2024', price: '$120.00', seller: 'chicfinds' },
-    { id: 31, name: 'Grey Tracksuit', datePurchased: '21 Jun 2024', price: '$32.00', seller: 'nextup' },
+    { id: 27, name: 'Graphic T-shirt', datePurchased: '21 Jun 2024', price: '$28.00', seller: 'retrorevival', image: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a4a2?w=64&h=64&fit=crop', imageHint: 'graphic t-shirt' },
+    { id: 28, name: 'Colorful Sneakers', datePurchased: '21 Jun 2024', price: '$65.00', seller: 'urbanthreads', image: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=64&h=64&fit=crop', imageHint: 'colorful sneakers' },
+    { id: 29, name: 'Denim Shorts', datePurchased: '21 Jun 2024', price: '$45.00', seller: 'stylesource', image: 'https://images.unsplash.com/photo-1596755094514-7e842b8e9d29?w=64&h=64&fit=crop', imageHint: 'denim shorts' },
+    { id: 30, name: 'Leather Handbag', datePurchased: '21 Jun 2024', price: '$120.00', seller: 'chicfinds', image: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=64&h=64&fit=crop', imageHint: 'leather handbag' },
+    { id: 31, name: 'Grey Tracksuit', datePurchased: '21 Jun 2024', price: '$32.00', seller: 'nextup', image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=64&h=64&fit=crop', imageHint: 'grey tracksuit' },
 ];
 
 
 const PurchaseItemRow = ({ item }: { item: PurchaseItem }) => (
     <div className="flex items-center gap-4 py-4">
-        <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0">
-            <Shirt className="w-8 h-8 text-muted-foreground" />
+        <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <Image src={item.image} alt={item.name} data-ai-hint={item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
         </div>
         <div className="flex-grow">
             <p className="font-bold text-sm">{item.name}</p>

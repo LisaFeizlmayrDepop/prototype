@@ -4,10 +4,11 @@
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
-import { ChevronLeft, Shirt } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import FloatingActionButtons from '@/components/floating-action-buttons';
+import Image from 'next/image';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
 
@@ -17,6 +18,8 @@ interface IssueItem {
   item: {
     name: string;
     reason: string;
+    image: string;
+    imageHint: string;
   };
 }
 
@@ -24,30 +27,41 @@ const issueData: IssueItem[] = [
     {
         id: 1,
         respondBy: 'Respond in 8 hrs 32 min',
-        item: { name: 'Branded T-shirt', reason: 'Item not as described' },
+        item: { 
+            name: 'Branded T-shirt', 
+            reason: 'Item not as described',
+            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop',
+            imageHint: 'patterned t-shirt'
+        },
     },
     {
         id: 2,
         respondBy: 'Respond in 1 day 4 hrs',
-        item: { name: 'Vintage Jeans', reason: 'Not received' },
+        item: { 
+            name: 'Vintage Jeans', 
+            reason: 'Not received',
+            image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop',
+            imageHint: 'denim jeans'
+        },
     },
     {
         id: 3,
         respondBy: 'Respond in 2 days',
-        item: { name: 'Nike Sneakers', reason: 'Item not as described' },
+        item: { 
+            name: 'Nike Sneakers', 
+            reason: 'Item not as described',
+            image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop',
+            imageHint: 'red sneaker'
+        },
     },
 ];
-
-const ItemPlaceholder = () => (
-    <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0">
-        <Shirt className="w-8 h-8 text-muted-foreground" />
-    </div>
-)
 
 const IssueItemCard = ({ item }: { item: IssueItem }) => (
   <Card className="overflow-hidden shadow-none border-0 rounded-none border-b">
     <CardContent className="p-4 flex items-center gap-4">
-        <ItemPlaceholder />
+        <div className="w-16 h-16 bg-muted rounded-md flex-shrink-0 overflow-hidden">
+            <Image src={item.item.image} alt={item.item.name} data-ai-hint={item.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
+        </div>
         <div className="flex-grow space-y-3">
             <p className="text-destructive text-xs font-bold">{item.respondBy}</p>
             <div>

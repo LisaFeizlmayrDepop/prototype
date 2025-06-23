@@ -27,7 +27,8 @@ const chats = {
         userAvatarHint: 'person icon',
         purchased: true,
         item: {
-            image: null, // Shows Shirt icon
+            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop',
+            imageHint: 'patterned t-shirt',
             name: 'Branded T-shirt',
             status: 'Order in transit',
             price: '$15',
@@ -68,7 +69,7 @@ const chats = {
         userAvatarHint: 'woman smiling',
         sold: true,
         item: {
-            image: null,
+            image: 'https://images.unsplash.com/photo-1598554747476-8f42a715aaa4?w=100&h=100&fit=crop',
             imageHint: 'black coat',
             name: 'This is an item description',
             description: 'UK M - £60',

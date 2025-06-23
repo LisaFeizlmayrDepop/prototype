@@ -746,7 +746,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className={cn("text-sm flex items-center gap-1.5", msg.unread ? "font-semibold" : "font-normal")}><Ticket className="w-4 h-4 text-muted-foreground" /> <span>{msg.text}: {msg.price}</span></p>;
+                return <p className={cn("text-sm flex items-center gap-1.5", msg.unread ? "font-semibold" : "font-normal")}><Ticket className="w-4 h-4 text-muted-foreground" /> <span><b>{msg.user.name}</b> offers you <b>{msg.price}</b></span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
@@ -823,7 +823,7 @@ type FilterType = typeof filterPillsConfig[number]['id'];
 
 export default function TestingTab() {
   const router = useRouter();
-  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount, userType } = useSimulation();
+  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount, userType, sellerOfferCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   const [showUnreadOnly, setShowUnreadOnly] = React.useState(false);
   const [activeFilter, setActiveFilter] = React.useState<FilterType>('all');
@@ -871,6 +871,7 @@ export default function TestingTab() {
   );
 
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
+  const allSellerOffers = messages.filter(msg => msg.type === 'seller_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
   const allSimulatedBought = messages.filter(msg => msg.type === 'bought' && msg.unread);
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
@@ -880,6 +881,9 @@ export default function TestingTab() {
     if (!isMounted || !msg.unread) return false;
     if (msg.type === 'buyer_offer') {
         return allBuyerOffers.findIndex(o => o.id === msg.id) < offerCount;
+    }
+    if (msg.type === 'seller_offer') {
+        return allSellerOffers.findIndex(o => o.id === msg.id) < sellerOfferCount;
     }
     if (msg.type === 'sold') {
         return allSimulatedSold.findIndex(s => s.id === msg.id) < saleCount;
@@ -966,5 +970,3 @@ export default function TestingTab() {
     </div>
   );
 }
-
-    

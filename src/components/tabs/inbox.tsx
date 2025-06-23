@@ -37,7 +37,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$45.00',
         time: '1m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=100&h=100&fit=crop',
         itemImageHint: 'colorful sneakers'
     },
@@ -48,7 +48,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$38.00',
         time: '2m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
@@ -59,7 +59,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$22.00',
         time: '5m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop',
         itemImageHint: 'blue jeans'
     },
@@ -70,7 +70,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$8.00',
         time: '10m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
         itemImageHint: 'plain t-shirt'
     },
@@ -81,7 +81,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$35.00',
         time: '12m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
@@ -92,7 +92,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$20.00',
         time: '15m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop',
         itemImageHint: 'white dress'
     },
@@ -103,7 +103,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$70.00',
         time: '20m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop',
         itemImageHint: 'leather jacket'
     },
@@ -114,7 +114,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$900.00',
         time: '22m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
         itemImageHint: 'plain t-shirt'
     },
@@ -125,7 +125,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$950.00',
         time: '25m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=100&h=100&fit=crop',
         itemImageHint: 'beige coat'
     },
@@ -136,7 +136,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$920.00',
         time: '30m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
@@ -147,7 +147,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$60.00',
         time: '32m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&h=100&fit=crop',
         itemImageHint: 'patterned t-shirt'
     },
@@ -158,7 +158,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$100.00',
         time: '35m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=100&h=100&fit=crop',
         itemImageHint: 'brown jacket'
     },
@@ -438,7 +438,7 @@ const messages: Message[] = [
         text: 'Can you do a bundle deal?',
         time: '6h ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=64&h=64&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
         itemImageHint: 'plain t-shirt'
     },
     {
@@ -674,7 +674,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className={cn("text-sm flex items-center gap-1.5", msg.unread ? "font-semibold" : "font-normal")}><Ticket className="w-4 h-4 text-muted-foreground" /> <span>{msg.text}: {msg.price}</span></p>;
+                return <p className={cn("text-sm flex items-center gap-1.5", msg.unread ? "font-semibold" : "font-normal")}><Ticket className="w-4 h-4 text-muted-foreground" /> <span><b>{msg.user.name}</b> offers you <b>{msg.price}</b></span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
@@ -718,7 +718,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function InboxTab() {
   const router = useRouter();
-  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount, userType } = useSimulation();
+  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount, userType, sellerOfferCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   const [showUnreadOnly, setShowUnreadOnly] = React.useState(false);
 
@@ -747,6 +747,7 @@ export default function InboxTab() {
   );
 
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
+  const allSellerOffers = messages.filter(msg => msg.type === 'seller_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
   const allSimulatedBought = messages.filter(msg => msg.type === 'bought' && msg.unread);
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
@@ -767,6 +768,10 @@ export default function InboxTab() {
     if (msg.type === 'buyer_offer') {
       const index = allBuyerOffers.findIndex(o => o.id === msg.id);
       return index < offerCount;
+    }
+    if (msg.type === 'seller_offer') {
+        const index = allSellerOffers.findIndex(o => o.id === msg.id);
+        return index < sellerOfferCount;
     }
     if (msg.type === 'sold' && msg.unread) {
       const index = allSimulatedSold.findIndex(s => s.id === msg.id);

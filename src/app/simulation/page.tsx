@@ -10,7 +10,16 @@ import { Separator } from '@/components/ui/separator';
 import { useSimulation } from '@/contexts/simulation-context';
 
 function SimulationPageContent({ onBack }: { onBack: () => void }) {
-    const { saleCount, setSaleCount, offerCount, setOfferCount, purchaseCount, setPurchaseCount, messageCount, setMessageCount, disputeCount, setDisputeCount, depopMessageCount, setDepopMessageCount, likeCount, setLikeCount } = useSimulation();
+    const { 
+        saleCount, setSaleCount, 
+        offerCount, setOfferCount, 
+        purchaseCount, setPurchaseCount, 
+        messageCount, setMessageCount, 
+        disputeCount, setDisputeCount, 
+        depopMessageCount, setDepopMessageCount, 
+        likeCount, setLikeCount,
+        sellerOfferCount, setSellerOfferCount
+    } = useSimulation();
 
     const Counter = ({ count, setCount }: { count: number, setCount: (count: number) => void }) => (
         <div className="flex items-center gap-2">
@@ -55,6 +64,14 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                                 <span className="text-sm font-medium">new offer from buyer</span>
                             </div>
                             <Counter count={offerCount} setCount={setOfferCount} />
+                        </div>
+                        <Separator />
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <Percent className="w-5 h-5 text-muted-foreground" />
+                                <span className="text-sm font-medium">New offer from seller</span>
+                            </div>
+                            <Counter count={sellerOfferCount} setCount={setSellerOfferCount} />
                         </div>
                         <Separator />
                         <div className="flex items-center justify-between">

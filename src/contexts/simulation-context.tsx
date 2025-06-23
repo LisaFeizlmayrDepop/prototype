@@ -18,6 +18,8 @@ interface SimulationContextType {
   setDepopMessageCount: (count: number) => void;
   likeCount: number;
   setLikeCount: (count: number) => void;
+  sellerOfferCount: number;
+  setSellerOfferCount: (count: number) => void;
   showTestingTab: boolean;
   setShowTestingTab: (show: boolean) => void;
   userType: UserType;
@@ -34,6 +36,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
   const [disputeCount, setDisputeCount] = useState(0);
   const [depopMessageCount, setDepopMessageCount] = useState(0);
   const [likeCount, setLikeCount] = useState(0);
+  const [sellerOfferCount, setSellerOfferCount] = useState(0);
   const [showTestingTab, setShowTestingTab] = useState(false);
   const [userType, setUserType] = useState<UserType>('hvs');
 
@@ -52,6 +55,8 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     setDepopMessageCount: (count: number) => setDepopMessageCount(Math.max(0, count)),
     likeCount,
     setLikeCount: (count: number) => setLikeCount(Math.max(0, count)),
+    sellerOfferCount,
+    setSellerOfferCount: (count: number) => setSellerOfferCount(Math.max(0, count)),
     showTestingTab,
     setShowTestingTab,
     userType,

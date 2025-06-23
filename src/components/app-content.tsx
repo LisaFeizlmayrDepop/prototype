@@ -27,13 +27,13 @@ export default function AppContent() {
   
   const activeTab: Tab = isTab(tabParam) ? tabParam : 'home';
 
-  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, disputeCount } = useSimulation();
+  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, disputeCount, sellerOfferCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   React.useEffect(() => {
     setIsMounted(true);
   }, []);
   
-  const hasUnreadInbox = isMounted && (purchaseCount > 0 || messageCount > 0 || depopMessageCount > 0 || offerCount > 0);
+  const hasUnreadInbox = isMounted && (purchaseCount > 0 || messageCount > 0 || depopMessageCount > 0 || offerCount > 0 || sellerOfferCount > 0);
   const hasUnreadMyDepop = isMounted && (saleCount > 0 || disputeCount > 0);
 
 
@@ -62,7 +62,7 @@ export default function AppContent() {
 
   return (
     <div className="bg-muted flex justify-center items-center min-h-screen">
-      <div className="w-full max-w-sm h-[844px] max-h-[844px] bg-background shadow-2xl rounded-3xl overflow-hidden flex flex-col relative">
+      <div className="w-full max-w-[380px] h-[800px] max-h-[800px] bg-background shadow-2xl rounded-2xl overflow-hidden flex flex-col relative">
         <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
           {renderContent()}
         </div>

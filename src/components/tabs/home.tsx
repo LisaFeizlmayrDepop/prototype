@@ -47,7 +47,7 @@ const suggestedItems = [
   },
   {
     id: 6,
-    src: "https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=500&h=500&fit=crop",
+    src: "https://images.unsplash.com/photo-1619603364937-8d7af41ef206?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxOXx8Y29hdHxlbnwwfHx8fDE3NTA3MDg5NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
     hint: "beige coat",
     price: '$120',
     size: 'M',

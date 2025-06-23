@@ -28,20 +28,14 @@ export default function DiscoverTab() {
 
       <main className="pb-4">
         <div className="p-4">
-          <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden group cursor-pointer">
-            <Image
-              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&h=450&fit=crop"
-              alt="Festival accessories"
-              data-ai-hint="festival accessories"
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            <div className="absolute bottom-4 left-4 text-white">
-              <h2 className="text-2xl font-bold">Festival accessories</h2>
-              <p className="text-sm">Tap to shop</p>
-            </div>
-          </div>
+          <Image
+            src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&h=450&fit=crop"
+            alt="Festival accessories"
+            data-ai-hint="festival accessories"
+            width={600}
+            height={450}
+            className="w-full h-auto rounded-lg"
+          />
         </div>
 
         <div className="py-2">

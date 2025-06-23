@@ -4,7 +4,7 @@
 import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Bell, CheckCheck, Filter, Ticket, Copy, ChevronRight } from 'lucide-react';
+import { Bell, CheckCheck, Filter, Ticket, Copy, ChevronRight, Mail } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
@@ -318,7 +318,7 @@ const messages: Message[] = [
         price: '$820.00',
         time: '15m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=64&h=64&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=100&h=100&fit=crop',
         itemImageHint: 'beige coat',
     },
     {
@@ -391,7 +391,7 @@ const messages: Message[] = [
     {
         id: 19,
         type: 'sold',
-        user: { name: 'sneakerhead', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop', avatarHint: 'woman portrait' },
+        user: { name: 'sneakerhead', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
         text: 'You sold this item for $85',
         price: '$85',
         time: '2h ago',
@@ -434,7 +434,7 @@ const messages: Message[] = [
     {
         id: 7,
         type: 'message',
-        user: { name: 'RetroGems', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop', avatarHint: 'woman portrait' },
+        user: { name: 'RetroGems', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
         text: 'Can you do a bundle deal?',
         time: '6h ago',
         unread: true,
@@ -485,7 +485,7 @@ const messages: Message[] = [
         text: 'You: Hi! Is this dress still available?',
         time: '4h ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=64&h=64&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop',
         itemImageHint: 'white dress'
     },
     {
@@ -607,7 +607,7 @@ const messages: Message[] = [
     {
         id: 22,
         type: 'sold',
-        user: { name: 'past_buyer_1', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop', avatarHint: 'woman portrait' },
+        user: { name: 'past_buyer_1', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
         text: 'You sold this item for $35',
         price: '$35',
         time: '1w ago',
@@ -718,7 +718,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function InboxTab() {
   const router = useRouter();
-  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount } = useSimulation();
+  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount, userType } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   const [showUnreadOnly, setShowUnreadOnly] = React.useState(false);
 
@@ -727,6 +727,37 @@ export default function InboxTab() {
   }, []);
 
   const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
+  
+  const header = (
+      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-2 flex justify-between items-center border-b">
+          <div className="w-20"></div> {/* Spacer */}
+          <h1 className="text-xl font-bold text-center">Inbox</h1>
+          <div className="flex items-center gap-0 w-20 justify-end">
+              <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
+                  <Filter className="w-6 h-6" />
+              </Button>
+              <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
+                  <Bell className="w-6 h-6" />
+                  {hasUnreadNotifications && (
+                      <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-red-500 ring-1 ring-background"></div>
+                  )}
+              </Button>
+          </div>
+      </header>
+  );
+
+  if (isMounted && userType === 'beginner') {
+      return (
+          <div className="animate-fade-in bg-background h-full flex flex-col">
+              {header}
+              <div className="flex-grow flex flex-col items-center justify-center text-center p-8 text-muted-foreground">
+                <Mail className="w-16 h-16 mb-4 text-muted-foreground" />
+                <h2 className="text-xl font-bold text-foreground">Your inbox is empty</h2>
+                <p>Messages from buyers and sellers will appear here.</p>
+              </div>
+          </div>
+      );
+  }
 
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
@@ -735,7 +766,7 @@ export default function InboxTab() {
   const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
 
   let displayedMessages = messages.filter(msg => {
-    // Always show static (already read) messages
+    // Always show static (already read) messages for HVS
     if (!msg.unread) {
       return true;
     }
@@ -784,21 +815,7 @@ export default function InboxTab() {
   
   return (
     <div className="animate-fade-in bg-background">
-        <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-2 flex justify-between items-center border-b">
-            <div className="w-20"></div> {/* Spacer */}
-            <h1 className="text-xl font-bold text-center">Inbox</h1>
-            <div className="flex items-center gap-0 w-20 justify-end">
-                <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
-                    <Filter className="w-6 h-6" />
-                </Button>
-                <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
-                    <Bell className="w-6 h-6" />
-                    {hasUnreadNotifications && (
-                        <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-red-500 ring-1 ring-background"></div>
-                    )}
-                </Button>
-            </div>
-        </header>
+        {header}
         
         {isMounted && offerCount > 0 && !showUnreadOnly && (
             <div className="px-4 py-3 border-b">

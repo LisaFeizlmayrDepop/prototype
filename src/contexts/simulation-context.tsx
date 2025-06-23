@@ -1,6 +1,8 @@
 'use client';
 import { createContext, useContext, useState, ReactNode } from 'react';
 
+type UserType = 'beginner' | 'hvs';
+
 interface SimulationContextType {
   saleCount: number;
   setSaleCount: (count: number) => void;
@@ -18,6 +20,8 @@ interface SimulationContextType {
   setLikeCount: (count: number) => void;
   showTestingTab: boolean;
   setShowTestingTab: (show: boolean) => void;
+  userType: UserType;
+  setUserType: (type: UserType) => void;
 }
 
 const SimulationContext = createContext<SimulationContextType | undefined>(undefined);
@@ -31,6 +35,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
   const [depopMessageCount, setDepopMessageCount] = useState(0);
   const [likeCount, setLikeCount] = useState(0);
   const [showTestingTab, setShowTestingTab] = useState(false);
+  const [userType, setUserType] = useState<UserType>('hvs');
 
   const value = {
     saleCount,
@@ -49,6 +54,8 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     setLikeCount: (count: number) => setLikeCount(Math.max(0, count)),
     showTestingTab,
     setShowTestingTab,
+    userType,
+    setUserType,
   };
 
   return (

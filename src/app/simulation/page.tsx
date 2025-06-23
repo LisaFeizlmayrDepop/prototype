@@ -10,9 +10,10 @@ import { Separator } from '@/components/ui/separator';
 import { useSimulation } from '@/contexts/simulation-context';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 function SimulationPageContent({ onBack }: { onBack: () => void }) {
-    const { saleCount, setSaleCount, offerCount, setOfferCount, purchaseCount, setPurchaseCount, messageCount, setMessageCount, disputeCount, setDisputeCount, depopMessageCount, setDepopMessageCount, likeCount, setLikeCount, showTestingTab, setShowTestingTab } = useSimulation();
+    const { saleCount, setSaleCount, offerCount, setOfferCount, purchaseCount, setPurchaseCount, messageCount, setMessageCount, disputeCount, setDisputeCount, depopMessageCount, setDepopMessageCount, likeCount, setLikeCount, showTestingTab, setShowTestingTab, userType, setUserType } = useSimulation();
 
     const Counter = ({ count, setCount }: { count: number, setCount: (count: number) => void }) => (
         <div className="flex items-center gap-2">
@@ -98,6 +99,31 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                             </div>
                             <Counter count={disputeCount} setCount={setDisputeCount} />
                         </div>
+                    </CardContent>
+                </Card>
+
+                 <Card>
+                    <CardHeader>
+                        <CardTitle>User Profile</CardTitle>
+                        <CardDescription>Switch between different user personas.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <RadioGroup value={userType} onValueChange={(value) => setUserType(value as 'beginner' | 'hvs')} className="gap-4">
+                            <div>
+                                <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="beginner" id="beginner" />
+                                    <Label htmlFor="beginner">Beginner</Label>
+                                </div>
+                                <p className="text-xs text-muted-foreground pl-6 mt-1">Shows an empty inbox to simulate a new user experience.</p>
+                            </div>
+                            <div>
+                                <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="hvs" id="hvs" />
+                                    <Label htmlFor="hvs">High Volume Seller (HVS)</Label>
+                                </div>
+                                <p className="text-xs text-muted-foreground pl-6 mt-1">Shows a populated inbox with various tasks and messages.</p>
+                            </div>
+                        </RadioGroup>
                     </CardContent>
                 </Card>
 

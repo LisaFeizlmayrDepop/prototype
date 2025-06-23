@@ -2,13 +2,20 @@
 
 import { useSimulation } from '@/contexts/simulation-context';
 import { Button } from '@/components/ui/button';
-import { Cog, DollarSign, FlaskConical } from 'lucide-react';
+import { Cog, DollarSign, FlaskConical, User } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from "@/hooks/use-toast";
 import { cn } from '@/lib/utils';
 
 export default function FloatingActionButtons() {
-    const { saleCount, setSaleCount, showTestingTab, setShowTestingTab } = useSimulation();
+    const { 
+        saleCount, 
+        setSaleCount, 
+        showTestingTab, 
+        setShowTestingTab,
+        userType,
+        setUserType
+    } = useSimulation();
     const { toast } = useToast();
 
     const handleSaleClick = () => {
@@ -27,6 +34,15 @@ export default function FloatingActionButtons() {
         });
     };
 
+    const handleUserTypeClick = () => {
+        const newUserType = userType === 'hvs' ? 'beginner' : 'hvs';
+        setUserType(newUserType);
+        toast({
+            title: 'User Profile Switched',
+            description: `Now simulating a ${newUserType === 'hvs' ? 'High Volume Seller' : 'Beginner'} experience.`,
+        });
+    };
+
     return (
         <div className="absolute bottom-24 right-4 z-20 flex items-center gap-3">
             <Button
@@ -37,6 +53,18 @@ export default function FloatingActionButtons() {
                 aria-label="Trigger new sale"
             >
                 <DollarSign className="h-6 w-6" />
+            </Button>
+            <Button
+                variant="secondary"
+                size="icon"
+                className={cn(
+                    "rounded-full h-12 w-12 shadow-lg border",
+                    userType === 'hvs' && "bg-blue-500 hover:bg-blue-600 text-white"
+                )}
+                onClick={handleUserTypeClick}
+                aria-label="Toggle User Profile"
+            >
+                <User className="h-6 w-6" />
             </Button>
             <Button
                 variant="secondary"

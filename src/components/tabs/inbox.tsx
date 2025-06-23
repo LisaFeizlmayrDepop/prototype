@@ -397,7 +397,7 @@ const messages: Message[] = [
         time: '2h ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop',
-        itemImageHint: 'red sneaker',
+        itemImageHint: 'red sneaker'
     },
     {
         id: 20,
@@ -408,7 +408,7 @@ const messages: Message[] = [
         time: '3h ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1584735174965-48c48d7edfde?w=64&h=64&fit=crop',
-        itemImageHint: 'denim jacket',
+        itemImageHint: 'denim jacket'
     },
     {
         id: 21,
@@ -448,7 +448,7 @@ const messages: Message[] = [
         text: 'What are the measurements?',
         time: '7h ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=64&h=64&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop',
         itemImageHint: 'blue jeans'
     },
     // Static messages
@@ -668,8 +668,9 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-            case 'sold':
                 return <p className="text-sm text-foreground truncate">{msg.text}</p>;
+            case 'sold':
+                return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>🎉 {msg.text}</p>;
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':

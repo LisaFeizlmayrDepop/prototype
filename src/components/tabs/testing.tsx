@@ -94,7 +94,7 @@ const messages: Message[] = [
     {
         id: 107,
         type: 'seller_offer',
-        user: { name: 'vintage_finds', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=50&h=50&fit=crop', avatarHint: 'woman posing' },
+        user: { name: 'vintage_finds', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop', avatarHint: 'woman posing' },
         text: 'Sent you a special offer',
         time: '20m ago',
         unread: true,
@@ -650,7 +650,7 @@ const messages: Message[] = [
     }
 ];
 
-type FilterType = 'all' | 'selling_offers' | 'to_ship' | 'unread' | 'account';
+type FilterType = 'all' | 'selling_offers' | 'to_ship' | 'account';
 
 const MessageItem = ({ msg, onSwipeRight, onSwipeLeft, closeSwipe }: { msg: Message; onSwipeRight: () => void; onSwipeLeft: () => void; closeSwipe: () => void }) => {
     const router = useRouter();
@@ -747,7 +747,6 @@ export default function TestingTab() {
   const filters: { label: string; value: FilterType }[] = [
     { label: "All", value: "all" },
     { label: "To ship", value: "to_ship" },
-    { label: "Unread", value: "unread" },
     { label: "Account", value: "account" },
     { label: "Special offers", value: "selling_offers" },
   ];
@@ -758,7 +757,7 @@ export default function TestingTab() {
           <div className="w-20"></div> {/* Spacer */}
           <h1 className="text-xl font-bold text-center">Inbox</h1>
           <div className="flex items-center gap-0 w-20 justify-end">
-              <Button variant={activeFilter !== 'all' ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setActiveFilter(activeFilter === 'all' ? 'unread' : 'all')}>
+              <Button variant={activeFilter !== 'all' ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setActiveFilter(activeFilter === 'all' ? 'to_ship' : 'all')}>
                   <Filter className="w-6 h-6" />
               </Button>
               <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
@@ -804,7 +803,6 @@ export default function TestingTab() {
       all: null,
       selling_offers: { type: 'seller_offer', count: sellerOfferCount, data: allSellerOffers },
       to_ship: { type: 'sold', count: saleCount, data: allSimulatedSold },
-      unread: { type: 'message', count: messageCount, data: allSimulatedMessages },
       account: { type: 'depop_message', count: depopMessageCount, data: allDepopMessages },
     };
 

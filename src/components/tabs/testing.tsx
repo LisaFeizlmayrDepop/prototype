@@ -664,6 +664,78 @@ const messages: Message[] = [
 
 const MessageItem = ({ msg }: { msg: Message }) => {
     const router = useRouter();
+    const [x, setX] = React.useState(0);
+    const [isSwiping, setIsSwiping] = React.useState(false);
+    const dragStartX = React.useRef(0);
+    const itemRef = React.useRef<HTMLDivElement>(null);
+    const isBuyerOffer = msg.type === 'buyer_offer';
+
+    // Width of all action buttons combined
+    const maxSwipe = -240;
+
+    const handleInteractionStart = (clientX: number) => {
+        if (!isBuyerOffer) return;
+        dragStartX.current = clientX;
+        setIsSwiping(true);
+        if (itemRef.current) {
+            itemRef.current.style.transition = 'none';
+        }
+    };
+
+    const handleInteractionMove = (clientX: number) => {
+        if (!isSwiping || !isBuyerOffer) return;
+        const deltaX = clientX - dragStartX.current;
+        // Allow only left swipe (revealing actions on right)
+        if (deltaX < 0) {
+            setX(Math.max(deltaX, maxSwipe));
+        }
+    };
+
+    const handleInteractionEnd = () => {
+        if (!isSwiping || !isBuyerOffer) return;
+        setIsSwiping(false);
+        if (itemRef.current) {
+            itemRef.current.style.transition = 'transform 0.2s ease-out';
+        }
+        // Snap open or closed
+        if (x < maxSwipe / 2) {
+            setX(maxSwipe);
+        } else {
+            setX(0);
+        }
+    };
+
+    const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => handleInteractionStart(e.touches[0].clientX);
+    const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => handleInteractionMove(e.touches[0].clientX);
+    
+    const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+        e.preventDefault(); // prevent text selection
+        handleInteractionStart(e.clientX);
+    };
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => handleInteractionMove(e.clientX);
+    
+    const handleMouseUpOrLeave = () => {
+        if (isSwiping) {
+            handleInteractionEnd();
+        }
+    };
+
+    const handleClick = (e: React.MouseEvent) => {
+        // If swiped, click resets the swipe. Otherwise, navigate.
+        if (x !== 0) {
+            e.preventDefault();
+            setX(0);
+        } else {
+            router.push(`/chat/${msg.id}`);
+        }
+    };
+
+    const handleActionClick = (e: React.MouseEvent, action: string) => {
+        e.stopPropagation();
+        // In a real app, you'd perform an action here.
+        console.log(`Action: ${action} for offer ${msg.id}`);
+        setX(0); // Close the swipe menu after action
+    };
 
     const renderContent = () => {
         switch (msg.type) {
@@ -693,24 +765,47 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     };
 
     return (
-        <li onClick={() => router.push(`/chat/${msg.id}`)} className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors border-b">
-            <Avatar className="h-12 w-12 border flex-shrink-0">
-                <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
-                <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
-            </Avatar>
-            <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                    {msg.unread && <div className="w-2 h-2 rounded-full bg-red-500"></div>}
-                    <p className="font-bold truncate">{msg.user.name}</p>
-                </div>
-                {renderContent()}
-                <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
-            </div>
-            {msg.itemImage && (
-                <div className="ml-auto flex-shrink-0 w-12 h-12 rounded-md overflow-hidden bg-muted border">
-                    <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
+        <li className="relative overflow-hidden border-b bg-muted">
+            {isBuyerOffer && (
+                <div className="absolute inset-y-0 right-0 flex items-center text-sm font-medium">
+                    <button onClick={(e) => handleActionClick(e, 'Accept')} className="h-full w-20 flex items-center justify-center bg-sky-500 text-white hover:bg-sky-600 transition-colors">Accept</button>
+                    <button onClick={(e) => handleActionClick(e, 'Counter')} className="h-full w-20 flex items-center justify-center bg-slate-400 text-white hover:bg-slate-500 transition-colors">Counter</button>
+                    <button onClick={(e) => handleActionClick(e, 'Decline')} className="h-full w-20 flex items-center justify-center bg-slate-500 text-white hover:bg-slate-600 transition-colors">Decline</button>
                 </div>
             )}
+            <div
+                ref={itemRef}
+                style={{ transform: `translateX(${x}px)` }}
+                className="relative bg-background w-full"
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleInteractionEnd}
+                onMouseDown={handleMouseDown}
+                onMouseMove={handleMouseMove}
+                onMouseUp={handleMouseUpOrLeave}
+                onMouseLeave={handleMouseUpOrLeave}
+                onClick={handleClick}
+            >
+                <div className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors">
+                    <Avatar className="h-12 w-12 border flex-shrink-0">
+                        <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
+                        <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                            {msg.unread && <div className="w-2 h-2 rounded-full bg-red-500"></div>}
+                            <p className="font-bold truncate">{msg.user.name}</p>
+                        </div>
+                        {renderContent()}
+                        <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
+                    </div>
+                    {msg.itemImage && (
+                        <div className="ml-auto flex-shrink-0 w-12 h-12 rounded-md overflow-hidden bg-muted border">
+                            <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
+                        </div>
+                    )}
+                </div>
+            </div>
         </li>
     );
 };

@@ -239,7 +239,7 @@ const messages: Message[] = [
     {
         id: 27,
         type: 'bought',
-        user: { name: 'retrorevival', avatar: 'https://placehold.co/40x40/d97706/FFFFFF.png?text=R', avatarHint: 'R logo' },
+        user: { name: 'retrorevival', avatar: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=40&h=40&fit=crop', avatarHint: 'man smiling' },
         text: 'You bought this item for $28',
         price: '$28',
         time: '1m ago',
@@ -250,7 +250,7 @@ const messages: Message[] = [
     {
         id: 28,
         type: 'bought',
-        user: { name: 'urbanthreads', avatar: 'https://placehold.co/40x40/4f46e5/FFFFFF.png?text=U', avatarHint: 'U logo' },
+        user: { name: 'urbanthreads', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
         text: 'You bought this item for $65',
         price: '$65',
         time: '2m ago',
@@ -261,7 +261,7 @@ const messages: Message[] = [
     {
         id: 29,
         type: 'bought',
-        user: { name: 'stylesource', avatar: 'https://placehold.co/40x40/db2777/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        user: { name: 'stylesource', avatar: 'https://images.unsplash.com/photo-1542206395-9feb3edaa68d?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
         text: 'You bought this item for $45',
         price: '$45',
         time: '3m ago',
@@ -272,7 +272,7 @@ const messages: Message[] = [
     {
         id: 30,
         type: 'bought',
-        user: { name: 'chicfinds', avatar: 'https://placehold.co/40x40/10b981/FFFFFF.png?text=C', avatarHint: 'C logo' },
+        user: { name: 'chicfinds', avatar: 'https://images.unsplash.com/photo-1521119989659-a83eee488004?w=40&h=40&fit=crop', avatarHint: 'woman portrait' },
         text: 'You bought this item for $120',
         price: '$120',
         time: '4m ago',
@@ -283,7 +283,7 @@ const messages: Message[] = [
     {
         id: 31,
         type: 'bought',
-        user: { name: 'nextup', avatar: 'https://placehold.co/40x40/0ea5e9/FFFFFF.png?text=N', avatarHint: 'N logo' },
+        user: { name: 'nextup', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop', avatarHint: 'man smiling' },
         text: 'You bought this item for $32',
         price: '$32',
         time: '5m ago',
@@ -363,7 +363,7 @@ const messages: Message[] = [
         price: '$95.00',
         time: '35m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=100&h=100&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=64&h=64&fit=crop',
         itemImageHint: 'brown jacket',
     },
     {
@@ -481,7 +481,7 @@ const messages: Message[] = [
     {
         id: 5,
         type: 'outgoing_read',
-        user: { name: 'molly mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'molly mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
         text: 'You: Hi! Is this dress still available?',
         time: '4h ago',
         unread: false,
@@ -491,7 +491,7 @@ const messages: Message[] = [
     {
         id: 10,
         type: 'bought',
-        user: { name: 'seller3', avatar: 'https://placehold.co/40x40/b91c1c/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        user: { name: 'seller3', avatar: 'https://images.unsplash.com/photo-1552058544-f2b08422138a?w=40&h=40&fit=crop', avatarHint: 'man portrait' },
         text: 'You bought this item for £42',
         price: '£42',
         time: '2d ago',
@@ -502,7 +502,7 @@ const messages: Message[] = [
     {
         id: 11,
         type: 'bought',
-        user: { name: 'seller4', avatar: 'https://placehold.co/40x40/047857/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        user: { name: 'seller4', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
         text: 'You bought this item for £15',
         price: '£15',
         time: '2d ago',
@@ -513,7 +513,7 @@ const messages: Message[] = [
     {
         id: 12,
         type: 'bought',
-        user: { name: 'seller5', avatar: 'https://placehold.co/40x40/be123c/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        user: { name: 'seller5', avatar: 'https://images.unsplash.com/photo-1488161628813-04466f872be2?w=40&h=40&fit=crop', avatarHint: 'man beanie' },
         text: 'You bought this item for £90',
         price: '£90',
         time: '3d ago',
@@ -544,7 +544,7 @@ const messages: Message[] = [
     {
         id: 39,
         type: 'bought',
-        user: { name: 'seller6', avatar: 'https://placehold.co/40x40/c026d3/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        user: { name: 'seller6', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=40&h=40&fit=crop', avatarHint: 'man portrait' },
         text: 'You bought this item for £25',
         price: '£25',
         time: '5d ago',
@@ -565,7 +565,7 @@ const messages: Message[] = [
     {
         id: 41,
         type: 'sold',
-        user: { name: 'past_buyer_6', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        user: { name: 'past_buyer_6', avatar: 'https://images.unsplash.com/photo-1531123414780-f74242c2b052?w=40&h=40&fit=crop', avatarHint: 'woman portrait' },
         text: 'You sold this item for $42',
         price: '$42',
         time: '5d ago',
@@ -596,7 +596,7 @@ const messages: Message[] = [
     {
         id: 44,
         type: 'bought',
-        user: { name: 'seller7', avatar: 'https://placehold.co/40x40/0891b2/FFFFFF.png?text=S', avatarHint: 'S logo' },
+        user: { name: 'seller7', avatar: 'https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
         text: 'You bought this item for £78',
         price: '£78',
         time: '1w ago',
@@ -607,7 +607,7 @@ const messages: Message[] = [
     {
         id: 22,
         type: 'sold',
-        user: { name: 'past_buyer_1', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        user: { name: 'past_buyer_1', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop', avatarHint: 'woman portrait' },
         text: 'You sold this item for $35',
         price: '$35',
         time: '1w ago',
@@ -618,7 +618,7 @@ const messages: Message[] = [
     {
         id: 23,
         type: 'sold',
-        user: { name: 'past_buyer_2', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        user: { name: 'past_buyer_2', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man smiling' },
         text: 'You sold this item for $18',
         price: '$18',
         time: '1w ago',
@@ -629,7 +629,7 @@ const messages: Message[] = [
     {
         id: 24,
         type: 'sold',
-        user: { name: 'past_buyer_3', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        user: { name: 'past_buyer_3', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
         text: 'You sold this item for $22',
         price: '$22',
         time: '2w ago',
@@ -640,7 +640,7 @@ const messages: Message[] = [
     {
         id: 25,
         type: 'sold',
-        user: { name: 'past_buyer_4', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        user: { name: 'past_buyer_4', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
         text: 'You sold this item for $30',
         price: '$30',
         time: '2w ago',
@@ -651,7 +651,7 @@ const messages: Message[] = [
     {
         id: 26,
         type: 'sold',
-        user: { name: 'past_buyer_5', avatar: 'https://placehold.co/40x40/d1d5db/1f2937.png', avatarHint: 'person icon' },
+        user: { name: 'past_buyer_5', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop', avatarHint: 'woman posing' },
         text: 'You sold this item for $60',
         price: '$60',
         time: '3w ago',
@@ -823,3 +823,5 @@ export default function InboxTab() {
     </div>
   );
 }
+
+    

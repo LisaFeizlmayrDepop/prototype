@@ -23,8 +23,8 @@ import FloatingActionButtons from '@/components/floating-action-buttons';
 const chats = {
     '1': {
         username: 'seller',
-        userAvatar: 'https://placehold.co/40x40/d1d5db/1f2937.png',
-        userAvatarHint: 'person icon',
+        userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop',
+        userAvatarHint: 'man avatar',
         purchased: true,
         item: {
             image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop',
@@ -180,8 +180,8 @@ const chats = {
     },
     '9': {
         username: 'seller2',
-        userAvatar: 'https://placehold.co/40x40/1d4ed8/FFFFFF.png?text=S',
-        userAvatarHint: 'S logo',
+        userAvatar: 'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman glasses',
         purchased: true,
         item: {
             image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=64&h=64&fit=crop',
@@ -213,8 +213,8 @@ const chats = {
     },
     '10': {
         username: 'seller3',
-        userAvatar: 'https://placehold.co/40x40/b91c1c/FFFFFF.png?text=S',
-        userAvatarHint: 'S logo',
+        userAvatar: 'https://images.unsplash.com/photo-1552058544-f2b08422138a?w=40&h=40&fit=crop',
+        userAvatarHint: 'man portrait',
         purchased: true,
         item: {
             image: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=64&h=64&fit=crop',
@@ -245,8 +245,8 @@ const chats = {
     },
     '11': {
         username: 'seller4',
-        userAvatar: 'https://placehold.co/40x40/047857/FFFFFF.png?text=S',
-        userAvatarHint: 'S logo',
+        userAvatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman smiling',
         purchased: true,
         item: {
             image: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=64&h=64&fit=crop',
@@ -282,8 +282,8 @@ const chats = {
     },
     '12': {
         username: 'seller5',
-        userAvatar: 'https://placehold.co/40x40/be123c/FFFFFF.png?text=S',
-        userAvatarHint: 'S logo',
+        userAvatar: 'https://images.unsplash.com/photo-1488161628813-04466f872be2?w=40&h=40&fit=crop',
+        userAvatarHint: 'man beanie',
         purchased: true,
         item: {
             image: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=64&h=64&fit=crop',
@@ -403,8 +403,8 @@ const chats = {
     },
     '27': {
         username: 'retrorevival',
-        userAvatar: 'https://placehold.co/40x40/d97706/FFFFFF.png?text=R',
-        userAvatarHint: 'R logo',
+        userAvatar: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=40&h=40&fit=crop',
+        userAvatarHint: 'man smiling',
         purchased: true,
         item: {
             image: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a4a2?w=64&h=64&fit=crop',
@@ -436,8 +436,8 @@ const chats = {
     },
     '28': {
         username: 'urbanthreads',
-        userAvatar: 'https://placehold.co/40x40/4f46e5/FFFFFF.png?text=U',
-        userAvatarHint: 'U logo',
+        userAvatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman model',
         purchased: true,
         item: {
             image: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=64&h=64&fit=crop',
@@ -467,8 +467,8 @@ const chats = {
     },
     '29': {
         username: 'stylesource',
-        userAvatar: 'https://placehold.co/40x40/db2777/FFFFFF.png?text=S',
-        userAvatarHint: 'S logo',
+        userAvatar: 'https://images.unsplash.com/photo-1542206395-9feb3edaa68d?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman smiling',
         purchased: true,
         item: {
             image: 'https://images.unsplash.com/photo-1596755094514-7e842b8e9d29?w=64&h=64&fit=crop',
@@ -510,8 +510,8 @@ const chats = {
     },
     '30': {
         username: 'chicfinds',
-        userAvatar: 'https://placehold.co/40x40/10b981/FFFFFF.png?text=C',
-        userAvatarHint: 'C logo',
+        userAvatar: 'https://images.unsplash.com/photo-1521119989659-a83eee488004?w=40&h=40&fit=crop',
+        userAvatarHint: 'woman portrait',
         purchased: true,
         item: {
             image: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=64&h=64&fit=crop',
@@ -547,8 +547,8 @@ const chats = {
     },
     '31': {
         username: 'nextup',
-        userAvatar: 'https://placehold.co/40x40/0ea5e9/FFFFFF.png?text=N',
-        userAvatarHint: 'N logo',
+        userAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop',
+        userAvatarHint: 'man smiling',
         purchased: true,
         item: {
             image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=64&h=64&fit=crop',
@@ -866,3 +866,5 @@ const ChatPage = () => {
 }
 
 export default ChatPage;
+
+    

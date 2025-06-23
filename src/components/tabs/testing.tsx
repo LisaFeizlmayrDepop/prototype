@@ -37,7 +37,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$45.00',
         time: '1m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=100&h=100&fit=crop',
         itemImageHint: 'colorful sneakers'
     },
@@ -48,7 +48,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$38.00',
         time: '2m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
@@ -59,7 +59,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$22.00',
         time: '5m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop',
         itemImageHint: 'blue jeans'
     },
@@ -70,7 +70,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$8.00',
         time: '10m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
         itemImageHint: 'plain t-shirt'
     },
@@ -81,7 +81,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$35.00',
         time: '12m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
@@ -92,7 +92,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$20.00',
         time: '15m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop',
         itemImageHint: 'white dress'
     },
@@ -103,7 +103,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$70.00',
         time: '20m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop',
         itemImageHint: 'leather jacket'
     },
@@ -114,7 +114,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$900.00',
         time: '22m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
         itemImageHint: 'plain t-shirt'
     },
@@ -125,7 +125,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$950.00',
         time: '25m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=100&h=100&fit=crop',
         itemImageHint: 'beige coat'
     },
@@ -136,7 +136,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$920.00',
         time: '30m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
@@ -147,7 +147,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$60.00',
         time: '32m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&h=100&fit=crop',
         itemImageHint: 'patterned t-shirt'
     },
@@ -158,7 +158,7 @@ const messages: Message[] = [
         text: 'You received an offer',
         price: '$100.00',
         time: '35m ago',
-        unread: false,
+        unread: true,
         itemImage: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=100&h=100&fit=crop',
         itemImageHint: 'brown jacket'
     },
@@ -810,12 +810,23 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     );
 };
 
+const filterPillsConfig = [
+    { id: 'all', label: 'All' },
+    { id: 'selling_offers', label: 'Selling offers', type: 'seller_offer' },
+    { id: 'to_ship', label: 'To ship', type: 'sold' },
+    { id: 'unread', label: 'Unread', type: 'message' },
+    { id: 'account', label: 'Account', type: 'depop_message' },
+] as const;
+
+type FilterType = typeof filterPillsConfig[number]['id'];
+
 
 export default function TestingTab() {
   const router = useRouter();
   const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount, userType } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   const [showUnreadOnly, setShowUnreadOnly] = React.useState(false);
+  const [activeFilter, setActiveFilter] = React.useState<FilterType>('all');
 
   React.useEffect(() => {
     setIsMounted(true);
@@ -841,11 +852,30 @@ export default function TestingTab() {
       </header>
   );
 
+  const filterPills = (
+    <div className="px-4 py-3 border-b bg-background">
+        <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
+            {filterPillsConfig.map(pill => (
+                <Button
+                    key={pill.id}
+                    variant={activeFilter === pill.id ? 'default' : 'outline'}
+                    size="sm"
+                    className="rounded-full font-semibold px-4 whitespace-nowrap h-8"
+                    onClick={() => setActiveFilter(pill.id)}
+                >
+                    {pill.label}
+                </Button>
+            ))}
+        </div>
+    </div>
+  );
+
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
   const allSimulatedBought = messages.filter(msg => msg.type === 'bought' && msg.unread);
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
   const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
+  const allSellerOffers = messages.filter(msg => msg.type === 'seller_offer' && msg.unread);
 
   let displayedMessages = messages.filter(msg => {
     // For HVS, show static (already read) messages. For beginners, only show unread.
@@ -879,11 +909,26 @@ export default function TestingTab() {
         const index = allDepopMessages.findIndex(m => m.id === msg.id);
         return index < depopMessageCount;
     }
+    
+    // This handles unread messages that are not driven by the simulator, e.g. static seller_offers
+    if (msg.type === 'seller_offer' && msg.unread) {
+        return true;
+    }
 
-
-    // Hide any other unread messages by default
+    if (userType === 'hvs' && msg.unread) {
+      return true;
+    }
+    
+    // Hide any other unread messages by default for beginner
     return false;
   });
+  
+  if (activeFilter !== 'all') {
+    const filterType = filterPillsConfig.find(p => p.id === activeFilter)?.type;
+    if (filterType) {
+        displayedMessages = displayedMessages.filter(msg => msg.type === filterType);
+    }
+  }
   
   if (showUnreadOnly) {
     displayedMessages = displayedMessages.filter(msg => msg.unread);
@@ -893,6 +938,7 @@ export default function TestingTab() {
       return (
           <div className="animate-fade-in bg-background h-full flex flex-col">
               {header}
+              {filterPills}
               <div className="flex-grow flex flex-col items-center justify-center text-center p-8 text-muted-foreground">
                 <Mail className="w-16 h-16 mb-4 text-muted-foreground" />
                 <h2 className="text-xl font-bold text-foreground">Your inbox is empty</h2>
@@ -911,8 +957,9 @@ export default function TestingTab() {
   return (
     <div className="animate-fade-in bg-background">
         {header}
+        {filterPills}
         
-        {isMounted && offerCount > 0 && !showUnreadOnly && (
+        {isMounted && offerCount > 0 && !showUnreadOnly && activeFilter === 'all' && (
             <div className="px-4 py-3 border-b">
                 <Link href="/offers" className="block cursor-pointer">
                     <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">

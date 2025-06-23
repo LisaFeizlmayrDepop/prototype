@@ -239,7 +239,7 @@ const messages: Message[] = [
     {
         id: 28,
         type: 'bought',
-        user: { name: 'urbanthreads', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'urbanthreads', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
         text: 'You bought this item for $65',
         price: '$65',
         time: '2m ago',
@@ -745,8 +745,8 @@ export default function TestingTab() {
   const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
 
   const filters: { label: string; value: string; href?: string }[] = [
-    { label: "Selling offers", value: "selling_offers_link", href: "/offers" },
     { label: "All", value: "all" },
+    { label: "Selling offers", value: "selling_offers_link", href: "/offers" },
     { label: "To ship", value: "to_ship" },
     { label: "Account", value: "account" },
     { label: "Special offers", value: "selling_offers" },

@@ -908,10 +908,13 @@ export default function TestingTab() {
       displayedMessages = messages.filter(msg => msg.type === filterType && isSimulated(msg));
   } else {
       // When filter is 'all', show simulated updates for everyone,
-      // and all static messages for HVS.
+      // and read messages for HVS user type.
       displayedMessages = messages.filter(msg => {
           if (isSimulated(msg)) return true;
-          if (userType === 'hvs') return true; 
+          // For HVS, show static (already read) messages. For beginners, don't.
+          if (!msg.unread && userType === 'hvs') {
+            return true;
+          }
           return false;
       });
   }

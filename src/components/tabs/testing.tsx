@@ -664,6 +664,81 @@ const messages: Message[] = [
 
 const MessageItem = ({ msg }: { msg: Message }) => {
     const router = useRouter();
+    const isBuyerOffer = msg.type === 'buyer_offer';
+
+    const swipeableRef = React.useRef<HTMLDivElement>(null);
+    const dragStartX = React.useRef(0);
+    const currentTranslateX = React.useRef(0);
+    const isDragging = React.useRef(false);
+    const wasDragged = React.useRef(false);
+
+    const actionsWidth = 240; // 3 buttons * 80px
+
+    const handleActionClick = (e: React.MouseEvent, action: string) => {
+        e.stopPropagation();
+        console.log(`${action} for ${msg.id}`);
+        // Reset position after action
+        if (swipeableRef.current) {
+            swipeableRef.current.style.transition = 'transform 0.3s ease-out';
+            swipeableRef.current.style.transform = 'translateX(0px)';
+            currentTranslateX.current = 0;
+        }
+    };
+
+    const dragStart = (clientX: number) => {
+        if (!isBuyerOffer || !swipeableRef.current) return;
+        isDragging.current = true;
+        wasDragged.current = false;
+        dragStartX.current = clientX;
+        swipeableRef.current.style.transition = 'none';
+    };
+
+    const dragMove = (clientX: number) => {
+        if (!isDragging.current || !swipeableRef.current) return;
+        const dragDistance = clientX - dragStartX.current;
+        if (Math.abs(dragDistance) > 5) { // Threshold for dragging
+            wasDragged.current = true;
+        }
+        let newTranslateX = currentTranslateX.current + dragDistance;
+        if (newTranslateX > 0) newTranslateX = 0;
+        if (newTranslateX < -actionsWidth) newTranslateX = -actionsWidth;
+
+        swipeableRef.current.style.transform = `translateX(${newTranslateX}px)`;
+    };
+
+    const dragEnd = () => {
+        if (!isDragging.current || !swipeableRef.current) return;
+        isDragging.current = false;
+        
+        const currentTransform = new DOMMatrix(getComputedStyle(swipeableRef.current).transform).e;
+        
+        swipeableRef.current.style.transition = 'transform 0.3s ease-out';
+        if (currentTransform < -actionsWidth / 2) {
+            currentTranslateX.current = -actionsWidth;
+        } else {
+            currentTranslateX.current = 0;
+        }
+        swipeableRef.current.style.transform = `translateX(${currentTranslateX.current}px)`;
+    };
+
+    const handleClick = (e: React.MouseEvent) => {
+        if (wasDragged.current) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+        }
+        if (currentTranslateX.current !== 0) {
+            e.preventDefault();
+            e.stopPropagation();
+             if (swipeableRef.current) {
+                swipeableRef.current.style.transition = 'transform 0.3s ease-out';
+                swipeableRef.current.style.transform = 'translateX(0px)';
+                currentTranslateX.current = 0;
+            }
+        } else {
+            router.push(`/chat/${msg.id}`);
+        }
+    };
 
     const renderContent = () => {
         switch (msg.type) {
@@ -693,24 +768,46 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     };
 
     return (
-        <li onClick={() => router.push(`/chat/${msg.id}`)} className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors border-b">
-            <Avatar className="h-12 w-12 border flex-shrink-0">
-                <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
-                <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
-            </Avatar>
-            <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                    {msg.unread && <div className="w-2 h-2 rounded-full bg-red-500"></div>}
-                    <p className="font-bold truncate">{msg.user.name}</p>
-                </div>
-                {renderContent()}
-                <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
-            </div>
-            {msg.itemImage && (
-                <div className="ml-auto flex-shrink-0 w-12 h-12 rounded-md overflow-hidden bg-muted border">
-                    <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
+        <li className="relative border-b overflow-hidden bg-background">
+             {isBuyerOffer && (
+                <div className="absolute top-0 right-0 h-full flex z-0">
+                    <Button onClick={(e) => handleActionClick(e, 'Accept')} variant="ghost" className="h-full w-20 rounded-none bg-green-600 hover:bg-green-700 text-white font-semibold">Accept</Button>
+                    <Button onClick={(e) => handleActionClick(e, 'Counter')} variant="ghost" className="h-full w-20 rounded-none bg-gray-500 hover:bg-gray-600 text-white font-semibold">Counter</Button>
+                    <Button onClick={(e) => handleActionClick(e, 'Decline')} variant="ghost" className="h-full w-20 rounded-none bg-red-600 hover:bg-red-700 text-white font-semibold">Decline</Button>
                 </div>
             )}
+            <div
+                ref={swipeableRef}
+                className="relative w-full bg-background z-10"
+                onMouseDown={(e) => dragStart(e.clientX)}
+                onMouseMove={(e) => dragMove(e.clientX)}
+                onMouseUp={dragEnd}
+                onMouseLeave={dragEnd}
+                onTouchStart={(e) => dragStart(e.touches[0].clientX)}
+                onTouchMove={(e) => dragMove(e.touches[0].clientX)}
+                onTouchEnd={dragEnd}
+                onClick={handleClick}
+            >
+              <div className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors">
+                <Avatar className="h-12 w-12 border flex-shrink-0">
+                    <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
+                    <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
+                </Avatar>
+                <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                        {msg.unread && <div className="w-2 h-2 rounded-full bg-red-500"></div>}
+                        <p className="font-bold truncate">{msg.user.name}</p>
+                    </div>
+                    {renderContent()}
+                    <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
+                </div>
+                {msg.itemImage && (
+                    <div className="ml-auto flex-shrink-0 w-12 h-12 rounded-md overflow-hidden bg-muted border">
+                        <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
+                    </div>
+                )}
+             </div>
+            </div>
         </li>
     );
 };

@@ -4,12 +4,18 @@ import { useSimulation } from '@/contexts/simulation-context';
 import { Button } from '@/components/ui/button';
 import { Cog, DollarSign } from 'lucide-react';
 import Link from 'next/link';
+import { useToast } from "@/hooks/use-toast";
 
 export default function FloatingActionButtons() {
     const { saleCount, setSaleCount } = useSimulation();
+    const { toast } = useToast();
 
     const handleSaleClick = () => {
         setSaleCount(saleCount + 1);
+        toast({
+            title: "Cha-ching!",
+            description: "You've made a sale.",
+        });
     };
 
     return (

@@ -746,19 +746,6 @@ export default function InboxTab() {
       </header>
   );
 
-  if (isMounted && userType === 'beginner') {
-      return (
-          <div className="animate-fade-in bg-background h-full flex flex-col">
-              {header}
-              <div className="flex-grow flex flex-col items-center justify-center text-center p-8 text-muted-foreground">
-                <Mail className="w-16 h-16 mb-4 text-muted-foreground" />
-                <h2 className="text-xl font-bold text-foreground">Your inbox is empty</h2>
-                <p>Messages from buyers and sellers will appear here.</p>
-              </div>
-          </div>
-      );
-  }
-
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
   const allSimulatedBought = messages.filter(msg => msg.type === 'bought' && msg.unread);
@@ -766,9 +753,9 @@ export default function InboxTab() {
   const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
 
   let displayedMessages = messages.filter(msg => {
-    // Always show static (already read) messages for HVS
+    // For HVS, show static (already read) messages. For beginners, don't.
     if (!msg.unread) {
-      return true;
+      return userType === 'hvs';
     }
 
     // Don't show any unread (simulated) messages on server/first render
@@ -798,13 +785,25 @@ export default function InboxTab() {
         return index < depopMessageCount;
     }
 
-
     // Hide any other unread messages by default
     return false;
   });
   
   if (showUnreadOnly) {
     displayedMessages = displayedMessages.filter(msg => msg.unread);
+  }
+
+  if (isMounted && displayedMessages.length === 0) {
+      return (
+          <div className="animate-fade-in bg-background h-full flex flex-col">
+              {header}
+              <div className="flex-grow flex flex-col items-center justify-center text-center p-8 text-muted-foreground">
+                <Mail className="w-16 h-16 mb-4 text-muted-foreground" />
+                <h2 className="text-xl font-bold text-foreground">Your inbox is empty</h2>
+                <p>Messages from buyers and sellers will appear here.</p>
+              </div>
+          </div>
+      );
   }
 
   displayedMessages.sort((a, b) => {

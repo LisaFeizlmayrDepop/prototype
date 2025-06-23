@@ -29,7 +29,7 @@ export default function DiscoverTab() {
       <main className="pb-4">
         <div className="p-4">
           <Image
-            src="https://images.unsplash.com/photo-1604482858862-1db908a653e4?w=600&h=450&fit=crop"
+            src="https://images.unsplash.com/photo-1607454317633-a30150d568a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNnx8a2lkc3dlYXJ8ZW58MHx8fHwxNzUwNzA5NDMxfDA&ixlib=rb-4.1.0&q=80&w=1080"
             alt="Kidswear"
             data-ai-hint="kidswear"
             width={600}

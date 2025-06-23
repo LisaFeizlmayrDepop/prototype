@@ -36,7 +36,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: 'retro_chic', avatar: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=50&h=50&fit=crop', avatarHint: 'woman in blazer' },
         text: 'Sent you a special offer',
-        price: '$45.00',
         time: '1m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=100&h=100&fit=crop',
@@ -47,7 +46,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: 'denim_dreams', avatar: 'https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?w=40&h=40&fit=crop', avatarHint: 'man with tattoos' },
         text: 'Sent you a special offer',
-        price: '$38.00',
         time: '2m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
@@ -58,7 +56,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: 'style_savvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=50&h=50&fit=crop', avatarHint: 'woman looking away' },
         text: 'Sent you a special offer',
-        price: '$22.00',
         time: '5m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop',
@@ -69,7 +66,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: 'retro_gems', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
         text: 'Sent you a special offer',
-        price: '$8.00',
         time: '10m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
@@ -80,7 +76,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: 'denim_dude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile' },
         text: 'Sent you a special offer',
-        price: '$35.00',
         time: '12m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
@@ -91,7 +86,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: 'molly_mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
         text: 'Sent you a special offer',
-        price: '$20.00',
         time: '15m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop',
@@ -102,7 +96,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: 'vintage_finds', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=50&h=50&fit=crop', avatarHint: 'woman posing' },
         text: 'Sent you a special offer',
-        price: '$70.00',
         time: '20m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop',
@@ -113,7 +106,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: '5evak', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile picture' },
         text: 'Sent you a special offer',
-        price: '$900.00',
         time: '22m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
@@ -124,7 +116,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: 'payne_ella136', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
         text: 'Sent you a special offer',
-        price: '$950.00',
         time: '25m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=100&h=100&fit=crop',
@@ -135,7 +126,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: 'usretro', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
         text: 'Sent you a special offer',
-        price: '$920.00',
         time: '30m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
@@ -146,7 +136,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: 'thriftgod', avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop', avatarHint: 'dog wearing glasses' },
         text: 'Sent you a special offer',
-        price: '$60.00',
         time: '32m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&h=100&fit=crop',
@@ -157,7 +146,6 @@ const messages: Message[] = [
         type: 'seller_offer',
         user: { name: 'stylequeen', avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop', avatarHint: 'woman fashion model' },
         text: 'Sent you a special offer',
-        price: '$100.00',
         time: '35m ago',
         unread: true,
         itemImage: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=100&h=100&fit=crop',
@@ -429,7 +417,7 @@ const messages: Message[] = [
         text: 'Is this still available?',
         time: '5h ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=64&h=64&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop',
         itemImageHint: 'leather jacket'
     },
     {
@@ -865,10 +853,6 @@ export default function TestingTab() {
     return false;
   });
   
-  if (showUnreadOnly) {
-    displayedMessages = displayedMessages.filter(msg => msg.unread);
-  }
-
   if (isMounted && displayedMessages.length === 0) {
       return (
           <div className="animate-fade-in bg-background h-full flex flex-col">

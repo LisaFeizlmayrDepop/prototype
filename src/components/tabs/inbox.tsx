@@ -674,7 +674,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className={cn("text-sm flex items-center gap-1.5", msg.unread ? "font-semibold" : "font-normal")}><Ticket className="w-4 h-4 text-muted-foreground" /> <span><b>{msg.user.name}</b> offers you <b>{msg.price}</b></span></p>;
+                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>{msg.text}: {msg.price}</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
@@ -789,6 +789,12 @@ export default function InboxTab() {
         const index = allDepopMessages.findIndex(m => m.id === msg.id);
         return index < depopMessageCount;
     }
+
+    // This logic handles showing all unread for beginner.
+    if(userType === 'beginner'){
+        return msg.unread;
+    }
+
 
     // Hide any other unread messages by default
     return false;

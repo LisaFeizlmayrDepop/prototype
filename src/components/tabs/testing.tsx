@@ -746,7 +746,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className={cn("text-sm flex items-center gap-1.5", msg.unread ? "font-semibold" : "font-normal")}><Ticket className="w-4 h-4 text-muted-foreground" /> <span><b>{msg.user.name}</b> offers you <b>{msg.price}</b></span></p>;
+                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>{msg.text}: {msg.price}</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
@@ -880,22 +880,28 @@ export default function TestingTab() {
   const isSimulated = (msg: Message) => {
     if (!isMounted || !msg.unread) return false;
     if (msg.type === 'buyer_offer') {
-        return allBuyerOffers.findIndex(o => o.id === msg.id) < offerCount;
+        const index = allBuyerOffers.findIndex(o => o.id === msg.id);
+        return index < offerCount;
     }
     if (msg.type === 'seller_offer') {
-        return allSellerOffers.findIndex(o => o.id === msg.id) < sellerOfferCount;
+        const index = allSellerOffers.findIndex(o => o.id === msg.id);
+        return index < sellerOfferCount;
     }
     if (msg.type === 'sold') {
-        return allSimulatedSold.findIndex(s => s.id === msg.id) < saleCount;
+        const index = allSimulatedSold.findIndex(s => s.id === msg.id);
+        return index < saleCount;
     }
     if (msg.type === 'bought') {
-        return allSimulatedBought.findIndex(b => b.id === msg.id) < purchaseCount;
+        const index = allSimulatedBought.findIndex(b => b.id === msg.id);
+        return index < purchaseCount;
     }
     if (msg.type === 'message') {
-        return allSimulatedMessages.findIndex(m => m.id === msg.id) < messageCount;
+        const index = allSimulatedMessages.findIndex(m => m.id === msg.id);
+        return index < messageCount;
     }
     if (msg.type === 'depop_message') {
-        return allDepopMessages.findIndex(m => m.id === msg.id) < depopMessageCount;
+        const index = allDepopMessages.findIndex(m => m.id === msg.id);
+        return index < depopMessageCount;
     }
     return false;
   }
@@ -915,6 +921,9 @@ export default function TestingTab() {
           if (!msg.unread && userType === 'hvs') {
             return true;
           }
+           if (msg.unread && userType === 'beginner') {
+                return isSimulated(msg);
+           }
           return false;
       });
   }

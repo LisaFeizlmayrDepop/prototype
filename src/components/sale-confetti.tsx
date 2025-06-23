@@ -27,7 +27,7 @@ export default function SaleConfetti() {
     <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm animate-fade-in">
       <div className="confetti-container">
         {confettiPieces.map((style, i) => (
-          <div key={i} className="confetti" style={style}></div>
+          <div key={i} className="absolute w-[10px] h-[10px] opacity-0 animate-fall" style={style}></div>
         ))}
       </div>
       <h1 className="text-6xl sm:text-8xl font-extrabold text-white animate-cha-ching-text drop-shadow-lg [text-shadow:_0_4px_8px_rgba(0,0,0,0.4)]">

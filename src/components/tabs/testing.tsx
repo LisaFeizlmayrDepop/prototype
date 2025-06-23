@@ -664,78 +664,6 @@ const messages: Message[] = [
 
 const MessageItem = ({ msg }: { msg: Message }) => {
     const router = useRouter();
-    const [x, setX] = React.useState(0);
-    const [isSwiping, setIsSwiping] = React.useState(false);
-    const dragStartX = React.useRef(0);
-    const itemRef = React.useRef<HTMLDivElement>(null);
-    const isBuyerOffer = msg.type === 'buyer_offer';
-
-    // Width of all action buttons combined
-    const maxSwipe = -240;
-
-    const handleInteractionStart = (clientX: number) => {
-        if (!isBuyerOffer) return;
-        dragStartX.current = clientX;
-        setIsSwiping(true);
-        if (itemRef.current) {
-            itemRef.current.style.transition = 'none';
-        }
-    };
-
-    const handleInteractionMove = (clientX: number) => {
-        if (!isSwiping || !isBuyerOffer) return;
-        const deltaX = clientX - dragStartX.current;
-        // Allow only left swipe (revealing actions on right)
-        if (deltaX < 0) {
-            setX(Math.max(deltaX, maxSwipe));
-        }
-    };
-
-    const handleInteractionEnd = () => {
-        if (!isSwiping || !isBuyerOffer) return;
-        setIsSwiping(false);
-        if (itemRef.current) {
-            itemRef.current.style.transition = 'transform 0.2s ease-out';
-        }
-        // Snap open or closed
-        if (x < maxSwipe / 2) {
-            setX(maxSwipe);
-        } else {
-            setX(0);
-        }
-    };
-
-    const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => handleInteractionStart(e.touches[0].clientX);
-    const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => handleInteractionMove(e.touches[0].clientX);
-    
-    const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-        e.preventDefault(); // prevent text selection
-        handleInteractionStart(e.clientX);
-    };
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => handleInteractionMove(e.clientX);
-    
-    const handleMouseUpOrLeave = () => {
-        if (isSwiping) {
-            handleInteractionEnd();
-        }
-    };
-
-    const handleClick = (e: React.MouseEvent) => {
-        // If swiped, click resets the swipe. Otherwise, navigate.
-        if (x !== 0) {
-            e.preventDefault();
-            setX(0);
-        } else {
-            router.push(`/chat/${msg.id}`);
-        }
-    };
-
-    const handleActionClick = (e: React.MouseEvent, action: string) => {
-        e.stopPropagation();
-        // In a real app, you'd perform an action here.
-        console.log(`Action: ${action} for offer ${msg.id}`);
-        setX(0); // Close the swipe menu after action
-    };
 
     const renderContent = () => {
         switch (msg.type) {
@@ -746,7 +674,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>{msg.text}: {msg.price}</span></p>;
+                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>Sent you a special offer: {msg.price}</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
@@ -765,68 +693,34 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     };
 
     return (
-        <li className="relative overflow-hidden border-b bg-muted">
-            {isBuyerOffer && (
-                <div className="absolute inset-y-0 right-0 flex items-center text-sm font-medium">
-                    <button onClick={(e) => handleActionClick(e, 'Accept')} className="h-full w-20 flex items-center justify-center bg-sky-500 text-white hover:bg-sky-600 transition-colors">Accept</button>
-                    <button onClick={(e) => handleActionClick(e, 'Counter')} className="h-full w-20 flex items-center justify-center bg-slate-400 text-white hover:bg-slate-500 transition-colors">Counter</button>
-                    <button onClick={(e) => handleActionClick(e, 'Decline')} className="h-full w-20 flex items-center justify-center bg-slate-500 text-white hover:bg-slate-600 transition-colors">Decline</button>
+        <li onClick={() => router.push(`/chat/${msg.id}`)} className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors border-b">
+            <Avatar className="h-12 w-12 border flex-shrink-0">
+                <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
+                <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
+            </Avatar>
+            <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2">
+                    {msg.unread && <div className="w-2 h-2 rounded-full bg-red-500"></div>}
+                    <p className="font-bold truncate">{msg.user.name}</p>
+                </div>
+                {renderContent()}
+                <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
+            </div>
+            {msg.itemImage && (
+                <div className="ml-auto flex-shrink-0 w-12 h-12 rounded-md overflow-hidden bg-muted border">
+                    <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
                 </div>
             )}
-            <div
-                ref={itemRef}
-                style={{ transform: `translateX(${x}px)` }}
-                className="relative bg-background w-full"
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleInteractionEnd}
-                onMouseDown={handleMouseDown}
-                onMouseMove={handleMouseMove}
-                onMouseUp={handleMouseUpOrLeave}
-                onMouseLeave={handleMouseUpOrLeave}
-                onClick={handleClick}
-            >
-                <div className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors">
-                    <Avatar className="h-12 w-12 border flex-shrink-0">
-                        <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
-                        <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                            {msg.unread && <div className="w-2 h-2 rounded-full bg-red-500"></div>}
-                            <p className="font-bold truncate">{msg.user.name}</p>
-                        </div>
-                        {renderContent()}
-                        <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
-                    </div>
-                    {msg.itemImage && (
-                        <div className="ml-auto flex-shrink-0 w-12 h-12 rounded-md overflow-hidden bg-muted border">
-                            <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
-                        </div>
-                    )}
-                </div>
-            </div>
         </li>
     );
 };
 
-const filterPillsConfig = [
-    { id: 'all', label: 'All' },
-    { id: 'selling_offers', label: 'Selling offers', type: 'seller_offer' },
-    { id: 'to_ship', label: 'To ship', type: 'sold' },
-    { id: 'unread', label: 'Unread', type: 'message' },
-    { id: 'account', label: 'Account', type: 'depop_message' },
-] as const;
 
-type FilterType = typeof filterPillsConfig[number]['id'];
-
-
-export default function TestingTab() {
+export default function InboxTab() {
   const router = useRouter();
   const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount, userType, sellerOfferCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   const [showUnreadOnly, setShowUnreadOnly] = React.useState(false);
-  const [activeFilter, setActiveFilter] = React.useState<FilterType>('all');
 
   React.useEffect(() => {
     setIsMounted(true);
@@ -837,7 +731,7 @@ export default function TestingTab() {
   const header = (
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-2 flex justify-between items-center border-b">
           <div className="w-20"></div> {/* Spacer */}
-          <h1 className="text-xl font-bold text-center">Testing</h1>
+          <h1 className="text-xl font-bold text-center">Inbox</h1>
           <div className="flex items-center gap-0 w-20 justify-end">
               <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
                   <Filter className="w-6 h-6" />
@@ -852,24 +746,6 @@ export default function TestingTab() {
       </header>
   );
 
-  const filterPills = (
-    <div className="px-4 py-3 border-b bg-background">
-        <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
-            {filterPillsConfig.map(pill => (
-                <Button
-                    key={pill.id}
-                    variant={activeFilter === pill.id ? 'default' : 'outline'}
-                    size="sm"
-                    className="rounded-full font-semibold px-4 whitespace-nowrap h-8"
-                    onClick={() => setActiveFilter(pill.id)}
-                >
-                    {pill.label}
-                </Button>
-            ))}
-        </div>
-    </div>
-  );
-
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
   const allSellerOffers = messages.filter(msg => msg.type === 'seller_offer');
   const allSimulatedSold = messages.filter(msg => msg.type === 'sold' && msg.unread);
@@ -877,67 +753,61 @@ export default function TestingTab() {
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
   const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
 
-  const isSimulated = (msg: Message) => {
-    if (!isMounted || !msg.unread) return false;
+  let displayedMessages = messages.filter(msg => {
+    // For HVS, show static (already read) messages. For beginners, don't.
+    if (!msg.unread) {
+      return userType === 'hvs';
+    }
+
+    // Don't show any unread (simulated) messages on server/first render
+    if (!isMounted) {
+      return false;
+    }
+
+    // Show simulated messages based on their type and the simulation count
     if (msg.type === 'buyer_offer') {
-        const index = allBuyerOffers.findIndex(o => o.id === msg.id);
-        return index < offerCount;
+      const index = allBuyerOffers.findIndex(o => o.id === msg.id);
+      return index < offerCount;
     }
     if (msg.type === 'seller_offer') {
         const index = allSellerOffers.findIndex(o => o.id === msg.id);
         return index < sellerOfferCount;
     }
-    if (msg.type === 'sold') {
-        const index = allSimulatedSold.findIndex(s => s.id === msg.id);
-        return index < saleCount;
+    if (msg.type === 'sold' && msg.unread) {
+      const index = allSimulatedSold.findIndex(s => s.id === msg.id);
+      return index < saleCount;
     }
-    if (msg.type === 'bought') {
-        const index = allSimulatedBought.findIndex(b => b.id === msg.id);
-        return index < purchaseCount;
+    if (msg.type === 'bought' && msg.unread) {
+      const index = allSimulatedBought.findIndex(b => b.id === msg.id);
+      return index < purchaseCount;
     }
-    if (msg.type === 'message') {
-        const index = allSimulatedMessages.findIndex(m => m.id === msg.id);
-        return index < messageCount;
+    if (msg.type === 'message' && msg.unread) {
+      const index = allSimulatedMessages.findIndex(m => m.id === msg.id);
+      return index < messageCount;
     }
-    if (msg.type === 'depop_message') {
+    if (msg.type === 'depop_message' && msg.unread) {
         const index = allDepopMessages.findIndex(m => m.id === msg.id);
         return index < depopMessageCount;
     }
+
+    // This logic handles showing all unread for beginner.
+    if(userType === 'beginner' && msg.unread){
+        return true;
+    }
+
+
+    // Hide any other unread messages by default
     return false;
-  }
-
-  let displayedMessages;
-
-  if (activeFilter !== 'all') {
-      const filterType = filterPillsConfig.find(p => p.id === activeFilter)?.type;
-      // When a filter is active, ONLY show simulated updates of that type
-      displayedMessages = messages.filter(msg => msg.type === filterType && isSimulated(msg));
-  } else {
-      // When filter is 'all', show simulated updates for everyone,
-      // and read messages for HVS user type.
-      displayedMessages = messages.filter(msg => {
-          if (isSimulated(msg)) return true;
-          // For HVS, show static (already read) messages. For beginners, don't.
-          if (!msg.unread && userType === 'hvs') {
-            return true;
-          }
-           if (msg.unread && userType === 'beginner') {
-                return isSimulated(msg);
-           }
-          return false;
-      });
-  }
+  });
   
   if (showUnreadOnly) {
     displayedMessages = displayedMessages.filter(msg => msg.unread);
   }
 
-
   if (isMounted && displayedMessages.length === 0) {
       return (
           <div className="animate-fade-in bg-background h-full flex flex-col">
               {header}
-              {filterPills}
               <div className="flex-grow flex flex-col items-center justify-center text-center p-8 text-muted-foreground">
                 <Mail className="w-16 h-16 mb-4 text-muted-foreground" />
                 <h2 className="text-xl font-bold text-foreground">Your inbox is empty</h2>
@@ -956,9 +826,8 @@ export default function TestingTab() {
   return (
     <div className="animate-fade-in bg-background">
         {header}
-        {filterPills}
         
-        {isMounted && offerCount > 0 && !showUnreadOnly && activeFilter === 'all' && (
+        {isMounted && offerCount > 0 && !showUnreadOnly && (
             <div className="px-4 py-3 border-b">
                 <Link href="/offers" className="block cursor-pointer">
                     <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">

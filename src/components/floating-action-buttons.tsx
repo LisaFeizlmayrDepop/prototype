@@ -6,11 +6,10 @@ import { Cog, DollarSign } from 'lucide-react';
 import Link from 'next/link';
 
 export default function FloatingActionButtons() {
-    const { saleCount, setSaleCount, triggerConfetti } = useSimulation();
+    const { saleCount, setSaleCount } = useSimulation();
 
     const handleSaleClick = () => {
         setSaleCount(saleCount + 1);
-        triggerConfetti();
     };
 
     return (

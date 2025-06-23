@@ -3,7 +3,6 @@ import { Work_Sans } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { SimulationProvider } from '@/contexts/simulation-context';
-import SaleConfetti from '@/components/sale-confetti';
 
 const workSans = Work_Sans({
   subsets: ['latin'],
@@ -27,7 +26,6 @@ export default function RootLayout({
         <SimulationProvider>
           {children}
           <Toaster />
-          <SaleConfetti />
         </SimulationProvider>
       </body>
     </html>

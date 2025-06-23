@@ -438,7 +438,7 @@ const messages: Message[] = [
         text: 'Can you do a bundle deal?',
         time: '6h ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=64&h=64&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
         itemImageHint: 'plain t-shirt'
     },
     {
@@ -875,64 +875,47 @@ export default function TestingTab() {
   const allSimulatedBought = messages.filter(msg => msg.type === 'bought' && msg.unread);
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
   const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
-  const allSellerOffers = messages.filter(msg => msg.type === 'seller_offer' && msg.unread);
 
-  let displayedMessages = messages.filter(msg => {
-    // For HVS, show static (already read) messages. For beginners, only show unread.
-    if (!msg.unread) {
-      return userType === 'hvs';
-    }
-
-    // Don't show any unread (simulated) messages on server/first render
-    if (!isMounted) {
-      return false;
-    }
-
-    // Show simulated messages based on their type and the simulation count
+  const isSimulated = (msg: Message) => {
+    if (!isMounted || !msg.unread) return false;
     if (msg.type === 'buyer_offer') {
-      const index = allBuyerOffers.findIndex(o => o.id === msg.id);
-      return index < offerCount;
+        return allBuyerOffers.findIndex(o => o.id === msg.id) < offerCount;
     }
-    if (msg.type === 'sold' && msg.unread) {
-      const index = allSimulatedSold.findIndex(s => s.id === msg.id);
-      return index < saleCount;
+    if (msg.type === 'sold') {
+        return allSimulatedSold.findIndex(s => s.id === msg.id) < saleCount;
     }
-    if (msg.type === 'bought' && msg.unread) {
-      const index = allSimulatedBought.findIndex(b => b.id === msg.id);
-      return index < purchaseCount;
+    if (msg.type === 'bought') {
+        return allSimulatedBought.findIndex(b => b.id === msg.id) < purchaseCount;
     }
-    if (msg.type === 'message' && msg.unread) {
-      const index = allSimulatedMessages.findIndex(m => m.id === msg.id);
-      return index < messageCount;
+    if (msg.type === 'message') {
+        return allSimulatedMessages.findIndex(m => m.id === msg.id) < messageCount;
     }
-    if (msg.type === 'depop_message' && msg.unread) {
-        const index = allDepopMessages.findIndex(m => m.id === msg.id);
-        return index < depopMessageCount;
+    if (msg.type === 'depop_message') {
+        return allDepopMessages.findIndex(m => m.id === msg.id) < depopMessageCount;
     }
-    
-    // This handles unread messages that are not driven by the simulator, e.g. static seller_offers
-    if (msg.type === 'seller_offer' && msg.unread) {
-        return true;
-    }
-
-    if (userType === 'hvs' && msg.unread) {
-      return true;
-    }
-    
-    // Hide any other unread messages by default for beginner
     return false;
-  });
-  
+  }
+
+  let displayedMessages;
+
   if (activeFilter !== 'all') {
-    const filterType = filterPillsConfig.find(p => p.id === activeFilter)?.type;
-    if (filterType) {
-        displayedMessages = displayedMessages.filter(msg => msg.type === filterType);
-    }
+      const filterType = filterPillsConfig.find(p => p.id === activeFilter)?.type;
+      // When a filter is active, ONLY show simulated updates of that type
+      displayedMessages = messages.filter(msg => msg.type === filterType && isSimulated(msg));
+  } else {
+      // When filter is 'all', show simulated updates for everyone,
+      // and all static messages for HVS.
+      displayedMessages = messages.filter(msg => {
+          if (isSimulated(msg)) return true;
+          if (userType === 'hvs') return true; 
+          return false;
+      });
   }
   
   if (showUnreadOnly) {
     displayedMessages = displayedMessages.filter(msg => msg.unread);
   }
+
 
   if (isMounted && displayedMessages.length === 0) {
       return (
@@ -983,3 +966,5 @@ export default function TestingTab() {
     </div>
   );
 }
+
+    

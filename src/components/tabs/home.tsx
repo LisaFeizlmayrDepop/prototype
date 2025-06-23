@@ -19,8 +19,8 @@ const suggestedItems = [
   },
   {
     id: 2,
-    src: 'https://images.unsplash.com/photo-1598554747476-8f42a715aaa4?w=500&h=500&fit=crop',
-    hint: 'black coat',
+    src: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop',
+    hint: 'white t-shirt',
     size: 'L',
     price: '$75',
     oldPrice: '$100',
@@ -64,6 +64,34 @@ const suggestedItems = [
     hint: 'denim jeans',
     price: '$55',
     size: '32/32',
+  },
+  {
+    id: 9,
+    src: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop',
+    hint: 'patterned t-shirt',
+    size: 'M',
+    price: '$25',
+  },
+  {
+    id: 10,
+    src: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=500&fit=crop',
+    hint: 'leather boots',
+    size: '9',
+    price: '$180',
+  },
+  {
+    id: 11,
+    src: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&h=500&fit=crop',
+    hint: 'grey tracksuit',
+    size: 'L',
+    price: '$80',
+  },
+  {
+    id: 12,
+    src: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=500&h=500&fit=crop',
+    hint: 'colorful sneakers',
+    size: '11',
+    price: '$110',
   },
 ];
 

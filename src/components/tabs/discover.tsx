@@ -56,7 +56,7 @@ export default function DiscoverTab() {
         <div className="p-4 space-y-4">
           <div className="relative aspect-video w-full rounded-lg overflow-hidden group cursor-pointer">
             <Image
-              src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&h=338&fit=crop"
+              src="https://images.unsplash.com/photo-1624281043172-16ff234c2a14"
               alt="Summer styles"
               data-ai-hint="woman summer"
               fill

@@ -60,10 +60,9 @@ const suggestedItems = [
   },
   {
     id: 8,
-    src: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop',
-    hint: 'denim jeans',
-    price: '$55',
-    size: '32/32',
+    src: 'https://images.unsplash.com/photo-1575428652377-a2d80e2277fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxoYXR8ZW58MHx8fHwxNzUwNzA5MTgxfDA&ixlib=rb-4.1.0&q=80&w=1080',
+    hint: 'hat',
+    price: '$30',
   },
   {
     id: 9,

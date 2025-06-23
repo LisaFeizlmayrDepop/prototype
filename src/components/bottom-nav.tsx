@@ -2,10 +2,11 @@
 "use client";
 
 import type { Dispatch, SetStateAction } from 'react';
-import { Home, Search, Plus, Mail, User } from 'lucide-react';
+import { Home, Search, Plus, Mail, User, FlaskConical } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useSimulation } from '@/contexts/simulation-context';
 
-type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
+type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile' | 'testing';
 
 interface BottomNavProps {
   activeTab: Tab;
@@ -14,7 +15,7 @@ interface BottomNavProps {
   hasUnreadMyDepop?: boolean;
 }
 
-const navItems = [
+const baseNavItems = [
   { id: 'home', label: 'Home', icon: Home },
   { id: 'discover', label: 'Discover', icon: Search },
   { id: 'sell', label: 'Sell', icon: Plus },
@@ -22,8 +23,14 @@ const navItems = [
   { id: 'profile', label: 'My Depop', icon: User },
 ] as const;
 
+const testingNavItem = { id: 'testing', label: 'Testing', icon: FlaskConical } as const;
+
 
 export default function BottomNav({ activeTab, setActiveTab, hasUnreadInbox, hasUnreadMyDepop }: BottomNavProps) {
+  const { showTestingTab } = useSimulation();
+
+  const navItems = showTestingTab ? [...baseNavItems, testingNavItem] : baseNavItems;
+
   return (
     <nav className="absolute bottom-0 left-0 right-0 h-20 bg-background/95 backdrop-blur-sm border-t border-neutral-200 flex justify-around items-center">
       {navItems.map((item) => {
@@ -32,7 +39,7 @@ export default function BottomNav({ activeTab, setActiveTab, hasUnreadInbox, has
         return (
           <button
             key={item.id}
-            onClick={() => setActiveTab(item.id)}
+            onClick={() => setActiveTab(item.id as Tab)}
             className="flex flex-col items-center justify-center gap-1 text-neutral-500 focus:outline-none p-2"
             aria-label={item.label}
             aria-current={isActive ? 'page' : undefined}

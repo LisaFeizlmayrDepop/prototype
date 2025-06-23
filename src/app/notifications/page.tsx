@@ -21,7 +21,7 @@ import { useSimulation } from '@/contexts/simulation-context';
 import { cn } from '@/lib/utils';
 import FloatingActionButtons from '@/components/floating-action-buttons';
 
-type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
+type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile' | 'testing';
 
 type NotificationType = 'sold' | 'followed' | 'liked' | 'discounted' | 'bagged' | 'offer_sent';
 

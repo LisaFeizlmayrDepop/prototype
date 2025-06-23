@@ -9,14 +9,15 @@ import DiscoverTab from '@/components/tabs/discover';
 import SellTab from '@/components/tabs/sell';
 import InboxTab from '@/components/tabs/inbox';
 import MyDepopTab from '@/components/tabs/my-depop';
+import TestingTab from '@/components/tabs/testing';
 import { useSimulation } from '@/contexts/simulation-context';
 import React from 'react';
 import FloatingActionButtons from './floating-action-buttons';
 
-type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
+type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile' | 'testing';
 
 function isTab(tab: string | null): tab is Tab {
-    return ['home', 'discover', 'sell', 'inbox', 'profile'].includes(tab || '');
+    return ['home', 'discover', 'sell', 'inbox', 'profile', 'testing'].includes(tab || '');
 }
 
 export default function AppContent() {
@@ -52,6 +53,8 @@ export default function AppContent() {
         return <InboxTab />;
       case 'profile':
         return <MyDepopTab />;
+      case 'testing':
+        return <TestingTab />;
       default:
         return <HomeTab />;
     }

@@ -12,7 +12,7 @@ import { useSimulation } from '@/contexts/simulation-context';
 import FloatingActionButtons from '@/components/floating-action-buttons';
 import Image from 'next/image';
 
-type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
+type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile' | 'testing';
 
 interface PurchaseItem {
   id: number;

@@ -120,7 +120,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
     );
 }
 
-type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
+type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile' | 'testing';
 
 export default function ShopRoute() {
     const router = useRouter();

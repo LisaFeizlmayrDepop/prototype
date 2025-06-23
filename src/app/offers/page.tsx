@@ -13,7 +13,7 @@ import { useSimulation } from '@/contexts/simulation-context';
 import React from 'react';
 import FloatingActionButtons from '@/components/floating-action-buttons';
 
-type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile';
+type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile' | 'testing';
 
 interface Offer {
   id: number;

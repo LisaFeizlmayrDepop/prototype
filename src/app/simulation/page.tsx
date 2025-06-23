@@ -8,9 +8,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { ChevronLeft, ShoppingBag, Tag, AlertTriangle, Plus, Minus, CreditCard, MessageSquare, Bell, Heart, Percent } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { useSimulation } from '@/contexts/simulation-context';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 
 function SimulationPageContent({ onBack }: { onBack: () => void }) {
-    const { saleCount, setSaleCount, offerCount, setOfferCount, purchaseCount, setPurchaseCount, messageCount, setMessageCount, disputeCount, setDisputeCount, depopMessageCount, setDepopMessageCount, likeCount, setLikeCount } = useSimulation();
+    const { saleCount, setSaleCount, offerCount, setOfferCount, purchaseCount, setPurchaseCount, messageCount, setMessageCount, disputeCount, setDisputeCount, depopMessageCount, setDepopMessageCount, likeCount, setLikeCount, showTestingTab, setShowTestingTab } = useSimulation();
 
     const Counter = ({ count, setCount }: { count: number, setCount: (count: number) => void }) => (
         <div className="flex items-center gap-2">
@@ -95,6 +97,28 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                                 <span className="text-sm font-medium">Dispute</span>
                             </div>
                             <Counter count={disputeCount} setCount={setDisputeCount} />
+                        </div>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Feature Flags</CardTitle>
+                        <CardDescription>Toggle experimental features.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="flex items-center justify-between">
+                            <Label htmlFor="testing-tab-switch" className="flex flex-col space-y-1">
+                                <span className="font-medium">Show Testing Tab</span>
+                                <span className="text-xs font-normal leading-snug text-muted-foreground">
+                                    Enable the hidden 'Testing' tab in the bottom navigation.
+                                </span>
+                            </Label>
+                            <Switch
+                                id="testing-tab-switch"
+                                checked={showTestingTab}
+                                onCheckedChange={setShowTestingTab}
+                            />
                         </div>
                     </CardContent>
                 </Card>

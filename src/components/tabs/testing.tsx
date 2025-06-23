@@ -744,7 +744,8 @@ export default function TestingTab() {
 
   const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
 
-  const filters: { label: string; value: FilterType }[] = [
+  const filters: { label: string; value: string; href?: string }[] = [
+    { label: "Selling offers", value: "selling_offers_link", href: "/offers" },
     { label: "All", value: "all" },
     { label: "To ship", value: "to_ship" },
     { label: "Account", value: "account" },
@@ -770,11 +771,20 @@ export default function TestingTab() {
       </div>
       <div className="px-4 pb-2 overflow-x-auto scrollbar-hide">
         <div className="flex gap-2">
-            {filters.map(filter => (
-                <Button key={filter.value} variant={activeFilter === filter.value ? 'default' : 'outline'} size="sm" onClick={() => setActiveFilter(filter.value)} className="rounded-full">
-                    {filter.label}
-                </Button>
-            ))}
+            {filters.map(filter => {
+                if (filter.href) {
+                    return (
+                        <Button key={filter.value} variant={'outline'} size="sm" className="rounded-full" asChild>
+                           <Link href={filter.href}>{filter.label}</Link>
+                        </Button>
+                    );
+                }
+                return (
+                    <Button key={filter.value} variant={activeFilter === filter.value ? 'default' : 'outline'} size="sm" onClick={() => setActiveFilter(filter.value as FilterType)} className="rounded-full">
+                        {filter.label}
+                    </Button>
+                );
+            })}
         </div>
       </div>
     </header>
@@ -878,22 +888,6 @@ export default function TestingTab() {
     <div className="animate-fade-in bg-background">
         {header}
         
-        {isMounted && offerCount > 0 && activeFilter === 'all' && (
-            <div className="px-4 py-3 border-b">
-                <Link href="/offers" className="block cursor-pointer">
-                    <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">
-                        <Copy className="w-6 h-6 text-foreground" />
-                        <span className="font-bold flex-grow">Respond to offers</span>
-                        <div className="flex items-center gap-1.5">
-                            <div className="w-2 h-2 bg-destructive rounded-full"></div>
-                            <span className="text-destructive font-semibold text-sm">{offerCount} to action</span>
-                        </div>
-                        <ChevronRight className="w-5 h-5 text-muted-foreground" />
-                    </div>
-                </Link>
-            </div>
-        )}
-
       <ul className="relative overflow-x-hidden">
         {displayedMessages.map((msg) => {
           const isSwiped = swipedMessageId === msg.id;

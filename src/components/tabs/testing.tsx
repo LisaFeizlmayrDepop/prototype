@@ -3,20 +3,13 @@
 
 import { useRouter } from 'next/navigation';
 import { Button } from "@/components/ui/button";
-import { Bell, Copy, ChevronRight, X } from 'lucide-react';
+import { Bell, AlertTriangle, Truck, Check, X } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
 import React from 'react';
-import { Card, CardContent } from '@/components/ui/card';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { cn } from '@/lib/utils';
+
 
 const issues = [
     {
@@ -49,35 +42,35 @@ const issues = [
 const offers = [
   {
     id: 13,
-    user: { name: '5evak' },
+    user: { name: '5evak', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile picture' },
     item: { description: 'Vintage T-Shirt', image: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=64&h=64&fit=crop', imageHint: 'plain t-shirt' },
     offerPrice: '$820.00',
     expiresIn: 'Expires in 21 hours'
   },
   {
     id: 14,
-    user: { name: 'payne_ella136' },
+    user: { name: 'payne_ella136', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
     item: { description: 'Beige Trench Coat', image: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=64&h=64&fit=crop', imageHint: 'beige coat' },
     offerPrice: '$820.00',
     expiresIn: 'Expires in 21 hours'
   },
   {
     id: 15,
-    user: { name: 'usretro' },
+    user: { name: 'usretro', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop', avatarHint: 'woman portrait' },
     item: { description: 'Vintage Denim Jeans', image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop', imageHint: 'denim jeans' },
     offerPrice: '$820.00',
     expiresIn: 'Expires in 14 hours'
   },
   {
     id: 16,
-    user: { name: 'thriftgod' },
+    user: { name: 'thriftgod', avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop', avatarHint: 'dog wearing glasses' },
     item: { description: 'Patterned T-Shirt', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop', imageHint: 'patterned t-shirt' },
     offerPrice: '$55.00',
     expiresIn: 'Expires in 10 hours'
   },
   {
     id: 17,
-    user: { name: 'stylequeen' },
+    user: { name: 'stylequeen', avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop', avatarHint: 'woman fashion model' },
     item: { description: 'Brown Jacket', image: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=64&h=64&fit=crop', imageHint: 'brown jacket' },
     offerPrice: '$95.00',
     expiresIn: 'Expires in 18 hours'
@@ -129,6 +122,162 @@ function parseTimeToAction(timeString: string): number {
 }
 
 
+const TaskItem = ({ task, isOfferAccepted, onAcceptOffer }: { task: any; isOfferAccepted?: boolean; onAcceptOffer?: (id: number) => void; }) => {
+    const router = useRouter();
+
+    const [translateX, setTranslateX] = React.useState(0);
+    const [isSwiping, setIsSwiping] = React.useState(false);
+    const swipeRef = React.useRef<HTMLDivElement>(null);
+    const startX = React.useRef(0);
+
+    const handleSwipeStart = (e: React.TouchEvent<HTMLDivElement>) => {
+        if (task.type !== 'offer') return;
+        startX.current = e.touches[0].clientX;
+        setIsSwiping(true);
+        if (swipeRef.current) {
+            swipeRef.current.style.transition = 'none';
+        }
+    };
+
+    const handleSwipeMove = (e: React.TouchEvent<HTMLDivElement>) => {
+        if (!isSwiping || task.type !== 'offer') return;
+        const currentX = e.touches[0].clientX;
+        let diffX = currentX - startX.current;
+
+        if (diffX > 0) diffX = 0; // Prevent right swipe
+        if (diffX < -220) diffX = -220; // Limit left swipe
+
+        setTranslateX(diffX);
+    };
+
+    const handleSwipeEnd = () => {
+        if (!isSwiping || task.type !== 'offer') return;
+        setIsSwiping(false);
+        if (swipeRef.current) {
+            swipeRef.current.style.transition = 'transform 0.2s ease-out';
+        }
+        if (translateX < -100) {
+            setTranslateX(-210);
+        } else {
+            setTranslateX(0);
+        }
+    };
+    
+    const handleActionClick = (e: React.MouseEvent, action: () => void) => {
+        e.stopPropagation();
+        action();
+        setTranslateX(0);
+    };
+
+    const getTaskDetails = () => {
+        switch(task.type) {
+            case 'dispute':
+                return {
+                    id: task.id,
+                    avatarSrc: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D',
+                    avatarHint: 'Depop logo D',
+                    avatarFallback: 'D',
+                    userName: "Order Issue",
+                    text: <><AlertTriangle className="w-4 h-4 inline-block mr-1 text-destructive" />{task.item.reason}</>,
+                    time: task.respondBy,
+                    itemImage: task.item.image,
+                    itemImageHint: task.item.imageHint,
+                    clickHandler: () => router.push('/issues'),
+                };
+            case 'offer':
+                 return {
+                    id: task.data.id,
+                    avatarSrc: task.data.user.avatar,
+                    avatarHint: task.data.user.avatarHint,
+                    avatarFallback: task.data.user.name.substring(0,1),
+                    userName: task.data.user.name,
+                    text: <>Offer received: <span className="font-bold">{task.data.offerPrice}</span></>,
+                    time: task.data.expiresIn,
+                    itemImage: task.data.item.image,
+                    itemImageHint: task.data.item.imageHint,
+                    clickHandler: () => router.push(`/chat/${task.data.id}`),
+                };
+            case 'shipping':
+                 return {
+                    id: task.data.id,
+                    avatarSrc: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=S',
+                    avatarHint: 'Shipping icon',
+                    avatarFallback: 'S',
+                    userName: "Order to ship",
+                    text: <><Truck className="w-4 h-4 inline-block mr-1" /> {task.data.item.name}</>,
+                    time: task.data.shipBy,
+                    itemImage: task.data.item.image,
+                    itemImageHint: task.data.item.imageHint,
+                    clickHandler: () => router.push('/shipping'),
+                };
+            default:
+                return null;
+        }
+    }
+
+    const details = getTaskDetails();
+    if (!details) return null;
+    const offerTask = task.type === 'offer' ? task.data : null;
+
+    const DeclineButton = (props: React.ComponentProps<typeof Button>) => (
+        <Button {...props}>
+            <X className="w-5 h-5"/>
+            <span className="ml-1">Decline</span>
+        </Button>
+    )
+
+    const AcceptButton = (props: React.ComponentProps<typeof Button>) => (
+         <Button {...props}>
+            <Check className="w-5 h-5"/>
+            <span className="ml-1">{isOfferAccepted ? 'Accepted' : 'Accept'}</span>
+        </Button>
+    )
+
+    return (
+        <li className="relative bg-background overflow-hidden">
+             {task.type === 'offer' && (
+                <div className="absolute top-0 right-0 h-full flex items-center z-0">
+                    <AcceptButton 
+                        onClick={(e) => handleActionClick(e, () => onAcceptOffer && onAcceptOffer(offerTask.id))} 
+                        className={cn("h-full w-[105px] rounded-none text-white flex-row gap-1 text-sm", isOfferAccepted ? "bg-gray-400" : "bg-green-500 hover:bg-green-600")}
+                        disabled={isOfferAccepted}
+                    />
+                    <Button onClick={(e) => handleActionClick(e, () => {})} className="h-full w-[105px] rounded-none bg-gray-500 hover:bg-gray-600 text-white flex-row gap-1 text-sm">Counter</Button>
+                </div>
+             )}
+            <div
+                ref={swipeRef}
+                className="relative z-10 bg-background"
+                style={{ transform: `translateX(${translateX}px)` }}
+                onTouchStart={handleSwipeStart}
+                onTouchMove={handleSwipeMove}
+                onTouchEnd={handleSwipeEnd}
+            >
+                <div onClick={details.clickHandler} className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors border-b">
+                     <Avatar className="h-12 w-12 border flex-shrink-0">
+                        <AvatarImage src={details.avatarSrc} alt={details.avatarHint} data-ai-hint={details.avatarHint} />
+                        <AvatarFallback>{details.avatarFallback}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                           <div className="w-2 h-2 rounded-full bg-red-500"></div>
+                           <p className="font-bold truncate">{details.userName}</p>
+                        </div>
+                        <p className="text-sm text-foreground truncate flex items-center">{details.text}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">{details.time}</p>
+                    </div>
+                    {details.itemImage && (
+                        <div className="ml-auto flex-shrink-0 w-12 h-12 rounded-md overflow-hidden bg-muted border">
+                            <Image src={details.itemImage} alt={details.itemImageHint || 'Item'} data-ai-hint={details.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
+                        </div>
+                    )}
+                </div>
+            </div>
+        </li>
+    );
+};
+
+
 export default function TestingTab() {
   const router = useRouter();
   const { saleCount, offerCount, disputeCount, likeCount } = useSimulation();
@@ -146,7 +295,7 @@ export default function TestingTab() {
   const handleAcceptOffer = (offerId: number) => {
       setAcceptedOffers(prev => new Set(prev).add(offerId));
   };
-
+  
   const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
 
   const header = (
@@ -164,7 +313,7 @@ export default function TestingTab() {
       </header>
   );
 
-  const highPriorityTasks = isMounted ? issues.slice(0, disputeCount) : [];
+  const highPriorityTasks = isMounted ? issues.slice(0, disputeCount).map(item => ({...item, type: 'dispute'})) : [];
 
   const otherTasksRaw = isMounted ? [
       ...offers.slice(0, offerCount).map(o => ({
@@ -183,128 +332,29 @@ export default function TestingTab() {
 
   const otherTasks = otherTasksRaw.sort((a, b) => a.sortTime - b.sortTime);
 
-  const noTasks = isMounted && highPriorityTasks.length === 0 && otherTasks.length === 0;
+  const allTasks = [...highPriorityTasks, ...otherTasks];
+  const noTasks = isMounted && allTasks.length === 0;
 
   return (
     <div className="animate-fade-in bg-background">
         {header}
         
-        <main className="p-4 space-y-6">
-            {highPriorityTasks.length > 0 && (
-                <div>
-                    <h2 className="text-lg font-bold mb-3">High Priority ({highPriorityTasks.length})</h2>
-                    <div className="space-y-3">
-                        {highPriorityTasks.map(item => (
-                             <Card key={item.id} className="w-full flex-shrink-0">
-                                <CardContent className="p-3 space-y-2">
-                                    <p className="text-destructive text-xs font-bold">{item.respondBy}</p>
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0 overflow-hidden">
-                                            <Image src={item.item.image} alt={item.item.name} data-ai-hint={item.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
-                                        </div>
-                                        <div>
-                                            <p className="font-bold text-sm">{item.item.name}</p>
-                                            <p className="text-xs text-muted-foreground">{item.item.reason}</p>
-                                        </div>
-                                    </div>
-                                    <Button className="w-full bg-foreground text-background hover:bg-foreground/90" asChild>
-                                        <Link href="/issues">Respond now</Link>
-                                    </Button>
-                                </CardContent>
-                            </Card>
-                        ))}
-                    </div>
-                </div>
-            )}
-            
-            {otherTasks.length > 0 && (
-                 <div>
-                    <h2 className="text-lg font-bold mb-3">To Do ({otherTasks.length})</h2>
-                    <div className="space-y-3">
-                        {otherTasks.map(task => {
-                            if (task.type === 'offer') {
-                                const offer = task.data;
-                                return (
-                                    <Card key={task.id} className="w-full flex-shrink-0">
-                                        <CardContent className="p-3 space-y-2">
-                                            <div className="flex justify-between items-start">
-                                                <p className="text-destructive text-xs font-bold">{offer.expiresIn}</p>
-                                                <X className="w-4 h-4 text-muted-foreground cursor-pointer"/>
-                                            </div>
-                                            <div className="flex items-center gap-3">
-                                                <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0 overflow-hidden">
-                                                    <Image src={offer.item.image} alt={offer.item.description} data-ai-hint={offer.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
-                                                </div>
-                                                <div>
-                                                    <p className="font-bold text-sm">{offer.item.description}</p>
-                                                    <p className="text-xs text-muted-foreground">{offer.offerPrice} • {offer.user.name}</p>
-                                                </div>
-                                            </div>
-                                            <div className="grid grid-cols-2 gap-2">
-                                                <Button variant="outline" disabled={acceptedOffers.has(offer.id)}>Counter offer</Button>
-                                                {acceptedOffers.has(offer.id) ? (
-                                                    <Button disabled className="bg-green-600 text-white hover:bg-green-600/90">
-                                                        Accepted
-                                                    </Button>
-                                                ) : (
-                                                    <Button onClick={() => handleAcceptOffer(offer.id)} className="bg-foreground text-background hover:bg-foreground/90">Accept</Button>
-                                                )}
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                )
-                            }
-                            if (task.type === 'shipping') {
-                                const item = task.data;
-                                return (
-                                    <Card key={task.id} className="w-full flex-shrink-0">
-                                        <CardContent className="p-3 space-y-2">
-                                            <p className="text-destructive text-xs font-bold">{item.shipBy}</p>
-                                            <div className="flex items-center gap-3">
-                                                <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0 overflow-hidden">
-                                                    <Image src={item.item.image} alt={item.item.name} data-ai-hint={item.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
-                                                </div>
-                                                <div>
-                                                    <p className="font-bold text-sm">{item.item.name}</p>
-                                                    <p className="text-xs text-muted-foreground">{item.item.details}</p>
-                                                </div>
-                                            </div>
-                                            <Dialog>
-                                                <DialogTrigger asChild>
-                                                    <Button className="w-full bg-foreground text-background hover:bg-foreground/90">View Shipping label</Button>
-                                                </DialogTrigger>
-                                                <DialogContent className="sm:max-w-[425px]">
-                                                    <DialogHeader>
-                                                        <DialogTitle>Shipping Label</DialogTitle>
-                                                        <DialogDescription>
-                                                            Scan this QR code at your shipping provider to print your label.
-                                                        </DialogDescription>
-                                                    </DialogHeader>
-                                                    <div className="flex justify-center p-4">
-                                                        <Image
-                                                            src="https://placehold.co/256x256.png"
-                                                            width={256}
-                                                            height={256}
-                                                            alt="Shipping QR Code"
-                                                            data-ai-hint="qr code"
-                                                        />
-                                                    </div>
-                                                </DialogContent>
-                                            </Dialog>
-                                        </CardContent>
-                                    </Card>
-                                )
-                            }
-                            return null;
-                        })}
-                    </div>
-                 </div>
-            )}
-
-            {noTasks && (
+        <main className="pb-4">
+            {noTasks ? (
                 <div className="text-center p-8 text-muted-foreground">
                     <p>No tasks to complete right now.</p>
                 </div>
+            ) : (
+                <ul>
+                    {allTasks.map((task, index) => (
+                        <TaskItem
+                            key={`${task.type}-${(task.data?.id || task.id)}-${index}`}
+                            task={task}
+                            isOfferAccepted={task.type === 'offer' && acceptedOffers.has(task.data.id)}
+                            onAcceptOffer={handleAcceptOffer}
+                        />
+                    ))}
+                </ul>
             )}
         </main>
     </div>

@@ -8,8 +8,9 @@ import { Bell, CheckCheck, Filter, Ticket, Copy, ChevronRight, Mail } from 'luci
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { useGesture } from '@use-gesture/react';
 
 type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'depop_message' | 'special_offer' | 'dismissed_offer' | 'bought' | 'sold' | 'outgoing_read';
 
@@ -34,7 +35,7 @@ const messages: Message[] = [
         id: 101,
         type: 'seller_offer',
         user: { name: 'retro_chic', avatar: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=50&h=50&fit=crop', avatarHint: 'woman in blazer' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$45.00',
         time: '1m ago',
         unread: true,
@@ -45,7 +46,7 @@ const messages: Message[] = [
         id: 102,
         type: 'seller_offer',
         user: { name: 'denim_dreams', avatar: 'https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?w=40&h=40&fit=crop', avatarHint: 'man with tattoos' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$38.00',
         time: '2m ago',
         unread: true,
@@ -56,7 +57,7 @@ const messages: Message[] = [
         id: 103,
         type: 'seller_offer',
         user: { name: 'style_savvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=50&h=50&fit=crop', avatarHint: 'woman looking away' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$22.00',
         time: '5m ago',
         unread: true,
@@ -67,7 +68,7 @@ const messages: Message[] = [
         id: 104,
         type: 'seller_offer',
         user: { name: 'retro_gems', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$8.00',
         time: '10m ago',
         unread: true,
@@ -78,7 +79,7 @@ const messages: Message[] = [
         id: 105,
         type: 'seller_offer',
         user: { name: 'denim_dude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$35.00',
         time: '12m ago',
         unread: true,
@@ -89,7 +90,7 @@ const messages: Message[] = [
         id: 106,
         type: 'seller_offer',
         user: { name: 'molly_mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$20.00',
         time: '15m ago',
         unread: true,
@@ -100,7 +101,7 @@ const messages: Message[] = [
         id: 107,
         type: 'seller_offer',
         user: { name: 'vintage_finds', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=50&h=50&fit=crop', avatarHint: 'woman posing' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$70.00',
         time: '20m ago',
         unread: true,
@@ -111,7 +112,7 @@ const messages: Message[] = [
         id: 108,
         type: 'seller_offer',
         user: { name: '5evak', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile picture' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$900.00',
         time: '22m ago',
         unread: true,
@@ -122,7 +123,7 @@ const messages: Message[] = [
         id: 109,
         type: 'seller_offer',
         user: { name: 'payne_ella136', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$950.00',
         time: '25m ago',
         unread: true,
@@ -133,7 +134,7 @@ const messages: Message[] = [
         id: 110,
         type: 'seller_offer',
         user: { name: 'usretro', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$920.00',
         time: '30m ago',
         unread: true,
@@ -144,7 +145,7 @@ const messages: Message[] = [
         id: 111,
         type: 'seller_offer',
         user: { name: 'thriftgod', avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop', avatarHint: 'dog wearing glasses' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$60.00',
         time: '32m ago',
         unread: true,
@@ -155,7 +156,7 @@ const messages: Message[] = [
         id: 112,
         type: 'seller_offer',
         user: { name: 'stylequeen', avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop', avatarHint: 'woman fashion model' },
-        text: 'You received an offer',
+        text: 'Sent you a special offer',
         price: '$100.00',
         time: '35m ago',
         unread: true,
@@ -481,7 +482,7 @@ const messages: Message[] = [
     {
         id: 5,
         type: 'outgoing_read',
-        user: { name: 'molly mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'molly mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
         text: 'You: Hi! Is this dress still available?',
         time: '4h ago',
         unread: false,
@@ -640,7 +641,7 @@ const messages: Message[] = [
     {
         id: 25,
         type: 'sold',
-        user: { name: 'past_buyer_4', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'past_buyer_4', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
         text: 'You sold this item for $30',
         price: '$30',
         time: '2w ago',
@@ -661,10 +662,34 @@ const messages: Message[] = [
     }
 ];
 
+type FilterType = 'all' | 'selling_offers' | 'to_ship' | 'unread' | 'account';
 
-const MessageItem = ({ msg }: { msg: Message }) => {
+const MessageItem = ({ msg, onSwipeRight, onSwipeLeft, closeSwipe }: { msg: Message; onSwipeRight: () => void; onSwipeLeft: () => void; closeSwipe: () => void }) => {
     const router = useRouter();
+    const itemRef = useRef<HTMLLIElement>(null);
 
+    useGesture(
+        {
+            onDrag: ({ down, movement: [mx] }) => {
+                if (itemRef.current) {
+                    if (mx > 0) { // Swiping right
+                        itemRef.current.style.transform = `translateX(${down ? mx : 0}px)`;
+                        if (mx > 100 && down) onSwipeRight();
+                    } else { // Swiping left
+                        itemRef.current.style.transform = `translateX(${down ? mx : 0}px)`;
+                        if (mx < -100 && down) onSwipeLeft();
+                    }
+                }
+            },
+            onDragEnd: () => {
+                if (itemRef.current) {
+                    itemRef.current.style.transform = 'translateX(0px)';
+                }
+            },
+        },
+        { target: itemRef, eventOptions: { passive: true }, drag: { axis: 'x', filterTaps: true, threshold: 20 } }
+    );
+    
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
@@ -674,7 +699,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>Sent you a special offer: {msg.price}</span></p>;
+                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>{msg.text}</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
@@ -693,47 +718,59 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     };
 
     return (
-        <li onClick={() => router.push(`/chat/${msg.id}`)} className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors border-b">
-            <Avatar className="h-12 w-12 border flex-shrink-0">
-                <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
-                <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
-            </Avatar>
-            <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                    {msg.unread && <div className="w-2 h-2 rounded-full bg-red-500"></div>}
-                    <p className="font-bold truncate">{msg.user.name}</p>
+        <li className="relative bg-background" ref={itemRef} style={{ touchAction: 'pan-y', transition: 'transform 0.3s ease' }}>
+            <div onClick={() => router.push(`/chat/${msg.id}`)} className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors border-b bg-background z-10 relative">
+                <Avatar className="h-12 w-12 border flex-shrink-0">
+                    <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
+                    <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
+                </Avatar>
+                <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                        {msg.unread && <div className="w-2 h-2 rounded-full bg-red-500"></div>}
+                        <p className="font-bold truncate">{msg.user.name}</p>
+                    </div>
+                    {renderContent()}
+                    <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
                 </div>
-                {renderContent()}
-                <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
+                {msg.itemImage && (
+                    <div className="ml-auto flex-shrink-0 w-12 h-12 rounded-md overflow-hidden bg-muted border">
+                        <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
+                    </div>
+                )}
             </div>
-            {msg.itemImage && (
-                <div className="ml-auto flex-shrink-0 w-12 h-12 rounded-md overflow-hidden bg-muted border">
-                    <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
-                </div>
-            )}
         </li>
     );
 };
 
 
-export default function InboxTab() {
+export default function TestingTab() {
   const router = useRouter();
   const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, likeCount, userType, sellerOfferCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
-  const [showUnreadOnly, setShowUnreadOnly] = React.useState(false);
+  const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+  const [swipedMessageId, setSwipedMessageId] = useState<number | null>(null);
 
   React.useEffect(() => {
     setIsMounted(true);
   }, []);
 
   const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
-  
+
+  const filters: { label: string; value: FilterType }[] = [
+    { label: "All", value: "all" },
+    { label: "Selling offers", value: "selling_offers" },
+    { label: "To ship", value: "to_ship" },
+    { label: "Unread", value: "unread" },
+    { label: "Account", value: "account" },
+  ];
+
   const header = (
-      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-2 flex justify-between items-center border-b">
+    <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 border-b">
+      <div className="px-4 py-2 flex justify-between items-center">
           <div className="w-20"></div> {/* Spacer */}
           <h1 className="text-xl font-bold text-center">Inbox</h1>
           <div className="flex items-center gap-0 w-20 justify-end">
-              <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
+              <Button variant={activeFilter !== 'all' ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setActiveFilter(activeFilter === 'all' ? 'unread' : 'all')}>
                   <Filter className="w-6 h-6" />
               </Button>
               <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
@@ -743,7 +780,17 @@ export default function InboxTab() {
                   )}
               </Button>
           </div>
-      </header>
+      </div>
+      <div className="px-4 pb-2 overflow-x-auto scrollbar-hide">
+        <div className="flex gap-2">
+            {filters.map(filter => (
+                <Button key={filter.value} variant={activeFilter === filter.value ? 'default' : 'outline'} size="sm" onClick={() => setActiveFilter(filter.value)} className="rounded-full">
+                    {filter.label}
+                </Button>
+            ))}
+        </div>
+      </div>
+    </header>
   );
 
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer');
@@ -756,7 +803,7 @@ export default function InboxTab() {
   let displayedMessages = messages.filter(msg => {
     // For HVS, show static (already read) messages. For beginners, don't.
     if (!msg.unread) {
-      return userType === 'hvs';
+      return activeFilter === 'all' && userType === 'hvs';
     }
 
     // Don't show any unread (simulated) messages on server/first render
@@ -764,7 +811,25 @@ export default function InboxTab() {
       return false;
     }
 
-    // Show simulated messages based on their type and the simulation count
+    // Determine if the message should be shown based on the active filter
+    const filterMap: Record<FilterType, { type: MessageType, count: number, data: Message[] } | null> = {
+      all: null,
+      selling_offers: { type: 'seller_offer', count: sellerOfferCount, data: allSellerOffers },
+      to_ship: { type: 'sold', count: saleCount, data: allSimulatedSold },
+      unread: { type: 'message', count: messageCount, data: allSimulatedMessages },
+      account: { type: 'depop_message', count: depopMessageCount, data: allDepopMessages },
+    };
+
+    if (activeFilter !== 'all') {
+      const filterConfig = filterMap[activeFilter];
+      if (filterConfig && msg.type === filterConfig.type) {
+        const index = filterConfig.data.findIndex(o => o.id === msg.id);
+        return index < filterConfig.count;
+      }
+      return false;
+    }
+    
+    // Default 'all' filter logic
     if (msg.type === 'buyer_offer') {
       const index = allBuyerOffers.findIndex(o => o.id === msg.id);
       return index < offerCount;
@@ -791,8 +856,8 @@ export default function InboxTab() {
     }
 
     // This logic handles showing all unread for beginner.
-    if(userType === 'beginner' && msg.unread){
-        return true;
+    if(userType === 'beginner'){
+        return msg.unread;
     }
 
 
@@ -822,12 +887,16 @@ export default function InboxTab() {
     if (!a.unread && b.unread) return 1;
     return 0;
   });
+
+  const handleSwipe = (id: number) => {
+    setSwipedMessageId(swipedMessageId === id ? null : id);
+  };
   
   return (
     <div className="animate-fade-in bg-background">
         {header}
         
-        {isMounted && offerCount > 0 && !showUnreadOnly && (
+        {isMounted && offerCount > 0 && activeFilter === 'all' && (
             <div className="px-4 py-3 border-b">
                 <Link href="/offers" className="block cursor-pointer">
                     <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">
@@ -843,10 +912,27 @@ export default function InboxTab() {
             </div>
         )}
 
-      <ul>
-        {displayedMessages.map((msg) => (
-          <MessageItem key={msg.id} msg={msg} />
-        ))}
+      <ul className="relative overflow-x-hidden">
+        {displayedMessages.map((msg) => {
+          const isSwiped = swipedMessageId === msg.id;
+          return (
+            <div key={msg.id} className="relative">
+              {msg.type === 'buyer_offer' && (
+                <div className="absolute inset-y-0 right-0 flex items-center justify-end bg-blue-500 text-white" style={{ width: isSwiped ? '180px' : '0', transition: 'width 0.3s ease' }}>
+                    <Button variant="ghost" className="h-full w-[60px] rounded-none bg-green-500 hover:bg-green-600" onClick={() => {}}>Accept</Button>
+                    <Button variant="ghost" className="h-full w-[60px] rounded-none bg-yellow-500 hover:bg-yellow-600" onClick={() => {}}>Counter</Button>
+                    <Button variant="ghost" className="h-full w-[60px] rounded-none bg-red-500 hover:bg-red-600" onClick={() => {}}>Decline</Button>
+                </div>
+              )}
+              <MessageItem
+                  msg={msg}
+                  onSwipeRight={() => msg.type === 'buyer_offer' && handleSwipe(msg.id)}
+                  onSwipeLeft={() => msg.type === 'buyer_offer' && handleSwipe(msg.id)}
+                  closeSwipe={() => setSwipedMessageId(null)}
+              />
+            </div>
+          )
+        })}
       </ul>
     </div>
   );

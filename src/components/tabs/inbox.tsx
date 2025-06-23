@@ -481,7 +481,7 @@ const messages: Message[] = [
     {
         id: 5,
         type: 'outgoing_read',
-        user: { name: 'molly mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'molly mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
         text: 'You: Hi! Is this dress still available?',
         time: '4h ago',
         unread: false,
@@ -640,7 +640,7 @@ const messages: Message[] = [
     {
         id: 25,
         type: 'sold',
-        user: { name: 'past_buyer_4', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'past_buyer_4', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
         text: 'You sold this item for $30',
         price: '$30',
         time: '2w ago',
@@ -674,7 +674,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'buyer_offer':
                 return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>Sent you a special offer: {msg.price}</span></p>;
+                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>Sent you a special offer</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">

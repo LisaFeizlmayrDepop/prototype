@@ -746,10 +746,10 @@ export default function TestingTab() {
 
   const filters: { label: string; value: FilterType }[] = [
     { label: "All", value: "all" },
-    { label: "Selling offers", value: "selling_offers" },
     { label: "To ship", value: "to_ship" },
     { label: "Unread", value: "unread" },
     { label: "Account", value: "account" },
+    { label: "Special offers", value: "selling_offers" },
   ];
 
   const header = (

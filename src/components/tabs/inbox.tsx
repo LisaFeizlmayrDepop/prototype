@@ -326,7 +326,7 @@ const messages: Message[] = [
         type: 'buyer_offer',
         user: {
           name: 'usretro',
-          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop',
+          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop',
           avatarHint: 'woman portrait'
         },
         text: 'Offer received',
@@ -668,7 +668,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className="text-sm text-foreground truncate">{msg.text}</p>;
+                return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>👛 {msg.text}</p>;
             case 'sold':
                 return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>🎉 {msg.text}</p>;
             case 'buyer_offer':
@@ -824,5 +824,3 @@ export default function InboxTab() {
     </div>
   );
 }
-
-    

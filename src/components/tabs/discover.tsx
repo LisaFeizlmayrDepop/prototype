@@ -29,9 +29,9 @@ export default function DiscoverTab() {
       <main className="pb-4">
         <div className="p-4">
           <Image
-            src="https://images.unsplash.com/photo-1620027393433-dea1b2f768e4?w=600&h=400&fit=crop"
-            alt="Kidswear"
-            data-ai-hint="kids clothes"
+            src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=600&h=400&fit=crop"
+            alt="Clothing rack"
+            data-ai-hint="clothing rack"
             width={600}
             height={400}
             className="w-full h-auto rounded-lg"

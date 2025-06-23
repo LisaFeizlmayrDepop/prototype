@@ -2,12 +2,13 @@
 
 import { useSimulation } from '@/contexts/simulation-context';
 import { Button } from '@/components/ui/button';
-import { Cog, DollarSign } from 'lucide-react';
+import { Cog, DollarSign, FlaskConical } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from "@/hooks/use-toast";
+import { cn } from '@/lib/utils';
 
 export default function FloatingActionButtons() {
-    const { saleCount, setSaleCount } = useSimulation();
+    const { saleCount, setSaleCount, showTestingTab, setShowTestingTab } = useSimulation();
     const { toast } = useToast();
 
     const handleSaleClick = () => {
@@ -15,6 +16,14 @@ export default function FloatingActionButtons() {
         toast({
             title: "Cha-ching!",
             description: "You've made a sale.",
+        });
+    };
+
+    const handleTestingClick = () => {
+        const newState = !showTestingTab;
+        setShowTestingTab(newState);
+        toast({
+            title: `Testing Tab ${newState ? 'Enabled' : 'Disabled'}`,
         });
     };
 
@@ -28,6 +37,18 @@ export default function FloatingActionButtons() {
                 aria-label="Trigger new sale"
             >
                 <DollarSign className="h-6 w-6" />
+            </Button>
+            <Button
+                variant="secondary"
+                size="icon"
+                className={cn(
+                    "rounded-full h-12 w-12 shadow-lg border",
+                    showTestingTab && "bg-purple-500 hover:bg-purple-600 text-white"
+                )}
+                onClick={handleTestingClick}
+                aria-label="Toggle Testing Tab"
+            >
+                <FlaskConical className="h-6 w-6" />
             </Button>
             <Link href="/simulation" aria-label="Open simulation command center">
                 <Button variant="secondary" size="icon" className="rounded-full h-12 w-12 shadow-lg border animate-spin-slow">

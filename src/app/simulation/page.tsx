@@ -8,12 +8,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { ChevronLeft, ShoppingBag, Tag, AlertTriangle, Plus, Minus, CreditCard, MessageSquare, Bell, Heart, Percent } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { useSimulation } from '@/contexts/simulation-context';
-import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 function SimulationPageContent({ onBack }: { onBack: () => void }) {
-    const { saleCount, setSaleCount, offerCount, setOfferCount, purchaseCount, setPurchaseCount, messageCount, setMessageCount, disputeCount, setDisputeCount, depopMessageCount, setDepopMessageCount, likeCount, setLikeCount, showTestingTab, setShowTestingTab, userType, setUserType } = useSimulation();
+    const { saleCount, setSaleCount, offerCount, setOfferCount, purchaseCount, setPurchaseCount, messageCount, setMessageCount, disputeCount, setDisputeCount, depopMessageCount, setDepopMessageCount, likeCount, setLikeCount, userType, setUserType } = useSimulation();
 
     const Counter = ({ count, setCount }: { count: number, setCount: (count: number) => void }) => (
         <div className="flex items-center gap-2">
@@ -124,28 +123,6 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                                 <p className="text-xs text-muted-foreground pl-6 mt-1">Shows a populated inbox with various tasks and messages.</p>
                             </div>
                         </RadioGroup>
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Feature Flags</CardTitle>
-                        <CardDescription>Toggle experimental features.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="flex items-center justify-between">
-                            <Label htmlFor="testing-tab-switch" className="flex flex-col space-y-1">
-                                <span className="font-medium">Show Testing Tab</span>
-                                <span className="text-xs font-normal leading-snug text-muted-foreground">
-                                    Enable the hidden 'Testing' tab in the bottom navigation.
-                                </span>
-                            </Label>
-                            <Switch
-                                id="testing-tab-switch"
-                                checked={showTestingTab}
-                                onCheckedChange={setShowTestingTab}
-                            />
-                        </div>
                     </CardContent>
                 </Card>
             </main>

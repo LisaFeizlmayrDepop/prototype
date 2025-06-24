@@ -183,7 +183,7 @@ export default function HomeTab() {
         <div>
             <div className="flex justify-between items-center mb-3">
               <h2 className="font-bold text-lg">Suggested for you</h2>
-              <Button variant="link" className="text-sm p-0 h-auto">See all</Button>
+              <Button variant="link" className="text-sm p-0 h-auto text-blue-600">See all</Button>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {suggestedItems.map((item) => (

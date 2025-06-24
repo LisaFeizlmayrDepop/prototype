@@ -30,11 +30,11 @@ const Section = ({ title, actionText = "See all", actionHref, children }: { titl
     <div className="flex justify-between items-center px-4">
       <h2 className="font-bold text-lg">{title}</h2>
       {actionHref ? (
-        <Button variant="link" className="text-sm p-0 h-auto" asChild>
+        <Button variant="link" className="text-sm p-0 h-auto text-blue-600" asChild>
           <Link href={actionHref} target={actionHref.startsWith('http') ? '_blank' : undefined} rel={actionHref.startsWith('http') ? 'noopener noreferrer' : undefined}>{actionText}</Link>
         </Button>
       ) : (
-        <Button variant="link" className="text-sm p-0 h-auto">{actionText}</Button>
+        <Button variant="link" className="text-sm p-0 h-auto text-blue-600">{actionText}</Button>
       )}
     </div>
     {children}

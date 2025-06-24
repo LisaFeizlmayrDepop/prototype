@@ -25,7 +25,7 @@ interface PurchaseItem {
 }
 
 const staticPurchaseData: PurchaseItem[] = [
-    { id: 3, name: 'Beige Coat', datePurchased: '17 Jun 2024', price: '£42.00', seller: 'seller3', image: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=64&h=64&fit=crop', imageHint: 'beige coat' },
+    { id: 3, name: 'Red Sneakers', datePurchased: '17 Jun 2024', price: '£42.00', seller: 'seller3', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop', imageHint: 'red sneaker' },
     { id: 4, name: 'Striped Shirt', datePurchased: '15 Jun 2024', price: '£15.00', seller: 'seller4', image: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=64&h=64&fit=crop', imageHint: 'striped shirt' },
     { id: 5, name: 'Designer Handbag', datePurchased: '12 Jun 2024', price: '£90.00', seller: 'seller5', image: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=64&h=64&fit=crop', imageHint: 'handbag' },
 ];

@@ -126,8 +126,8 @@ const messages: Message[] = [
         price: '$950.00',
         time: '25m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=100&h=100&fit=crop',
-        itemImageHint: 'beige coat'
+        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop',
+        itemImageHint: 'red sneaker'
     },
     {
         id: 110,
@@ -318,8 +318,8 @@ const messages: Message[] = [
         price: '$820.00',
         time: '15m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=100&h=100&fit=crop',
-        itemImageHint: 'beige coat',
+        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop',
+        itemImageHint: 'red sneaker',
     },
     {
         id: 15,
@@ -496,8 +496,8 @@ const messages: Message[] = [
         price: '£42',
         time: '2d ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=64&h=64&fit=crop',
-        itemImageHint: 'beige coat'
+        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop',
+        itemImageHint: 'red sneaker'
     },
     {
         id: 11,

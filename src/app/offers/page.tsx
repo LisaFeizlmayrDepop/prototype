@@ -57,9 +57,9 @@ const offersData: Offer[] = [
       avatarHint: 'woman smiling'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=80&h=80&fit=crop',
-      imageHint: 'beige coat',
-      description: 'Beige Trench Coat'
+      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=80&h=80&fit=crop',
+      imageHint: 'red sneaker',
+      description: 'Red Sneakers'
     },
     offerPrice: '$820.00',
     originalPrice: '$1,000.00',

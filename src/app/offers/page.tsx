@@ -73,7 +73,7 @@ const offersData: Offer[] = [
       avatarHint: 'woman portrait'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=500&fit=crop',
+      image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop',
       imageHint: 'blue jeans',
       description: 'Vintage Denim Jeans'
     },

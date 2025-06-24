@@ -163,10 +163,10 @@ export default function MyDepopTab() {
     ];
 
     const likes = [
-        { src: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&h=500&fit=crop", hint: "cream top" },
-        { src: "https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=500&h=500&fit=crop", hint: "colorful sneakers" },
+        { src: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&h=500&fit=crop", hint: "black t-shirt" },
+        { src: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&h=500&fit=crop", hint: "colorful sneakers" },
         { src: "https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop", hint: "denim jeans" },
-        { src: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&h=500&fit=crop", hint: "plain t-shirt" },
+        { src: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop", hint: "plain t-shirt" },
     ];
     const boards = [
         { src: "https://images.unsplash.com/photo-1520012802991-758b68c2d28b?w=500&h=500&fit=crop", hint: "leather jacket" },

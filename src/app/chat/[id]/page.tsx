@@ -71,7 +71,7 @@ const chats = {
         item: {
             image: 'https://images.unsplash.com/photo-1520012802991-758b68c2d28b?w=500&h=500&fit=crop',
             imageHint: 'black coat',
-            name: 'This is an item description',
+            name: 'Black Coat',
             description: 'UK M - £60',
             offerPrice: '£50'
         },
@@ -104,7 +104,7 @@ const chats = {
         item: {
             image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop',
             imageHint: 'denim jeans',
-            name: 'This is an item description',
+            name: 'Vintage Jeans',
             description: 'UK L - £40',
             offerPrice: '£35'
         },
@@ -135,7 +135,7 @@ const chats = {
         userAvatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop',
         userAvatarHint: 'woman posing',
         item: {
-            image: 'https://images.unsplash.com/photo-1520012802991-758b68c2d28b?w=500&h=500&fit=crop',
+            image: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=500&h=500&fit=crop',
             imageHint: 'leather jacket',
             name: 'Vintage Leather Jacket',
             description: 'UK M - £80',
@@ -354,7 +354,7 @@ const chats = {
         offerReceived: true,
         sold: false,
         item: {
-            image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=500&fit=crop',
+            image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop',
             imageHint: 'blue jeans',
             name: 'Vintage Denim Jeans',
             description: 'Original Price: $1,000.00',

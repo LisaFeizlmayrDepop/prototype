@@ -13,7 +13,7 @@ const suggestedItems = [
   {
     id: 1,
     src: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&h=500&fit=crop',
-    hint: 't-shirt smiling',
+    hint: 'black t-shirt',
     size: 'M',
     price: '$20',
   },
@@ -40,8 +40,8 @@ const suggestedItems = [
   },
    {
     id: 5,
-    src: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&h=500&fit=crop",
-    hint: "plain t-shirt",
+    src: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&h=500&fit=crop",
+    hint: "graphic t-shirt",
     price: '$15',
     size: 'S',
   },

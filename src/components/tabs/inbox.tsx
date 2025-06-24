@@ -38,7 +38,7 @@ const messages: Message[] = [
         price: '$45.00',
         time: '1m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=500&h=500&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&h=500&fit=crop',
         itemImageHint: 'colorful sneakers'
     },
     {
@@ -49,8 +49,8 @@ const messages: Message[] = [
         price: '$38.00',
         time: '2m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop',
-        itemImageHint: 'denim jeans'
+        itemImage: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=500&h=500&fit=crop',
+        itemImageHint: 'graphic t-shirt'
     },
     {
         id: 103,
@@ -115,7 +115,7 @@ const messages: Message[] = [
         price: '$900.00',
         time: '22m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&h=500&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop',
         itemImageHint: 'plain t-shirt'
     },
     {
@@ -203,7 +203,7 @@ const messages: Message[] = [
         text: 'Can I see more pictures?',
         time: '2m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&h=500&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&h=500&fit=crop',
         itemImageHint: 'yellow sneakers'
     },
     {
@@ -250,7 +250,7 @@ const messages: Message[] = [
     {
         id: 28,
         type: 'bought',
-        user: { name: 'urbanthreads', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'urbanthreads', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
         text: 'You bought this item for $65',
         price: '$65',
         time: '2m ago',
@@ -385,7 +385,7 @@ const messages: Message[] = [
         price: '$10',
         time: '1h ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&h=500&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop',
         itemImageHint: 'plain t-shirt',
     },
     {
@@ -428,7 +428,7 @@ const messages: Message[] = [
         text: 'Is this still available?',
         time: '5h ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1520012802991-758b68c2d28b?w=500&h=500&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=500&h=500&fit=crop',
         itemImageHint: 'leather jacket'
     },
     {
@@ -438,13 +438,13 @@ const messages: Message[] = [
         text: 'Can you do a bundle deal?',
         time: '6h ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&h=500&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop',
         itemImageHint: 'plain t-shirt'
     },
     {
         id: 8,
         type: 'message',
-        user: { name: 'StyleSavvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=50&h=50&fit=crop', avatarHint: 'woman looking away' },
+        user: { name: 'StyleSavvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=40&h=40&fit=crop', avatarHint: 'woman looking away' },
         text: 'What are the measurements?',
         time: '7h ago',
         unread: true,

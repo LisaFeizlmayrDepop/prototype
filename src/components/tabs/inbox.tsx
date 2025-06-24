@@ -580,8 +580,8 @@ const messages: Message[] = [
         text: 'Could you post a picture of the back?',
         time: '6d ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1560256849-389b2a57567b?w=64&h=64&fit=crop',
-        itemImageHint: 'bomber jacket'
+        itemImage: 'https://images.unsplash.com/photo-1556306535-0f09a537f0a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYXR8ZW58MHx8fHwxNzUwNzA5MTgxfDA&ixlib=rb-4.1.0&q=80&w=1080',
+        itemImageHint: 'hat'
     },
     {
         id: 43,

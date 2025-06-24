@@ -41,8 +41,8 @@ const offersData: Offer[] = [
       avatarHint: 'man profile picture'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=80&h=80&fit=crop',
-      imageHint: 'plain t-shirt',
+      image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=100&h=100&fit=crop',
+      imageHint: 'white t-shirt',
       description: 'Vintage T-Shirt'
     },
     offerPrice: '$820.00',
@@ -57,7 +57,7 @@ const offersData: Offer[] = [
       avatarHint: 'woman smiling'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=80&h=80&fit=crop',
+      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaG9lc3xlbnwwfHx8fDE3NTA2OTgwMzJ8MA&ixlib=rb-4.1.0&q=80&w=1080',
       imageHint: 'red sneaker',
       description: 'Red Sneakers'
     },
@@ -73,8 +73,8 @@ const offersData: Offer[] = [
       avatarHint: 'woman portrait'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=80&h=80&fit=crop',
-      imageHint: 'denim jeans',
+      image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop',
+      imageHint: 'blue jeans',
       description: 'Vintage Denim Jeans'
     },
     offerPrice: '$820.00',

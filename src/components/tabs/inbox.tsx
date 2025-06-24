@@ -126,7 +126,7 @@ const messages: Message[] = [
         price: '$950.00',
         time: '25m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaG9lc3xlbnwwfHx8fDE3NTA2OTgwMzJ8MA&ixlib=rb-4.1.0&q=80&w=1080',
         itemImageHint: 'red sneaker'
     },
     {
@@ -303,8 +303,8 @@ const messages: Message[] = [
         price: '$820.00',
         time: '10m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=64&h=64&fit=crop',
-        itemImageHint: 'plain t-shirt',
+        itemImage: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=100&h=100&fit=crop',
+        itemImageHint: 'white t-shirt',
     },
     {
         id: 14,
@@ -318,7 +318,7 @@ const messages: Message[] = [
         price: '$820.00',
         time: '15m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaG9lc3xlbnwwfHx8fDE3NTA2OTgwMzJ8MA&ixlib=rb-4.1.0&q=80&w=1080',
         itemImageHint: 'red sneaker',
     },
     {
@@ -333,8 +333,8 @@ const messages: Message[] = [
         price: '$820.00',
         time: '25m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=100&h=100&fit=crop',
-        itemImageHint: 'denim jeans',
+        itemImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop',
+        itemImageHint: 'blue jeans',
     },
     {
         id: 16,

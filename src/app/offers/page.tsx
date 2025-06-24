@@ -238,7 +238,7 @@ export default function OffersRoute() {
         <div className="bg-muted flex justify-center items-center min-h-screen">
             <div className="w-full max-w-sm h-[844px] max-h-[844px] bg-background shadow-2xl rounded-3xl overflow-hidden flex flex-col relative">
                 <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
-                    <OffersPageContent onBack={() => router.push('/?tab=inbox')} />
+                    <OffersPageContent onBack={() => router.back()} />
                 </div>
                 <BottomNav activeTab="inbox" setActiveTab={handleTabChange} />
                 <FloatingActionButtons />

@@ -29,11 +29,11 @@ export default function DiscoverTab() {
       <main className="pb-4">
         <div className="p-4">
           <Image
-            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&h=400&fit=crop"
-            alt="Fashion model"
-            data-ai-hint="fashion model"
-            width={600}
-            height={400}
+            src="https://contentful.depop.com/itoh30v6uh9a/1URG1Lngos3HvEfGDfsMJj/a80820615eb14619ed59a2f43ff13447/Web_Banner_1223x335-1.jpg?fm=webp&w=1400"
+            alt="Depop banner"
+            data-ai-hint="depop banner"
+            width={1223}
+            height={335}
             className="w-full h-auto rounded-lg"
           />
         </div>
@@ -68,5 +68,3 @@ export default function DiscoverTab() {
     </div>
   );
 }
-
-    

@@ -1,14 +1,7 @@
 import type {Metadata} from 'next';
-import { Work_Sans } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { SimulationProvider } from '@/contexts/simulation-context';
-
-const workSans = Work_Sans({
-  subsets: ['latin'],
-  variable: '--font-body',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'Depop app mockup',
@@ -21,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${workSans.variable}`}>
+    <html lang="en">
       <body className="font-body antialiased">
         <SimulationProvider>
           {children}

@@ -671,7 +671,7 @@ const ChatPage = () => {
          <div className="bg-muted flex justify-center items-center min-h-screen">
             <div className="w-full max-w-sm h-[844px] max-h-[844px] bg-background shadow-2xl rounded-3xl overflow-hidden flex flex-col relative animate-fade-in">
                 <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-between border-b">
-                    <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.push('/?tab=inbox')}>
+                    <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.back()}>
                         <ChevronLeft className="w-6 h-6" />
                     </Button>
                     <div className="flex items-center gap-2">
@@ -866,5 +866,7 @@ const ChatPage = () => {
 }
 
 export default ChatPage;
+
+    
 
     

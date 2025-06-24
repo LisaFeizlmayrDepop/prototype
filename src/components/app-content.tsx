@@ -62,7 +62,7 @@ export default function AppContent() {
 
   return (
     <div className="bg-muted flex justify-center items-center min-h-screen">
-      <div className="w-full max-w-[380px] h-[800px] max-h-[800px] bg-background shadow-2xl rounded-2xl overflow-hidden flex flex-col relative">
+      <div className="w-full max-w-sm h-[844px] max-h-[844px] bg-background shadow-2xl rounded-3xl overflow-hidden flex flex-col relative">
         <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
           {renderContent()}
         </div>

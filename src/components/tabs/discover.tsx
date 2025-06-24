@@ -29,7 +29,7 @@ export default function DiscoverTab() {
       <main className="pb-4">
         <div className="p-4">
           <Image
-            src="https://contentful.depop.com/itoh30v6uh9a/1URG1Lngos3HvEfGDfsMJj/a80820615eb14619ed59a2f43ff13447/Web_Banner_1223x335-1.jpg?fm=webp&w=1400"
+            src="https://contentful.depop.com/itoh30v6uh9a/1URG1Lngos3HvEfGDfsMJj/a80820615eb14619ed59a2f43ff13447/Web_Banner_1223x335-1.jpg"
             alt="Depop banner"
             data-ai-hint="depop banner"
             width={1223}

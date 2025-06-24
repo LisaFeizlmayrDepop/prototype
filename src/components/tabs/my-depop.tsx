@@ -341,7 +341,7 @@ export default function MyDepopTab() {
         <Section title="Your stats" actionText="View all" actionHref="#">
           <div className="px-4">
             <Image
-              src="https://placehold.co/800x400.png"
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop"
               alt="Sales chart"
               data-ai-hint="line graph"
               width={800}

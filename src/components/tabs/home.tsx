@@ -47,20 +47,20 @@ const suggestedItems = [
   },
   {
     id: 6,
-    src: "https://images.unsplash.com/photo-1619603364937-8d7af41ef206?w=500&h=500&fit=crop",
+    src: "https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=500&h=500&fit=crop",
     hint: "beige coat",
     price: '$120',
     size: 'M',
   },
   {
     id: 7,
-    src: 'https://images.unsplash.com/photo-1523779105320-d1cd346ff52b?w=500&h=500&fit=crop',
+    src: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=500&h=500&fit=crop',
     hint: 'handbag',
     price: '$150',
   },
   {
     id: 8,
-    src: 'https://images.unsplash.com/photo-1575428652377-a2d80e2277fc?w=500&h=500&fit=crop',
+    src: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=500&h=500&fit=crop',
     hint: 'hat',
     price: '$30',
   },

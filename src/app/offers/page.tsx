@@ -57,7 +57,7 @@ const offersData: Offer[] = [
       avatarHint: 'woman smiling'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaG9lc3xlbnwwfHx8fDE3NTA2OTgwMzJ8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop',
       imageHint: 'red sneaker',
       description: 'Red Sneakers'
     },

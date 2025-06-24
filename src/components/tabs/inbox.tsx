@@ -49,7 +49,7 @@ const messages: Message[] = [
         price: '$38.00',
         time: '2m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=100&h=100&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
     {
@@ -82,7 +82,7 @@ const messages: Message[] = [
         price: '$35.00',
         time: '12m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=100&h=100&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
     {
@@ -93,8 +93,8 @@ const messages: Message[] = [
         price: '$20.00',
         time: '15m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=100&h=100&fit=crop',
-        itemImageHint: 'shirt'
+        itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop',
+        itemImageHint: 'white dress'
     },
     {
         id: 107,
@@ -126,7 +126,7 @@ const messages: Message[] = [
         price: '$950.00',
         time: '25m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaG9lc3xlbnwwfHx8fDE3NTA2OTgwMzJ8MA&ixlib=rb-4.1.0&q=80&w=1080',
+        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop',
         itemImageHint: 'red sneaker'
     },
     {
@@ -137,7 +137,7 @@ const messages: Message[] = [
         price: '$920.00',
         time: '30m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=100&h=100&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
     {
@@ -318,7 +318,7 @@ const messages: Message[] = [
         price: '$820.00',
         time: '15m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaG9lc3xlbnwwfHx8fDE3NTA2OTgwMzJ8MA&ixlib=rb-4.1.0&q=80&w=1080',
+        itemImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop',
         itemImageHint: 'red sneaker',
     },
     {
@@ -475,7 +475,7 @@ const messages: Message[] = [
         text: 'Hey! What\'s the waist measurement on those jeans?',
         time: '3h ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=64&h=64&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop',
         itemImageHint: 'denim jeans'
     },
     {
@@ -485,8 +485,8 @@ const messages: Message[] = [
         text: 'You: Hi! Is this dress still available?',
         time: '4h ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=100&h=100&fit=crop',
-        itemImageHint: 'shirt'
+        itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop',
+        itemImageHint: 'white dress'
     },
     {
         id: 10,
@@ -507,7 +507,7 @@ const messages: Message[] = [
         price: '£15',
         time: '2d ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjbG90aGluZ3xlbnwwfHx8fDE3NTA3MDk2MDl8MA&ixlib=rb-4.1.0&q=80&w=1080',
+        itemImage: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=64&h=64&fit=crop',
         itemImageHint: 'striped shirt'
     },
     {
@@ -580,8 +580,8 @@ const messages: Message[] = [
         text: 'Could you post a picture of the back?',
         time: '6d ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1556306535-0f09a537f0a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYXR8ZW58MHx8fHwxNzUwNzA5MTgxfDA&ixlib=rb-4.1.0&q=80&w=1080',
-        itemImageHint: 'hat'
+        itemImage: 'https://images.unsplash.com/photo-1560256849-389b2a57567b?w=64&h=64&fit=crop',
+        itemImageHint: 'bomber jacket'
     },
     {
         id: 43,

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -18,7 +19,8 @@ import {
   ReceiptText,
   Settings,
   Wallet,
-  X
+  X,
+  ChevronRight
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -396,3 +398,5 @@ export default function MyDepopTab() {
     </div>
   );
 }
+
+    

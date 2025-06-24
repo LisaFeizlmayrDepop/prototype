@@ -147,7 +147,7 @@ export default function ShippingRoute() {
         <div className="bg-muted flex justify-center items-center min-h-screen">
             <div className="w-full max-w-sm h-[844px] max-h-[844px] bg-background shadow-2xl rounded-3xl overflow-hidden flex flex-col relative">
                 <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
-                    <ShippingPageContent onBack={() => router.push('/?tab=profile')} />
+                    <ShippingPageContent onBack={() => router.back()} />
                 </div>
                 <BottomNav activeTab="profile" setActiveTab={handleTabChange} />
                 <FloatingActionButtons />

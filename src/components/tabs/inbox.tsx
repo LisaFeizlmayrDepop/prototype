@@ -507,7 +507,7 @@ const messages: Message[] = [
         price: '£15',
         time: '2d ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=64&h=64&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjbG90aGluZ3xlbnwwfHx8fDE3NTA3MDk2MDl8MA&ixlib=rb-4.1.0&q=80&w=1080',
         itemImageHint: 'striped shirt'
     },
     {

@@ -93,8 +93,8 @@ const messages: Message[] = [
         price: '$20.00',
         time: '15m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop',
-        itemImageHint: 'white dress'
+        itemImage: 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=100&h=100&fit=crop',
+        itemImageHint: 'shirt'
     },
     {
         id: 107,
@@ -428,7 +428,7 @@ const messages: Message[] = [
         text: 'Is this still available?',
         time: '5h ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=64&h=64&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop',
         itemImageHint: 'leather jacket'
     },
     {
@@ -485,8 +485,8 @@ const messages: Message[] = [
         text: 'You: Hi! Is this dress still available?',
         time: '4h ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop',
-        itemImageHint: 'white dress'
+        itemImage: 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=100&h=100&fit=crop',
+        itemImageHint: 'shirt'
     },
     {
         id: 10,

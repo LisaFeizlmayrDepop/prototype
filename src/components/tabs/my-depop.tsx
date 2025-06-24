@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -17,6 +16,7 @@ import {
   LifeBuoy,
   Percent,
   ReceiptText,
+  Settings,
   Wallet,
   X
 } from 'lucide-react';
@@ -75,7 +75,7 @@ export default function MyDepopTab() {
         {
             id: 2,
             respondBy: 'Respond in 1 day 4 hrs',
-            item: { name: 'Vintage Jeans', reason: 'Not received', image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop', imageHint: 'denim jeans' },
+            item: { name: 'Vintage Jeans', reason: 'Not received', image: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=64&h=64&fit=crop', imageHint: 'denim jeans' },
         },
         {
             id: 3,
@@ -98,21 +98,21 @@ export default function MyDepopTab() {
       {
         id: 13,
         user: { name: '5evak' },
-        item: { description: 'Vintage T-Shirt', image: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=64&h=64&fit=crop', imageHint: 'plain t-shirt' },
+        item: { description: 'Vintage T-Shirt', image: 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=64&h=64&fit=crop', imageHint: 'plain t-shirt' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 21 hours'
       },
       {
         id: 14,
         user: { name: 'payne_ella136' },
-        item: { description: 'Beige Trench Coat', image: 'https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=64&h=64&fit=crop', imageHint: 'beige coat' },
+        item: { description: 'Red Sneakers', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop', imageHint: 'red sneaker' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 21 hours'
       },
       {
         id: 15,
         user: { name: 'usretro' },
-        item: { description: 'Vintage Denim Jeans', image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop', imageHint: 'denim jeans' },
+        item: { description: 'Vintage Denim Jeans', image: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=64&h=64&fit=crop', imageHint: 'denim jeans' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 14 hours'
       },
@@ -163,23 +163,28 @@ export default function MyDepopTab() {
     const likes = [
         { src: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=100&h=100&fit=crop", hint: "cream top" },
         { src: "https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=100&h=100&fit=crop", hint: "colorful sneakers" },
-        { src: "https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop", hint: "denim jeans" },
+        { src: "https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=100&h=100&fit=crop", hint: "denim jeans" },
         { src: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop", hint: "plain t-shirt" },
     ];
     const boards = [
         { src: "https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop", hint: "leather jacket" },
-        { src: "https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop", hint: "white dress" },
-        { src: "https://images.unsplash.com/photo-1591047139829-d916bb69a6c3?w=100&h=100&fit=crop", hint: "beige coat" },
+        { src: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=100&h=100&fit=crop", hint: "white dress" },
+        { src: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop", hint: "red sneaker" },
         { src: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&h=100&fit=crop", hint: "patterned t-shirt" },
     ];
   
   return (
     <div className="animate-fade-in bg-background pb-24">
-       <header className="p-4 flex justify-between items-center">
+       <header className="px-4 flex justify-between items-center h-[45px] bg-white">
         <h1 className="text-2xl font-bold font-headline">My Depop</h1>
+        <Button variant="ghost" size="icon" className="h-9 w-9" asChild>
+            <Link href="/settings">
+                <Settings className="w-6 h-6" />
+            </Link>
+        </Button>
       </header>
 
-      <div className="px-4 pb-6 space-y-4">
+      <div className="px-4 pt-4 pb-6 space-y-4">
         <div className="flex items-center space-x-4">
           <Avatar className="h-16 w-16">
             <AvatarImage src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=64&h=64&fit=crop" data-ai-hint="profile avatar" alt="ayla_vintage" />
@@ -340,14 +345,22 @@ export default function MyDepopTab() {
 
         <Section title="Your stats" actionText="View all" actionHref="#">
           <div className="px-4">
-            <Image
-              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop"
-              alt="Sales chart"
-              data-ai-hint="line graph"
-              width={800}
-              height={400}
-              className="w-full h-auto rounded-lg"
-            />
+            <Card className="overflow-hidden shadow-sm border rounded-lg">
+                <CardContent className="p-3 flex items-center justify-between cursor-pointer hover:bg-accent">
+                    <div className="flex items-center gap-4">
+                        <div>
+                            <p className="font-bold text-base">$348 <span className="text-sm font-normal text-muted-foreground">earned</span></p>
+                            <p className="text-xs text-muted-foreground">Last 30 days</p>
+                        </div>
+                        <div className="w-px h-10 bg-border"></div>
+                        <div>
+                            <p className="font-bold text-base">$36.6k <span className="text-sm font-normal text-muted-foreground">potential revenue</span></p>
+                            <p className="text-xs text-muted-foreground">From 1527 active listings</p>
+                        </div>
+                    </div>
+                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                </CardContent>
+            </Card>
           </div>
         </Section>
 

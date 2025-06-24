@@ -14,10 +14,10 @@ import FloatingActionButtons from '@/components/floating-action-buttons';
 const listings = [
     { id: 1, src: "https://images.unsplash.com/photo-1619485188830-449776999a94?w=500&h=500&fit=crop", hint: "orange bandana", views: 141 },
     { id: 2, src: "https://images.unsplash.com/photo-1594252159518-84233810c3b5?w=500&h=500&fit=crop", hint: "baseball bandana", views: 389 },
-    { id: 3, src: "https://images.unsplash.com/photo-1593726852409-3c8734252b48?w=500&h=500&fit=crop", hint: "yellow t-shirt", views: 331 },
-    { id: 4, src: "https://images.unsplash.com/photo-1622470438338-e69c5365e63b?w=500&h=500&fit=crop", hint: "blue t-shirt", views: 658 },
-    { id: 5, src: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&h=500&fit=crop", hint: "red t-shirt", views: 606 },
-    { id: 6, src: "https://images.unsplash.com/photo-1554970258-236582313674?w=500&h=500&fit=crop", hint: "nature t-shirt", views: 452 },
+    { id: 3, src: "https://images.unsplash.com/photo-1622470438338-e69c5365e63b?w=500&h=500&fit=crop", hint: "blue t-shirt", views: 331 },
+    { id: 4, src: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&h=500&fit=crop", hint: "graphic t-shirt", views: 658 },
+    { id: 5, src: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&h=500&fit=crop", hint: "t-shirt hanger", views: 606 },
+    { id: 6, src: "https://images.unsplash.com/photo-1554967533-b1567a978a48?w=500&h=500&fit=crop", hint: "nature t-shirt", views: 452 },
     { id: 7, src: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop", hint: "white t-shirt", views: 720 },
     { id: 8, src: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&h=500&fit=crop", hint: "black hoodie", views: 510 },
 ];
@@ -141,3 +141,5 @@ export default function ShopRoute() {
         </div>
     );
 }
+
+    

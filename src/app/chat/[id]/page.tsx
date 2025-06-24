@@ -27,7 +27,7 @@ const chats = {
         userAvatarHint: 'man avatar',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop',
             imageHint: 'patterned t-shirt',
             name: 'Branded T-shirt',
             status: 'Order in transit',
@@ -69,7 +69,7 @@ const chats = {
         userAvatarHint: 'woman smiling',
         sold: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1598554747476-8f42a715aaa4?w=100&h=100&fit=crop',
+            image: 'https://images.unsplash.com/photo-1520012802991-758b68c2d28b?w=500&h=500&fit=crop',
             imageHint: 'black coat',
             name: 'This is an item description',
             description: 'UK M - £60',
@@ -102,7 +102,7 @@ const chats = {
         userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop',
         userAvatarHint: 'man profile',
         item: {
-            image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
+            image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop',
             imageHint: 'denim jeans',
             name: 'This is an item description',
             description: 'UK L - £40',
@@ -119,7 +119,7 @@ const chats = {
         userAvatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop',
         userAvatarHint: 'woman model',
         item: {
-            image: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=100&h=100&fit=crop',
+            image: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=500&h=500&fit=crop',
             imageHint: 'white dress',
             name: 'White Summer Dress',
             description: 'UK S - £25',
@@ -135,7 +135,7 @@ const chats = {
         userAvatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop',
         userAvatarHint: 'woman posing',
         item: {
-            image: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop',
+            image: 'https://images.unsplash.com/photo-1520012802991-758b68c2d28b?w=500&h=500&fit=crop',
             imageHint: 'leather jacket',
             name: 'Vintage Leather Jacket',
             description: 'UK M - £80',
@@ -151,7 +151,7 @@ const chats = {
         userAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop',
         userAvatarHint: 'woman portrait',
         item: {
-            image: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop',
+            image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop',
             imageHint: 'plain t-shirt',
             name: 'Plain T-shirt',
             description: 'UK S - £10',
@@ -167,7 +167,7 @@ const chats = {
         userAvatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=40&h=40&fit=crop',
         userAvatarHint: 'woman looking away',
         item: {
-            image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop',
+            image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=500&fit=crop',
             imageHint: 'blue jeans',
             name: 'Blue Denim Jeans',
             description: 'UK 10 - £30',
@@ -184,7 +184,7 @@ const chats = {
         userAvatarHint: 'woman glasses',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&h=500&fit=crop',
             imageHint: 'streetwear outfit',
             name: 'Streetwear Outfit',
             status: 'Order delivered',
@@ -217,7 +217,7 @@ const chats = {
         userAvatarHint: 'man portrait',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop',
             imageHint: 'red sneaker',
             name: 'Red Sneakers',
             status: 'Awaiting shipment',
@@ -249,7 +249,7 @@ const chats = {
         userAvatarHint: 'woman smiling',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=500&h=500&fit=crop',
             imageHint: 'striped shirt',
             name: 'Striped Shirt',
             status: 'Order in transit',
@@ -286,7 +286,7 @@ const chats = {
         userAvatarHint: 'man beanie',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=500&h=500&fit=crop',
             imageHint: 'handbag',
             name: 'Designer Handbag',
             status: 'Order delivered',
@@ -318,7 +318,7 @@ const chats = {
         offerReceived: true,
         sold: false,
         item: {
-            image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=100&h=100&fit=crop',
+            image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop',
             imageHint: 'white t-shirt',
             name: 'Vintage T-Shirt',
             description: 'Original Price: $1,000.00',
@@ -336,7 +336,7 @@ const chats = {
         offerReceived: true,
         sold: false,
         item: {
-            image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop',
+            image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop',
             imageHint: 'red sneaker',
             name: 'Red Sneakers',
             description: 'Original Price: $1,000.00',
@@ -354,7 +354,7 @@ const chats = {
         offerReceived: true,
         sold: false,
         item: {
-            image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop',
+            image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=500&fit=crop',
             imageHint: 'blue jeans',
             name: 'Vintage Denim Jeans',
             description: 'Original Price: $1,000.00',
@@ -372,7 +372,7 @@ const chats = {
         offerReceived: true,
         sold: false,
         item: {
-            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&h=100&fit=crop',
+            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop',
             imageHint: 'patterned t-shirt',
             name: 'Patterned T-Shirt',
             description: 'Original Price: $70.00',
@@ -390,7 +390,7 @@ const chats = {
         offerReceived: true,
         sold: false,
         item: {
-            image: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=100&h=100&fit=crop',
+            image: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=500&h=500&fit=crop',
             imageHint: 'brown jacket',
             name: 'Brown Jacket',
             description: 'Original Price: $120.00',
@@ -407,7 +407,7 @@ const chats = {
         userAvatarHint: 'man smiling',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a4a2?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a4a2?w=500&h=500&fit=crop',
             imageHint: 'graphic t-shirt',
             name: 'Graphic T-shirt',
             status: 'Awaiting shipment',
@@ -440,7 +440,7 @@ const chats = {
         userAvatarHint: 'woman model',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&h=500&fit=crop',
             imageHint: 'colorful sneakers',
             name: 'Colorful Sneakers',
             status: 'Awaiting shipment',
@@ -471,7 +471,7 @@ const chats = {
         userAvatarHint: 'woman smiling',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1596755094514-7e842b8e9d29?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1596755094514-7e842b8e9d29?w=500&h=500&fit=crop',
             imageHint: 'denim shorts',
             name: 'Denim Shorts',
             status: 'Order delivered',
@@ -514,7 +514,7 @@ const chats = {
         userAvatarHint: 'woman portrait',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=500&h=500&fit=crop',
             imageHint: 'leather handbag',
             name: 'Leather Handbag',
             status: 'Order in transit',
@@ -551,7 +551,7 @@ const chats = {
         userAvatarHint: 'man smiling',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&h=500&fit=crop',
             imageHint: 'grey tracksuit',
             name: 'Grey Tracksuit',
             status: 'Awaiting shipment',
@@ -684,7 +684,7 @@ const ChatPage = () => {
                     {chatData.sold || (chatData as any).purchased ? (
                         <div className="h-9 w-9" />
                     ) : (
-                        <Button variant="ghost" size="icon" className="h-9 w-9">
+                        <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.back()}>
                             <MoreHorizontal className="w-6 h-6" />
                         </Button>
                     )}
@@ -866,3 +866,5 @@ const ChatPage = () => {
 }
 
 export default ChatPage;
+
+    

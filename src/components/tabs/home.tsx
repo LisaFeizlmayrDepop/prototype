@@ -27,7 +27,7 @@ const suggestedItems = [
   },
   {
     id: 3,
-    src: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&h=500&fit=crop',
+    src: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=500&fit=crop',
     hint: 'blue jeans',
     price: '$40',
   },
@@ -54,7 +54,7 @@ const suggestedItems = [
   },
   {
     id: 7,
-    src: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=500&h=500&fit=crop',
+    src: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=500&h=500&fit=crop',
     hint: 'handbag',
     price: '$150',
   },
@@ -87,7 +87,7 @@ const suggestedItems = [
   },
   {
     id: 12,
-    src: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=500&h=500&fit=crop',
+    src: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&h=500&fit=crop',
     hint: 'colorful sneakers',
     size: '11',
     price: '$110',
@@ -209,3 +209,5 @@ export default function HomeTab() {
     </div>
   );
 }
+
+    

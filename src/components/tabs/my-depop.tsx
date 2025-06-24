@@ -72,27 +72,27 @@ export default function MyDepopTab() {
         {
             id: 1,
             respondBy: 'Respond in 8 hrs 32 min',
-            item: { name: 'Branded T-shirt', reason: 'Item not as described', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop', imageHint: 'patterned t-shirt' },
+            item: { name: 'Branded T-shirt', reason: 'Item not as described', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop', imageHint: 'patterned t-shirt' },
         },
         {
             id: 2,
             respondBy: 'Respond in 1 day 4 hrs',
-            item: { name: 'Vintage Jeans', reason: 'Not received', image: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=64&h=64&fit=crop', imageHint: 'denim jeans' },
+            item: { name: 'Vintage Jeans', reason: 'Not received', image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop', imageHint: 'denim jeans' },
         },
         {
             id: 3,
             respondBy: 'Respond in 2 days',
-            item: { name: 'Nike Sneakers', reason: 'Item not as described', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop', imageHint: 'red sneaker' },
+            item: { name: 'Nike Sneakers', reason: 'Item not as described', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop', imageHint: 'red sneaker' },
         },
         {
             id: 4,
             respondBy: 'Respond in 3 days',
-            item: { name: 'Summer Dress', reason: 'Damaged in transit', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=64&h=64&fit=crop', imageHint: 'summer dress' },
+            item: { name: 'Summer Dress', reason: 'Damaged in transit', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=500&fit=crop', imageHint: 'summer dress' },
         },
         {
             id: 5,
             respondBy: 'Respond in 4 days',
-            item: { name: 'Leather Boots', reason: 'Not received', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=64&h=64&fit=crop', imageHint: 'leather boots' },
+            item: { name: 'Leather Boots', reason: 'Not received', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=500&fit=crop', imageHint: 'leather boots' },
         },
     ];
 
@@ -100,35 +100,35 @@ export default function MyDepopTab() {
       {
         id: 13,
         user: { name: '5evak' },
-        item: { description: 'Vintage T-Shirt', image: 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=64&h=64&fit=crop', imageHint: 'plain t-shirt' },
+        item: { description: 'Vintage T-Shirt', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop', imageHint: 'plain t-shirt' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 21 hours'
       },
       {
         id: 14,
         user: { name: 'payne_ella136' },
-        item: { description: 'Red Sneakers', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop', imageHint: 'red sneaker' },
+        item: { description: 'Red Sneakers', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop', imageHint: 'red sneaker' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 21 hours'
       },
       {
         id: 15,
         user: { name: 'usretro' },
-        item: { description: 'Vintage Denim Jeans', image: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=64&h=64&fit=crop', imageHint: 'denim jeans' },
+        item: { description: 'Vintage Denim Jeans', image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop', imageHint: 'denim jeans' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 14 hours'
       },
       {
         id: 16,
         user: { name: 'thriftgod' },
-        item: { description: 'Patterned T-Shirt', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop', imageHint: 'patterned t-shirt' },
+        item: { description: 'Patterned T-Shirt', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop', imageHint: 'patterned t-shirt' },
         offerPrice: '$55.00',
         expiresIn: 'Expires in 10 hours'
       },
       {
         id: 17,
         user: { name: 'stylequeen' },
-        item: { description: 'Brown Jacket', image: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=64&h=64&fit=crop', imageHint: 'brown jacket' },
+        item: { description: 'Brown Jacket', image: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=500&h=500&fit=crop', imageHint: 'brown jacket' },
         offerPrice: '$95.00',
         expiresIn: 'Expires in 18 hours'
       },
@@ -138,41 +138,41 @@ export default function MyDepopTab() {
         {
             id: 1,
             shipBy: 'Ship in 3 days',
-            item: { name: 'Branded T-shirt', details: '$10 • L', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop', imageHint: 'patterned t-shirt' },
+            item: { name: 'Branded T-shirt', details: '$10 • L', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop', imageHint: 'patterned t-shirt' },
         },
         {
             id: 2,
             shipBy: 'Ship in 1 day',
-            item: { name: 'Nike Sneakers', details: '$85 • 9.5', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop', imageHint: 'red sneaker' },
+            item: { name: 'Nike Sneakers', details: '$85 • 9.5', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop', imageHint: 'red sneaker' },
         },
         {
             id: 3,
             shipBy: 'Ship in 2 days',
-            item: { name: 'Vintage Denim Jacket', details: '$45 • M', image: 'https://images.unsplash.com/photo-1584735174965-48c48d7edfde?w=64&h=64&fit=crop', imageHint: 'denim jacket' },
+            item: { name: 'Vintage Denim Jacket', details: '$45 • M', image: 'https://images.unsplash.com/photo-1584735174965-48c48d7edfde?w=500&h=500&fit=crop', imageHint: 'denim jacket' },
         },
         {
             id: 4,
             shipBy: 'Ship in 4 days',
-            item: { name: 'Summer Dress', details: '$30 • S', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=64&h=64&fit=crop', imageHint: 'summer dress' },
+            item: { name: 'Summer Dress', details: '$30 • S', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=500&fit=crop', imageHint: 'summer dress' },
         },
          {
             id: 5,
             shipBy: 'Ship in 1 day',
-            item: { name: 'Leather Boots', details: '$120 • 8', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=64&h=64&fit=crop', imageHint: 'leather boots' },
+            item: { name: 'Leather Boots', details: '$120 • 8', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=500&fit=crop', imageHint: 'leather boots' },
         },
     ];
 
     const likes = [
-        { src: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=100&h=100&fit=crop", hint: "cream top" },
-        { src: "https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=100&h=100&fit=crop", hint: "colorful sneakers" },
-        { src: "https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=100&h=100&fit=crop", hint: "denim jeans" },
-        { src: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop", hint: "plain t-shirt" },
+        { src: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&h=500&fit=crop", hint: "cream top" },
+        { src: "https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=500&h=500&fit=crop", hint: "colorful sneakers" },
+        { src: "https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop", hint: "denim jeans" },
+        { src: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&h=500&fit=crop", hint: "plain t-shirt" },
     ];
     const boards = [
-        { src: "https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=100&h=100&fit=crop", hint: "leather jacket" },
-        { src: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=100&h=100&fit=crop", hint: "white dress" },
-        { src: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop", hint: "red sneaker" },
-        { src: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&h=100&fit=crop", hint: "patterned t-shirt" },
+        { src: "https://images.unsplash.com/photo-1520012802991-758b68c2d28b?w=500&h=500&fit=crop", hint: "leather jacket" },
+        { src: "https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=500&h=500&fit=crop", hint: "white dress" },
+        { src: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop", hint: "red sneaker" },
+        { src: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop", hint: "patterned t-shirt" },
     ];
   
   return (
@@ -398,5 +398,7 @@ export default function MyDepopTab() {
     </div>
   );
 }
+
+    
 
     

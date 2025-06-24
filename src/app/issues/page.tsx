@@ -32,7 +32,7 @@ const issueData: IssueItem[] = [
         item: { 
             name: 'Branded T-shirt', 
             reason: 'Item not as described',
-            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop',
             imageHint: 'patterned t-shirt'
         },
     },
@@ -42,7 +42,7 @@ const issueData: IssueItem[] = [
         item: { 
             name: 'Vintage Jeans', 
             reason: 'Not received',
-            image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop',
             imageHint: 'denim jeans'
         },
     },
@@ -52,7 +52,7 @@ const issueData: IssueItem[] = [
         item: { 
             name: 'Nike Sneakers', 
             reason: 'Item not as described',
-            image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop',
             imageHint: 'red sneaker'
         },
     },
@@ -62,7 +62,7 @@ const issueData: IssueItem[] = [
         item: { 
             name: 'Summer Dress', 
             reason: 'Damaged in transit',
-            image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=500&fit=crop',
             imageHint: 'summer dress'
         },
     },
@@ -72,7 +72,7 @@ const issueData: IssueItem[] = [
         item: { 
             name: 'Leather Boots', 
             reason: 'Not received',
-            image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=64&h=64&fit=crop',
+            image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=500&fit=crop',
             imageHint: 'leather boots'
         },
     },
@@ -155,3 +155,5 @@ export default function IssuesRoute() {
         </div>
     );
 }
+
+    

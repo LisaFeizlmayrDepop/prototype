@@ -24,19 +24,19 @@ interface SoldItem {
 }
 
 const soldData: SoldItem[] = [
-    { id: 1, name: 'Branded T-shirt', dateSold: '20 Jun 2024', price: '$10.00', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=64&h=64&fit=crop', imageHint: 'patterned t-shirt' },
-    { id: 2, name: 'Vintage Jeans', dateSold: '19 Jun 2024', price: '$25.00', image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop', imageHint: 'denim jeans' },
-    { id: 3, name: 'Nike Sneakers', dateSold: '17 Jun 2024', price: '$85.00', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=64&h=64&fit=crop', imageHint: 'red sneaker' },
-    { id: 4, name: 'Graphic Hoodie', dateSold: '15 Jun 2024', price: '$40.00', image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=64&h=64&fit=crop', imageHint: 'black hoodie' },
-    { id: 5, name: 'Leather Jacket', dateSold: '12 Jun 2024', price: '$150.00', image: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=64&h=64&fit=crop', imageHint: 'leather jacket' },
+    { id: 1, name: 'Branded T-shirt', dateSold: '20 Jun 2024', price: '$10.00', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop', imageHint: 'patterned t-shirt' },
+    { id: 2, name: 'Vintage Jeans', dateSold: '19 Jun 2024', price: '$25.00', image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop', imageHint: 'denim jeans' },
+    { id: 3, name: 'Nike Sneakers', dateSold: '17 Jun 2024', price: '$85.00', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop', imageHint: 'red sneaker' },
+    { id: 4, name: 'Graphic Hoodie', dateSold: '15 Jun 2024', price: '$40.00', image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&h=500&fit=crop', imageHint: 'black hoodie' },
+    { id: 5, name: 'Leather Jacket', dateSold: '12 Jun 2024', price: '$150.00', image: 'https://images.unsplash.com/photo-1520012802991-758b68c2d28b?w=500&h=500&fit=crop', imageHint: 'leather jacket' },
 ];
 
 const staticSoldData: SoldItem[] = [
-    { id: 6, name: 'Summer Dress', dateSold: '10 May 2024', price: '$35.00', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=64&h=64&fit=crop', imageHint: 'summer dress' },
-    { id: 7, name: 'Fedora Hat', dateSold: '08 May 2024', price: '$18.00', image: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=64&h=64&fit=crop', imageHint: 'fedora hat' },
-    { id: 8, name: 'Denim Shorts', dateSold: '05 May 2024', price: '$22.00', image: 'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=64&h=64&fit=crop', imageHint: 'denim shorts' },
-    { id: 9, name: 'Flowy Blouse', dateSold: '02 May 2024', price: '$30.00', image: 'https://images.unsplash.com/photo-1594904351111-a072f877249a?w=64&h=64&fit=crop', imageHint: 'flowy blouse' },
-    { id: 10, name: 'Ankle Boots', dateSold: '01 May 2024', price: '$60.00', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=64&h=64&fit=crop', imageHint: 'ankle boots' },
+    { id: 6, name: 'Summer Dress', dateSold: '10 May 2024', price: '$35.00', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=500&fit=crop', imageHint: 'summer dress' },
+    { id: 7, name: 'Fedora Hat', dateSold: '08 May 2024', price: '$18.00', image: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=500&h=500&fit=crop', imageHint: 'fedora hat' },
+    { id: 8, name: 'Denim Shorts', dateSold: '05 May 2024', price: '$22.00', image: 'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=500&h=500&fit=crop', imageHint: 'denim shorts' },
+    { id: 9, name: 'Flowy Blouse', dateSold: '02 May 2024', price: '$30.00', image: 'https://images.unsplash.com/photo-1594904351111-a072f877249a?w=500&h=500&fit=crop', imageHint: 'flowy blouse' },
+    { id: 10, name: 'Ankle Boots', dateSold: '01 May 2024', price: '$60.00', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=500&fit=crop', imageHint: 'ankle boots' },
 ];
 
 
@@ -114,3 +114,5 @@ export default function SoldRoute() {
         </div>
     );
 }
+
+    

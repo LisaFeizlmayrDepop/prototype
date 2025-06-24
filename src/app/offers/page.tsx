@@ -41,7 +41,7 @@ const offersData: Offer[] = [
       avatarHint: 'man profile picture'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=100&h=100&fit=crop',
+      image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop',
       imageHint: 'white t-shirt',
       description: 'Vintage T-Shirt'
     },
@@ -57,7 +57,7 @@ const offersData: Offer[] = [
       avatarHint: 'woman smiling'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop',
+      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop',
       imageHint: 'red sneaker',
       description: 'Red Sneakers'
     },
@@ -73,7 +73,7 @@ const offersData: Offer[] = [
       avatarHint: 'woman portrait'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop',
+      image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=500&fit=crop',
       imageHint: 'blue jeans',
       description: 'Vintage Denim Jeans'
     },
@@ -89,7 +89,7 @@ const offersData: Offer[] = [
       avatarHint: 'dog wearing glasses'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=80&h=80&fit=crop',
+      image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop',
       imageHint: 'patterned t-shirt',
       description: 'Patterned T-Shirt'
     },
@@ -105,7 +105,7 @@ const offersData: Offer[] = [
       avatarHint: 'woman fashion model'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=80&h=80&fit=crop',
+      image: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=500&h=500&fit=crop',
       imageHint: 'brown jacket',
       description: 'Brown Jacket'
     },
@@ -246,4 +246,6 @@ export default function OffersRoute() {
         </div>
     );
 }
+    
+
     

@@ -29,9 +29,9 @@ export default function DiscoverTab() {
       <main className="pb-4">
         <div className="p-4">
           <Image
-            src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=600&h=400&fit=crop"
-            alt="Clothing rack"
-            data-ai-hint="clothing rack"
+            src="https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=600&h=400&fit=crop"
+            alt="Clothing on display"
+            data-ai-hint="clothing display"
             width={600}
             height={400}
             className="w-full h-auto rounded-lg"
@@ -56,9 +56,9 @@ export default function DiscoverTab() {
         <div className="p-4 space-y-4">
           <div className="relative aspect-video w-full rounded-lg overflow-hidden group cursor-pointer">
             <Image
-              src="https://images.unsplash.com/photo-1624281043172-16ff234c2a14"
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&h=400&fit=crop"
               alt="Summer styles"
-              data-ai-hint="woman summer"
+              data-ai-hint="woman fashion"
               fill
               className="object-cover"
             />
@@ -68,3 +68,5 @@ export default function DiscoverTab() {
     </div>
   );
 }
+
+    

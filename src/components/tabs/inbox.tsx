@@ -49,7 +49,7 @@ const messages: Message[] = [
         price: '$38.00',
         time: '2m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
     {
@@ -82,7 +82,7 @@ const messages: Message[] = [
         price: '$35.00',
         time: '12m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
     {
@@ -99,7 +99,7 @@ const messages: Message[] = [
     {
         id: 107,
         type: 'seller_offer',
-        user: { name: 'vintage_finds', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=50&h=50&fit=crop', avatarHint: 'woman posing' },
+        user: { name: 'vintage_finds', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop', avatarHint: 'woman posing' },
         text: 'You received an offer',
         price: '$70.00',
         time: '20m ago',
@@ -137,7 +137,7 @@ const messages: Message[] = [
         price: '$920.00',
         time: '30m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans'
     },
     {
@@ -250,7 +250,7 @@ const messages: Message[] = [
     {
         id: 28,
         type: 'bought',
-        user: { name: 'urbanthreads', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'urbanthreads', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
         text: 'You bought this item for $65',
         price: '$65',
         time: '2m ago',
@@ -333,7 +333,7 @@ const messages: Message[] = [
         price: '$820.00',
         time: '25m ago',
         unread: true,
-        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=100&h=100&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=100&h=100&fit=crop',
         itemImageHint: 'denim jeans',
     },
     {
@@ -475,7 +475,7 @@ const messages: Message[] = [
         text: 'Hey! What\'s the waist measurement on those jeans?',
         time: '3h ago',
         unread: false,
-        itemImage: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=64&h=64&fit=crop',
+        itemImage: 'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=64&h=64&fit=crop',
         itemImageHint: 'denim jeans'
     },
     {

@@ -13,6 +13,7 @@ import FloatingActionButtons from '@/components/floating-action-buttons';
 import Image from 'next/image';
 
 type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile' | 'testing';
+type PurchaseItemStatus = 'Awaiting shipment' | 'In transit' | 'Delivered';
 
 interface PurchaseItem {
   id: number;
@@ -22,47 +23,71 @@ interface PurchaseItem {
   seller: string;
   image: string;
   imageHint: string;
+  status: PurchaseItemStatus;
 }
 
 const staticPurchaseData: PurchaseItem[] = [
-    { id: 3, name: 'Red Sneakers', datePurchased: '17 Jun 2024', price: '£42.00', seller: 'seller3', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop', imageHint: 'red sneaker' },
-    { id: 4, name: 'Striped Shirt', datePurchased: '15 Jun 2024', price: '£15.00', seller: 'seller4', image: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=500&h=500&fit=crop', imageHint: 'striped shirt' },
-    { id: 5, name: 'Designer Handbag', datePurchased: '12 Jun 2024', price: '£90.00', seller: 'seller5', image: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=500&h=500&fit=crop', imageHint: 'handbag' },
+    { id: 3, name: 'Red Sneakers', datePurchased: '17 Jun 2024', price: '£42.00', seller: 'seller3', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop', imageHint: 'red sneaker', status: 'Awaiting shipment' },
+    { id: 4, name: 'Striped Shirt', datePurchased: '15 Jun 2024', price: '£15.00', seller: 'seller4', image: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=500&h=500&fit=crop', imageHint: 'striped shirt', status: 'In transit' },
+    { id: 5, name: 'Designer Handbag', datePurchased: '12 Jun 2024', price: '£90.00', seller: 'seller5', image: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=500&h=500&fit=crop', imageHint: 'handbag', status: 'Delivered' },
 ];
 
 const simulatedPurchaseData: PurchaseItem[] = [
-    { id: 27, name: 'Graphic T-shirt', datePurchased: '21 Jun 2024', price: '$28.00', seller: 'retrorevival', image: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a4a2?w=500&h=500&fit=crop', imageHint: 'graphic t-shirt' },
-    { id: 28, name: 'Colorful Sneakers', datePurchased: '21 Jun 2024', price: '$65.00', seller: 'urbanthreads', image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&h=500&fit=crop', imageHint: 'colorful sneakers' },
-    { id: 29, name: 'Denim Shorts', datePurchased: '21 Jun 2024', price: '$45.00', seller: 'stylesource', image: 'https://images.unsplash.com/photo-1596755094514-7e842b8e9d29?w=500&h=500&fit=crop', imageHint: 'denim shorts' },
-    { id: 30, name: 'Leather Handbag', datePurchased: '21 Jun 2024', price: '$120.00', seller: 'chicfinds', image: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=500&h=500&fit=crop', imageHint: 'leather handbag' },
-    { id: 31, name: 'Grey Tracksuit', datePurchased: '21 Jun 2024', price: '$32.00', seller: 'nextup', image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&h=500&fit=crop', imageHint: 'grey tracksuit' },
+    { id: 27, name: 'Graphic T-shirt', datePurchased: '21 Jun 2024', price: '$28.00', seller: 'retrorevival', image: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a4a2?w=500&h=500&fit=crop', imageHint: 'graphic t-shirt', status: 'Awaiting shipment' },
+    { id: 28, name: 'Colorful Sneakers', datePurchased: '21 Jun 2024', price: '$65.00', seller: 'urbanthreads', image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&h=500&fit=crop', imageHint: 'colorful sneakers', status: 'Awaiting shipment' },
+    { id: 29, name: 'Denim Shorts', datePurchased: '21 Jun 2024', price: '$45.00', seller: 'stylesource', image: 'https://images.unsplash.com/photo-1596755094514-7e842b8e9d29?w=500&h=500&fit=crop', imageHint: 'denim shorts', status: 'Delivered' },
+    { id: 30, name: 'Leather Handbag', datePurchased: '21 Jun 2024', price: '$120.00', seller: 'chicfinds', image: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=500&h=500&fit=crop', imageHint: 'leather handbag', status: 'In transit' },
+    { id: 31, name: 'Grey Tracksuit', datePurchased: '21 Jun 2024', price: '$32.00', seller: 'nextup', image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&h=500&fit=crop', imageHint: 'grey tracksuit', status: 'Awaiting shipment' },
 ];
 
 
-const PurchaseItemRow = ({ item }: { item: PurchaseItem }) => (
-    <div className="flex items-center gap-4 py-4">
-        <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0 overflow-hidden">
-            <Image src={item.image} alt={item.name} data-ai-hint={item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
+const PurchaseItemRow = ({ item }: { item: PurchaseItem }) => {
+    const getStatusColor = (status: PurchaseItemStatus) => {
+        switch (status) {
+            case 'Delivered':
+                return 'text-green-600';
+            case 'In transit':
+                return 'text-blue-600';
+            case 'Awaiting shipment':
+                return 'text-orange-500';
+            default:
+                return 'text-muted-foreground';
+        }
+    };
+    return (
+        <div className="flex items-center gap-4 py-4">
+            <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0 overflow-hidden">
+                <Image src={item.image} alt={item.name} data-ai-hint={item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
+            </div>
+            <div className="flex-grow">
+                <p className="font-bold text-sm">{item.name}</p>
+                <p className="text-xs text-muted-foreground">Bought from {item.seller} on {item.datePurchased}</p>
+                <p className={`text-xs font-bold ${getStatusColor(item.status)}`}>{item.status}</p>
+            </div>
+            <p className="font-bold text-sm">{item.price}</p>
         </div>
-        <div className="flex-grow">
-            <p className="font-bold text-sm">{item.name}</p>
-            <p className="text-xs text-muted-foreground">Bought from {item.seller} on {item.datePurchased}</p>
-        </div>
-        <p className="font-bold text-sm">{item.price}</p>
-    </div>
-);
+    );
+};
 
 
 function PurchasesPageContent({ onBack }: { onBack: () => void }) {
     const { purchaseCount } = useSimulation();
     const [isMounted, setIsMounted] = React.useState(false);
+    const [activeFilter, setActiveFilter] = React.useState('All');
 
     React.useEffect(() => {
         setIsMounted(true);
     }, []);
 
     const simulatedItems = isMounted ? simulatedPurchaseData.slice(0, purchaseCount) : [];
-    const itemsToDisplay = [...simulatedItems, ...staticPurchaseData];
+    const allItems = [...simulatedItems, ...staticPurchaseData];
+
+    const filteredItems = allItems.filter(item => {
+        if (activeFilter === 'All') return true;
+        return item.status === activeFilter;
+    });
+    
+    const filters: (PurchaseItemStatus | 'All')[] = ['All', 'Awaiting shipment', 'In transit', 'Delivered'];
 
     return (
         <div className="animate-fade-in bg-background">
@@ -73,14 +98,36 @@ function PurchasesPageContent({ onBack }: { onBack: () => void }) {
                 <h1 className="text-lg font-bold">Purchases</h1>
             </header>
             
+            <div className="p-4 border-b">
+                <div className="flex gap-2 flex-wrap">
+                    {filters.map(filter => (
+                        <Button 
+                            key={filter} 
+                            variant={activeFilter === filter ? 'default' : 'outline'}
+                            size="sm"
+                            className="rounded-full"
+                            onClick={() => setActiveFilter(filter)}
+                        >
+                            {filter}
+                        </Button>
+                    ))}
+                </div>
+            </div>
+
             <main className="px-4">
                  <div>
-                    {itemsToDisplay.map((item, index) => (
-                        <React.Fragment key={item.id}>
-                           {index > 0 && <Separator />}
-                           <PurchaseItemRow item={item} />
-                        </React.Fragment>
-                    ))}
+                    {filteredItems.length > 0 ? (
+                        filteredItems.map((item, index) => (
+                            <React.Fragment key={item.id}>
+                               {index > 0 && <Separator />}
+                               <PurchaseItemRow item={item} />
+                            </React.Fragment>
+                        ))
+                    ) : (
+                         <div className="text-center p-8 text-muted-foreground">
+                            <p>No items found for this filter.</p>
+                        </div>
+                    )}
                 </div>
             </main>
         </div>
@@ -107,5 +154,3 @@ export default function PurchasesRoute() {
         </div>
     );
 }
-
-    

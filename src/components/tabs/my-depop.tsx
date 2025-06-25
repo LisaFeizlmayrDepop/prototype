@@ -21,7 +21,9 @@ import {
   Tag,
   X,
   ChevronRight,
-  Package
+  Package,
+  MapPin,
+  CheckCircle
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -249,23 +251,30 @@ export default function MyDepopTab() {
         </Button>
       </header>
 
-      <div className="px-4 pt-4 pb-6 space-y-4">
-        <div className="flex items-center space-x-4">
-          <Avatar className="h-16 w-16">
-            <AvatarImage src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=64&h=64&fit=crop" data-ai-hint="profile avatar" alt="ayla_vintage" />
-            <AvatarFallback>AV</AvatarFallback>
-          </Avatar>
-          <div>
-            <h1 className="text-xl font-bold">ayla_vintage</h1>
-            <p className="text-sm text-muted-foreground">200 active listings</p>
-            <div className="mt-1">
-                <span className="bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-full">Top seller</span>
+      <div className="px-4 pt-4 pb-6">
+        <div className="bg-secondary/30 dark:bg-card rounded-2xl p-6 flex flex-col items-center space-y-4">
+            <Avatar className="h-28 w-28">
+                <AvatarImage src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=112&h=112&fit=crop" data-ai-hint="profile avatar" alt="ayla_vintage" />
+                <AvatarFallback>AV</AvatarFallback>
+            </Avatar>
+            <div className="flex items-center gap-2">
+                <h1 className="text-2xl font-bold">ayla_vintage</h1>
+                <CheckCircle className="w-6 h-6 text-white fill-blue-500" />
             </div>
-          </div>
+            <div className="flex items-center gap-6 text-muted-foreground">
+                <div className="flex items-center gap-2">
+                    <Tag className="w-4 h-4" />
+                    <p className="text-sm">231 active listings</p>
+                </div>
+                <div className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4" />
+                    <p className="text-sm">London, UK</p>
+                </div>
+            </div>
+            <Button className="w-full max-w-sm font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full h-12 text-base mt-2" asChild>
+                <Link href="/shop">View shop</Link>
+            </Button>
         </div>
-        <Button className="w-full font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full h-11" asChild>
-          <Link href="/shop">View shop</Link>
-        </Button>
       </div>
 
       {isMounted && showWelcomeChecklist && (

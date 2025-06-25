@@ -252,7 +252,7 @@ export default function MyDepopTab() {
       </header>
 
       <div className="px-4 pt-4 pb-6">
-        <div className="bg-secondary/30 dark:bg-card rounded-2xl p-6 flex flex-col items-center space-y-4">
+        <div className="bg-gradient-to-br from-violet-200 via-rose-200 to-amber-100 rounded-2xl p-6 flex flex-col items-center space-y-4">
             <Avatar className="h-28 w-28">
                 <AvatarImage src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=112&h=112&fit=crop" data-ai-hint="profile avatar" alt="ayla_vintage" />
                 <AvatarFallback>AV</AvatarFallback>

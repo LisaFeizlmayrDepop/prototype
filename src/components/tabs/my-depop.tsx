@@ -20,7 +20,8 @@ import {
   Settings,
   Tag,
   X,
-  ChevronRight
+  ChevronRight,
+  Truck
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -50,7 +51,7 @@ const HorizontalScroller = ({ children }: { children: React.ReactNode }) => (
 );
 
 export default function MyDepopTab() {
-    const { saleCount, offerCount, disputeCount } = useSimulation();
+    const { saleCount, offerCount, disputeCount, purchaseCount } = useSimulation();
     const [isMounted, setIsMounted] = React.useState(false);
     const [acceptedOffers, setAcceptedOffers] = React.useState<Set<number>>(new Set());
 
@@ -162,6 +163,39 @@ export default function MyDepopTab() {
         },
     ];
 
+    const purchasesData = [
+        {
+            id: 27,
+            status: 'In transit',
+            item: { name: 'Graphic T-shirt', image: 'https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg', imageHint: 'graphic t-shirt' },
+            progress: 75,
+        },
+        {
+            id: 28,
+            status: 'Awaiting shipment',
+            item: { name: 'Colorful Sneakers', image: 'https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg', imageHint: 'colorful sneakers' },
+            progress: 20,
+        },
+        {
+            id: 29,
+            status: 'Delivered',
+            item: { name: 'Denim Shorts', image: 'https://media-photos.depop.com/b1/24152143/2609462785_23662cccfff645899930d6be27ba7985/P6.jpg', imageHint: 'denim shorts' },
+            progress: 100,
+        },
+        {
+            id: 30,
+            status: 'In transit',
+            item: { name: 'Leather Handbag', image: 'https://media-photos.depop.com/b1/24152143/2494047745_7520334f8d25482a8b6ce9b1c0cac190/P6.jpg', imageHint: 'leather handbag' },
+            progress: 60,
+        },
+        {
+            id: 31,
+            status: 'Awaiting shipment',
+            item: { name: 'Grey Tracksuit', image: 'https://media-photos.depop.com/b1/24152143/2517881282_3ff3f92f8f154cde9381c2d836a5ec38/P6.jpg', imageHint: 'grey tracksuit' },
+            progress: 10,
+        },
+    ];
+
     const likes = [
         { src: "https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg", hint: "black t-shirt" },
         { src: "https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg", hint: "colorful sneakers" },
@@ -242,6 +276,49 @@ export default function MyDepopTab() {
       </div>
       
       <div className="space-y-8">
+        {isMounted && purchaseCount > 0 && (
+            <Section title={`Purchased (${purchaseCount} order${purchaseCount > 1 ? 's' : ''})`} actionHref="/purchases">
+               <HorizontalScroller>
+                    {purchasesData.slice(0, purchaseCount).map(purchase => (
+                        <Card key={purchase.id} className="w-72 flex-shrink-0 rounded-2xl shadow-sm">
+                            <CardContent className="p-3 space-y-2">
+                                <div className="flex items-center gap-3">
+                                    <div className="w-16 h-16 bg-muted rounded-md flex-shrink-0 overflow-hidden">
+                                        <Image src={purchase.item.image} alt={purchase.item.name} data-ai-hint={purchase.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
+                                    </div>
+                                    <div>
+                                        <p className="font-bold text-sm">{purchase.item.name}</p>
+                                        <p className="text-sm text-blue-600 font-semibold">{purchase.status}</p>
+                                    </div>
+                                </div>
+                                
+                                <div className="pt-4 pb-2">
+                                    <div className="relative h-8">
+                                        <div className="absolute top-1/2 -translate-y-1/2 w-full h-0.5 bg-muted rounded-full" />
+                                        <div className="absolute top-1/2 -translate-y-1/2 h-0.5 bg-foreground rounded-full" style={{ width: `${purchase.progress}%` }} />
+                                        
+                                        <div className="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-foreground" style={{ left: '0%' }} />
+                                        <div className={`absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full ${purchase.progress >= 50 ? 'bg-foreground' : 'bg-muted'}`} style={{ left: '50%', transform: 'translateX(-50%)' }} />
+                                        <div className={`absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full ${purchase.progress >= 100 ? 'bg-foreground' : 'bg-muted'}`} style={{ right: '0%' }} />
+                                        
+                                        <div className="absolute top-1/2 -translate-y-1/2" style={{ left: `${purchase.progress}%`, transform: 'translateX(-50%)' }}>
+                                            <div className="bg-foreground text-background rounded-full p-1.5 flex items-center justify-center h-8 w-8">
+                                                <Truck className="w-4 h-4" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <Button asChild variant="outline" className="w-full font-bold rounded-full h-11">
+                                  <Link href="https://www.evri.com/track-a-parcel" target="_blank" rel="noopener noreferrer">View tracking</Link>
+                                </Button>
+                            </CardContent>
+                        </Card>
+                    ))}
+               </HorizontalScroller>
+            </Section>
+        )}
+          
         {isMounted && offerCount > 0 && (
             <Section title={`Offers to review (${offerCount} offers)`} actionHref="/offers">
                <HorizontalScroller>
@@ -406,3 +483,4 @@ export default function MyDepopTab() {
     
 
     
+

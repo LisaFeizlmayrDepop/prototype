@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -239,7 +238,7 @@ export default function MyDepopTab() {
             </div>
           </div>
         </div>
-        <Button className="w-full font-bold bg-foreground text-background hover:bg-foreground/90" asChild>
+        <Button className="w-full font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full h-11" asChild>
           <Link href="/shop">View shop</Link>
         </Button>
       </div>

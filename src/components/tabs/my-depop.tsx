@@ -13,12 +13,12 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
-  Info,
+  DollarSign,
   LifeBuoy,
   Percent,
   ReceiptText,
   Settings,
-  Wallet,
+  Tag,
   X,
   ChevronRight
 } from 'lucide-react';
@@ -205,28 +205,21 @@ export default function MyDepopTab() {
         </Button>
       </div>
 
-      <div className="px-4 pb-6 space-y-2">
-        <div className="grid grid-cols-3 gap-2">
+      <div className="px-4 pb-6 space-y-3">
+        <div className="grid grid-cols-4 gap-3">
             <Button variant="outline" className="flex-col h-20" asChild>
                 <Link href="/sold">
-                    <ReceiptText className="w-6 h-6 mb-1"/> Sold
+                    <Tag className="w-6 h-6 mb-1"/> Sold
                 </Link>
             </Button>
             <Button variant="outline" className="flex-col h-20" asChild>
               <Link href="/purchases">
-                <Percent className="w-6 h-6 mb-1"/> Purchases
+                <ReceiptText className="w-6 h-6 mb-1"/> Bought
               </Link>
             </Button>
           <Button variant="outline" className="flex-col h-20" asChild>
             <Link href="/offers">
-                <Info className="w-6 h-6 mb-1"/> Offers
-            </Link>
-          </Button>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-           <Button variant="outline" className="flex-col h-20" asChild>
-            <Link href="/balance">
-              <Wallet className="w-6 h-6 mb-1"/> Balance
+                <Percent className="w-6 h-6 mb-1"/> Offers
             </Link>
           </Button>
           <Button variant="outline" className="flex-col h-20" asChild>
@@ -235,6 +228,17 @@ export default function MyDepopTab() {
             </Link>
           </Button>
         </div>
+        <Link href="/balance" className="block">
+            <Card className="hover:bg-accent">
+                <CardContent className="p-3 flex justify-between items-center">
+                    <div className="flex items-center gap-3">
+                        <DollarSign className="w-6 h-6"/>
+                        <span className="font-bold">Depop balance</span>
+                    </div>
+                    <span className="font-bold">$230.50</span>
+                </CardContent>
+            </Card>
+        </Link>
       </div>
       
       <div className="space-y-8">

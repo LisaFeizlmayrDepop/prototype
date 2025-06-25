@@ -21,7 +21,7 @@ import {
   Tag,
   X,
   ChevronRight,
-  Truck
+  Package
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -166,31 +166,36 @@ export default function MyDepopTab() {
     const purchasesData = [
         {
             id: 27,
-            status: 'In transit',
+            status: 'Awaiting shipping',
+            eta: 'Arrives by 28 Jun',
             item: { name: 'Graphic T-shirt', image: 'https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg', imageHint: 'graphic t-shirt' },
-            progress: 75,
+            progress: 10,
         },
         {
             id: 28,
             status: 'Awaiting shipment',
+            eta: 'Arrives by 29 Jun',
             item: { name: 'Colorful Sneakers', image: 'https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg', imageHint: 'colorful sneakers' },
-            progress: 20,
+            progress: 10,
         },
         {
             id: 29,
             status: 'Delivered',
+            eta: 'Delivered on 24 Jun',
             item: { name: 'Denim Shorts', image: 'https://media-photos.depop.com/b1/24152143/2609462785_23662cccfff645899930d6be27ba7985/P6.jpg', imageHint: 'denim shorts' },
             progress: 100,
         },
         {
             id: 30,
             status: 'In transit',
+            eta: 'Arrives by 27 Jun',
             item: { name: 'Leather Handbag', image: 'https://media-photos.depop.com/b1/24152143/2494047745_7520334f8d25482a8b6ce9b1c0cac190/P6.jpg', imageHint: 'leather handbag' },
             progress: 60,
         },
         {
             id: 31,
             status: 'Awaiting shipment',
+            eta: 'Arrives by 30 Jun',
             item: { name: 'Grey Tracksuit', image: 'https://media-photos.depop.com/b1/24152143/2517881282_3ff3f92f8f154cde9381c2d836a5ec38/P6.jpg', imageHint: 'grey tracksuit' },
             progress: 10,
         },
@@ -281,30 +286,34 @@ export default function MyDepopTab() {
                <HorizontalScroller>
                     {purchasesData.slice(0, purchaseCount).map(purchase => (
                         <Card key={purchase.id} className="w-72 flex-shrink-0 rounded-2xl shadow-sm">
-                            <CardContent className="p-3 space-y-2">
+                            <CardContent className="p-3 space-y-3">
                                 <div className="flex items-center gap-3">
                                     <div className="w-16 h-16 bg-muted rounded-md flex-shrink-0 overflow-hidden">
                                         <Image src={purchase.item.image} alt={purchase.item.name} data-ai-hint={purchase.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
                                     </div>
                                     <div>
                                         <p className="font-bold text-sm">{purchase.item.name}</p>
-                                        <p className="text-sm text-blue-600 font-semibold">{purchase.status}</p>
+                                        <p className="text-xs text-muted-foreground">Depop shipping</p>
                                     </div>
                                 </div>
                                 
-                                <div className="pt-4 pb-2">
-                                    <div className="relative h-8">
-                                        <div className="absolute top-1/2 -translate-y-1/2 w-full h-0.5 bg-muted rounded-full" />
-                                        <div className="absolute top-1/2 -translate-y-1/2 h-0.5 bg-foreground rounded-full" style={{ width: `${purchase.progress}%` }} />
+                                <div className="pt-1">
+                                    <div className="flex justify-between items-center mb-1">
+                                        <p className="font-bold text-base">{purchase.status}</p>
+                                        <p className="text-xs text-muted-foreground">{purchase.eta}</p>
+                                    </div>
+                                    <div className="relative h-8 flex items-center">
+                                        <div className="w-full h-1.5 bg-muted rounded-full" />
+                                        <div className="absolute h-1.5 bg-primary rounded-full" style={{ width: `${purchase.progress}%` }} />
                                         
-                                        <div className="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-foreground" style={{ left: '0%' }} />
-                                        <div className={`absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full ${purchase.progress >= 50 ? 'bg-foreground' : 'bg-muted'}`} style={{ left: '50%', transform: 'translateX(-50%)' }} />
-                                        <div className={`absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full ${purchase.progress >= 100 ? 'bg-foreground' : 'bg-muted'}`} style={{ right: '0%' }} />
-                                        
-                                        <div className="absolute top-1/2 -translate-y-1/2" style={{ left: `${purchase.progress}%`, transform: 'translateX(-50%)' }}>
-                                            <div className="bg-foreground text-background rounded-full p-1.5 flex items-center justify-center h-8 w-8">
-                                                <Truck className="w-4 h-4" />
-                                            </div>
+                                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-background border-2 border-muted rounded-full" />
+                                        <div className="absolute top-1/2 right-0 -translate-y-1/2 w-3 h-3 bg-background border-2 border-muted rounded-full" />
+
+                                        <div
+                                            className="absolute top-1/2 -translate-y-1/2 bg-white text-foreground rounded-full p-1.5 flex items-center justify-center h-9 w-9 shadow-lg border"
+                                            style={{ left: `calc(${purchase.progress}% - 18px)` }}
+                                        >
+                                            <Package className="w-5 h-5" />
                                         </div>
                                     </div>
                                 </div>
@@ -479,8 +488,3 @@ export default function MyDepopTab() {
     </div>
   );
 }
-
-    
-
-    
-

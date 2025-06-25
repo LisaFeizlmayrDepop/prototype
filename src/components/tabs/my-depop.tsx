@@ -49,8 +49,32 @@ const HorizontalScroller = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
+const WelcomeChecklist = () => (
+    <div className="bg-violet-100 text-violet-900 dark:bg-violet-900/50 dark:text-violet-200 rounded-2xl flex overflow-hidden cursor-pointer hover:bg-violet-200/80 dark:hover:bg-violet-900/70 transition-colors">
+        <div className="p-4 flex-1 space-y-3">
+            <h3 className="font-bold text-lg text-violet-900 dark:text-violet-100">Welcome checklist</h3>
+            <p className="text-sm">1/3 complete</p>
+            <div className="flex gap-1.5 pt-1">
+                <div className="h-1.5 flex-1 rounded-full bg-violet-700 dark:bg-violet-400"></div>
+                <div className="h-1.5 flex-1 rounded-full bg-violet-300/50 dark:bg-violet-500/30"></div>
+                <div className="h-1.5 flex-1 rounded-full bg-violet-300/50 dark:bg-violet-500/30"></div>
+            </div>
+            <p className="text-sm pt-1"><span className="font-bold">next:</span> tell us about you</p>
+        </div>
+        <div className="w-[120px] relative flex-shrink-0">
+            <Image
+                src="https://images.unsplash.com/photo-1629822432652-9219b52a7819?w=400&h=400&fit=crop"
+                alt="Woman holding a handbag"
+                data-ai-hint="woman handbag"
+                fill
+                className="object-cover"
+            />
+        </div>
+    </div>
+)
+
 export default function MyDepopTab() {
-    const { saleCount, offerCount, disputeCount, purchaseCount } = useSimulation();
+    const { saleCount, offerCount, disputeCount, purchaseCount, showWelcomeChecklist } = useSimulation();
     const [isMounted, setIsMounted] = React.useState(false);
     const [acceptedOffers, setAcceptedOffers] = React.useState<Set<number>>(new Set());
 
@@ -242,6 +266,12 @@ export default function MyDepopTab() {
           <Link href="/shop">View shop</Link>
         </Button>
       </div>
+
+      {isMounted && showWelcomeChecklist && (
+          <div className="px-4 pb-6">
+              <WelcomeChecklist />
+          </div>
+      )}
 
       <div className="px-4 pb-6 space-y-3">
         <div className="grid grid-cols-4 gap-3">

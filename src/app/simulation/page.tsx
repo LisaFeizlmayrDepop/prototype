@@ -5,9 +5,10 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ChevronLeft, ShoppingBag, Tag, AlertTriangle, Plus, Minus, CreditCard, MessageSquare, Bell, Heart, Percent } from 'lucide-react';
+import { ChevronLeft, ShoppingBag, Tag, AlertTriangle, Plus, Minus, CreditCard, MessageSquare, Bell, Heart, Percent, CheckSquare } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { useSimulation } from '@/contexts/simulation-context';
+import { Switch } from '@/components/ui/switch';
 
 function SimulationPageContent({ onBack }: { onBack: () => void }) {
     const { 
@@ -18,7 +19,8 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
         disputeCount, setDisputeCount, 
         depopMessageCount, setDepopMessageCount, 
         likeCount, setLikeCount,
-        sellerOfferCount, setSellerOfferCount
+        sellerOfferCount, setSellerOfferCount,
+        showWelcomeChecklist, setShowWelcomeChecklist
     } = useSimulation();
 
     const Counter = ({ count, setCount }: { count: number, setCount: (count: number) => void }) => (
@@ -112,6 +114,17 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                                 <span className="text-sm font-medium">Dispute</span>
                             </div>
                             <Counter count={disputeCount} setCount={setDisputeCount} />
+                        </div>
+                        <Separator />
+                        <div className="flex items-center justify-between">
+                           <div className="flex items-center gap-3">
+                                <CheckSquare className="w-5 h-5 text-muted-foreground" />
+                                <span className="text-sm font-medium">Welcome Checklist</span>
+                            </div>
+                            <Switch
+                                checked={showWelcomeChecklist}
+                                onCheckedChange={setShowWelcomeChecklist}
+                            />
                         </div>
                     </CardContent>
                 </Card>

@@ -24,6 +24,8 @@ interface SimulationContextType {
   setShowTestingTab: (show: boolean) => void;
   userType: UserType;
   setUserType: (type: UserType) => void;
+  showWelcomeChecklist: boolean;
+  setShowWelcomeChecklist: (show: boolean) => void;
 }
 
 const SimulationContext = createContext<SimulationContextType | undefined>(undefined);
@@ -39,6 +41,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
   const [sellerOfferCount, setSellerOfferCount] = useState(0);
   const [showTestingTab, setShowTestingTab] = useState(false);
   const [userType, setUserType] = useState<UserType>('hvs');
+  const [showWelcomeChecklist, setShowWelcomeChecklist] = useState(false);
 
   const value = {
     saleCount,
@@ -61,6 +64,8 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     setShowTestingTab,
     userType,
     setUserType,
+    showWelcomeChecklist,
+    setShowWelcomeChecklist,
   };
 
   return (

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -63,9 +64,9 @@ const WelcomeChecklist = () => (
         </div>
         <div className="w-[120px] relative flex-shrink-0">
             <Image
-                src="https://images.unsplash.com/photo-1629822432652-9219b52a7819?w=400&h=400&fit=crop"
-                alt="Woman holding a handbag"
-                data-ai-hint="woman handbag"
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=400&fit=crop"
+                alt="Woman in stylish outfit"
+                data-ai-hint="woman fashion"
                 fill
                 className="object-cover"
             />

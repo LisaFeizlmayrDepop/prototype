@@ -433,7 +433,7 @@ const messages: Message[] = [
     {
         id: 8,
         type: 'message',
-        user: { name: 'StyleSavvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=40&h=40&fit=crop', avatarHint: 'woman looking away' },
+        user: { name: 'StyleSavvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=50&h=50&fit=crop', avatarHint: 'woman looking away' },
         text: 'What are the measurements?',
         time: '7h ago',
         unread: true,
@@ -769,18 +769,18 @@ export default function TestingTab() {
               </Button>
           </div>
       </div>
-      <div className="px-4 pb-2 overflow-x-auto scrollbar-hide">
+      <div className="px-4 pb-2 overflow-x-auto scrollbar-hide snap-x snap-mandatory">
         <div className="flex gap-2">
             {filters.map(filter => {
                 if (filter.href) {
                     return (
-                        <Button key={filter.value} variant={'outline'} size="sm" className="rounded-full" asChild>
+                        <Button key={filter.value} variant={'outline'} size="sm" className="rounded-full snap-start flex-shrink-0" asChild>
                            <Link href={filter.href}>{filter.label}</Link>
                         </Button>
                     );
                 }
                 return (
-                    <Button key={filter.value} variant={activeFilter === filter.value ? 'default' : 'outline'} size="sm" onClick={() => setActiveFilter(filter.value as FilterType)} className="rounded-full">
+                    <Button key={filter.value} variant={activeFilter === filter.value ? 'default' : 'outline'} size="sm" onClick={() => setActiveFilter(filter.value as FilterType)} className="rounded-full snap-start flex-shrink-0">
                         {filter.label}
                     </Button>
                 );
@@ -913,4 +913,3 @@ export default function TestingTab() {
     </div>
   );
 }
-

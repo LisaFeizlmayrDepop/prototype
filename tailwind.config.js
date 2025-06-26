@@ -8,8 +8,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        body: ['"GT America"', 'sans-serif'],
-        headline: ['"GT America"', 'sans-serif'],
+        body: ['"YourCustomFont"', 'sans-serif'],
+        headline: ['"YourCustomFont"', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {

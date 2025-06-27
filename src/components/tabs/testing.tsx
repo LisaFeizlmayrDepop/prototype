@@ -461,7 +461,7 @@ const messages: Message[] = [
         id: 4,
         type: 'message',
         user: { name: 'DenimDude', avatar: 'https://media-photos.depop.com/b0/32924431/1220363660_533d842ddc6d4866ae0956361d9de63e/U1.jpg', avatarHint: 'man profile' },
-        text: 'Hey! What\'s the waist measurement on those jeans?',
+        text: "Hey! What's the waist measurement on those jeans?",
         time: '3h ago',
         unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
@@ -661,9 +661,9 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'sold':
                 return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>🎉 {msg.text}</p>;
             case 'buyer_offer':
-                return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
+                return <p className="text-sm font-bold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>Sent you a special offer</span></p>;
+                return <p className="text-sm font-bold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>Sent you a special offer</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
@@ -672,12 +672,12 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                     </div>
                 );
             case 'message':
-                return <p className="text-sm text-foreground truncate">{msg.text}</p>;
+                return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>{msg.text}</p>;
             case 'depop_message':
             case 'special_offer':
             case 'dismissed_offer':
             default:
-                return <p className="text-sm text-muted-foreground truncate">{msg.text}</p>;
+                return <p className={cn("text-sm text-muted-foreground truncate", msg.unread && "font-bold")}>{msg.text}</p>;
         }
     };
 
@@ -840,5 +840,3 @@ export default function InboxTab() {
     </div>
   );
 }
-
-    

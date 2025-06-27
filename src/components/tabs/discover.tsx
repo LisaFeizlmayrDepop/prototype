@@ -30,7 +30,7 @@ export default function DiscoverTab() {
         <div className="p-4">
             <div className="relative aspect-square w-full rounded-lg overflow-hidden group cursor-pointer">
                 <Image
-                    src="https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg"
+                    src="https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg"
                     alt="Featured t-shirt"
                     data-ai-hint="graphic t-shirt"
                     fill

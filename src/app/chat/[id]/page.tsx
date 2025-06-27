@@ -440,7 +440,7 @@ const chats = {
         userAvatarHint: 'woman model',
         purchased: true,
         item: {
-            image: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
+            image: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
             imageHint: 'colorful sneakers',
             name: 'Colorful Sneakers',
             status: 'Awaiting shipment',

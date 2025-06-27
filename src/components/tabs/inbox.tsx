@@ -38,7 +38,7 @@ const messages: Message[] = [
         price: '$45.00',
         time: '1m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
         itemImageHint: 'colorful sneakers'
     },
     {
@@ -49,7 +49,7 @@ const messages: Message[] = [
         price: '$38.00',
         time: '2m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
         itemImageHint: 'graphic t-shirt'
     },
     {
@@ -60,7 +60,7 @@ const messages: Message[] = [
         price: '$22.00',
         time: '5m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2609462785_23662cccfff645899930d6be27ba7985/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'blue jeans'
     },
     {
@@ -71,7 +71,7 @@ const messages: Message[] = [
         price: '$8.00',
         time: '10m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2494047745_7520334f8d25482a8b6ce9b1c0cac190/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
         itemImageHint: 'plain t-shirt'
     },
     {
@@ -82,7 +82,7 @@ const messages: Message[] = [
         price: '$35.00',
         time: '12m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881282_3ff3f92f8f154cde9381c2d836a5ec38/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'denim jeans'
     },
     {
@@ -93,7 +93,7 @@ const messages: Message[] = [
         price: '$20.00',
         time: '15m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517960265_bf4b37b69d7b44068f090f05d325c96e/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
         itemImageHint: 'white dress'
     },
     {
@@ -104,7 +104,7 @@ const messages: Message[] = [
         price: '$70.00',
         time: '20m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517847698_995d168e81044c6eb734450cbc31e58d/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
         itemImageHint: 'leather jacket'
     },
     {
@@ -115,7 +115,7 @@ const messages: Message[] = [
         price: '$900.00',
         time: '22m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517917369_a3a37cc0048846feb37b253d3c73bd1f/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
         itemImageHint: 'plain t-shirt'
     },
     {
@@ -126,7 +126,7 @@ const messages: Message[] = [
         price: '$950.00',
         time: '25m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517970588_2990e88c546d478b89a252ca4b64ef9a/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
         itemImageHint: 'red sneaker'
     },
     {
@@ -137,7 +137,7 @@ const messages: Message[] = [
         price: '$920.00',
         time: '30m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1608236904_92fc36c58fbf42af9bdb0b4811ee0070/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'denim jeans'
     },
     {
@@ -148,7 +148,7 @@ const messages: Message[] = [
         price: '$60.00',
         time: '32m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1640306973_3f500ed37798476fa5c6b8ed7e37b8e9/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
         itemImageHint: 'patterned t-shirt'
     },
     {
@@ -159,7 +159,7 @@ const messages: Message[] = [
         price: '$100.00',
         time: '35m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1642259431_a53e9afda2b34a92a492f0534f13a9c2/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517960263_c42bd9a23d26425fba401f50ad3a9d9e/P0.jpg',
         itemImageHint: 'brown jacket'
     },
     {
@@ -193,7 +193,7 @@ const messages: Message[] = [
         text: 'Hey! Is this still up for grabs?',
         time: '1m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1647148394_914634dae6a64df39941613c662b0221/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg',
         itemImageHint: 'checkered shirt'
     },
     {
@@ -203,7 +203,7 @@ const messages: Message[] = [
         text: 'Can I see more pictures?',
         time: '2m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1648279966_a8ae8664d42e4222b835335f7551dc57/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
         itemImageHint: 'yellow sneakers'
     },
     {
@@ -213,7 +213,7 @@ const messages: Message[] = [
         text: 'What are the measurements?',
         time: '3m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/r1/24152143/1911746399_7d43422e79294fee8c268085992fed30/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'blue jeans flat lay'
     },
     {
@@ -223,7 +223,7 @@ const messages: Message[] = [
         text: 'is the price negotiable?',
         time: '4m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2326844087_52db60f4130343a79d5a220005f0fc3c/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2333051779_62165bd3e6354363baeac7479edd55d7/P0.jpg',
         itemImageHint: 'knitted sweater'
     },
     {
@@ -233,7 +233,7 @@ const messages: Message[] = [
         text: 'Hi, would you ship to Canada?',
         time: '5m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/r1/24152143/2433425935_fb23ca7fa9984b2ebb95c299c2a3d7e0/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/r1/24152143/2433528881_3c3508a068194745a518c88110fc7408/P0.jpg',
         itemImageHint: 'leather handbag'
     },
     {
@@ -244,7 +244,7 @@ const messages: Message[] = [
         price: '$28',
         time: '1m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
         itemImageHint: 'graphic t-shirt'
     },
     {
@@ -255,7 +255,7 @@ const messages: Message[] = [
         price: '$65',
         time: '2m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
         itemImageHint: 'colorful sneakers'
     },
     {
@@ -266,7 +266,7 @@ const messages: Message[] = [
         price: '$45',
         time: '3m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2609462785_23662cccfff645899930d6be27ba7985/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24488266/2751195471_5e55028ca57f49c48cf18a1ed9db97ee/P0.jpg',
         itemImageHint: 'denim shorts'
     },
     {
@@ -277,7 +277,7 @@ const messages: Message[] = [
         price: '$120',
         time: '4m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2494047745_7520334f8d25482a8b6ce9b1c0cac190/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/r1/24152143/2433528881_3c3508a068194745a518c88110fc7408/P0.jpg',
         itemImageHint: 'leather handbag'
     },
     {
@@ -288,7 +288,7 @@ const messages: Message[] = [
         price: '$32',
         time: '5m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881282_3ff3f92f8f154cde9381c2d836a5ec38/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg',
         itemImageHint: 'grey tracksuit'
     },
     {
@@ -303,7 +303,7 @@ const messages: Message[] = [
         price: '$820.00',
         time: '10m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517960265_bf4b37b69d7b44068f090f05d325c96e/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
         itemImageHint: 'white t-shirt',
     },
     {
@@ -318,7 +318,7 @@ const messages: Message[] = [
         price: '$820.00',
         time: '15m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517847698_995d168e81044c6eb734450cbc31e58d/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
         itemImageHint: 'red sneaker',
     },
     {
@@ -333,7 +333,7 @@ const messages: Message[] = [
         price: '$820.00',
         time: '25m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517917369_a3a37cc0048846feb37b253d3c73bd1f/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'denim jeans',
     },
     {
@@ -348,7 +348,7 @@ const messages: Message[] = [
         price: '$55.00',
         time: '30m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517970588_2990e88c546d478b89a252ca4b64ef9a/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
         itemImageHint: 'patterned t-shirt',
     },
     {
@@ -363,7 +363,7 @@ const messages: Message[] = [
         price: '$95.00',
         time: '35m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1608236904_92fc36c58fbf42af9bdb0b4811ee0070/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517960263_c42bd9a23d26425fba401f50ad3a9d9e/P0.jpg',
         itemImageHint: 'brown jacket',
     },
     {
@@ -374,7 +374,7 @@ const messages: Message[] = [
         price: '£50',
         time: '20m ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1640306973_3f500ed37798476fa5c6b8ed7e37b8e9/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg',
         itemImageHint: 'black coat'
     },
     {
@@ -385,7 +385,7 @@ const messages: Message[] = [
         price: '$10',
         time: '1h ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1642259431_a53e9afda2b34a92a492f0534f13a9c2/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
         itemImageHint: 'plain t-shirt',
     },
     {
@@ -396,7 +396,7 @@ const messages: Message[] = [
         price: '$85',
         time: '2h ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1647148394_914634dae6a64df39941613c662b0221/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
         itemImageHint: 'red sneaker'
     },
     {
@@ -407,7 +407,7 @@ const messages: Message[] = [
         price: '$45',
         time: '3h ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1648279966_a8ae8664d42e4222b835335f7551dc57/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'denim jacket'
     },
     {
@@ -418,7 +418,7 @@ const messages: Message[] = [
         price: '$30',
         time: '4h ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/r1/24152143/1911746399_7d43422e79294fee8c268085992fed30/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
         itemImageHint: 'summer dress'
     },
     {
@@ -428,7 +428,7 @@ const messages: Message[] = [
         text: 'Is this still available?',
         time: '5h ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2326844087_52db60f4130343a79d5a220005f0fc3c/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
         itemImageHint: 'leather jacket'
     },
     {
@@ -438,7 +438,7 @@ const messages: Message[] = [
         text: 'Can you do a bundle deal?',
         time: '6h ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/r1/24152143/2433425935_fb23ca7fa9984b2ebb95c299c2a3d7e0/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
         itemImageHint: 'plain t-shirt'
     },
     {
@@ -448,7 +448,7 @@ const messages: Message[] = [
         text: 'What are the measurements?',
         time: '7h ago',
         unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'blue jeans'
     },
     // Static messages
@@ -472,10 +472,10 @@ const messages: Message[] = [
         id: 4,
         type: 'message',
         user: { name: 'DenimDude', avatar: 'https://media-photos.depop.com/b0/32924431/1220363660_533d842ddc6d4866ae0956361d9de63e/U1.jpg', avatarHint: 'man profile' },
-        text: 'Hey! What\'s the waist measurement on those jeans?',
+        text: "Hey! What's the waist measurement on those jeans?",
         time: '3h ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'denim jeans'
     },
     {
@@ -485,7 +485,7 @@ const messages: Message[] = [
         text: 'You: Hi! Is this dress still available?',
         time: '4h ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2609462785_23662cccfff645899930d6be27ba7985/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
         itemImageHint: 'white dress'
     },
     {
@@ -496,7 +496,7 @@ const messages: Message[] = [
         price: '£42',
         time: '2d ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2494047745_7520334f8d25482a8b6ce9b1c0cac190/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
         itemImageHint: 'red sneaker'
     },
     {
@@ -507,7 +507,7 @@ const messages: Message[] = [
         price: '£15',
         time: '2d ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881282_3ff3f92f8f154cde9381c2d836a5ec38/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2333051779_62165bd3e6354363baeac7479edd55d7/P0.jpg',
         itemImageHint: 'striped shirt'
     },
     {
@@ -518,7 +518,7 @@ const messages: Message[] = [
         price: '£90',
         time: '3d ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517960265_bf4b37b69d7b44068f090f05d325c96e/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/r1/24152143/2433528881_3c3508a068194745a518c88110fc7408/P0.jpg',
         itemImageHint: 'handbag'
     },
     {
@@ -528,7 +528,7 @@ const messages: Message[] = [
         text: 'Can I get a discount for a bundle?',
         time: '4d ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517847698_995d168e81044c6eb734450cbc31e58d/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
         itemImageHint: 'woman t-shirt'
     },
     {
@@ -538,7 +538,7 @@ const messages: Message[] = [
         text: 'You: Yep, still available!',
         time: '4d ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517917369_a3a37cc0048846feb37b253d3c73bd1f/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
         itemImageHint: 'orange sneakers'
     },
     {
@@ -549,7 +549,7 @@ const messages: Message[] = [
         price: '£25',
         time: '5d ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517970588_2990e88c546d478b89a252ca4b64ef9a/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
         itemImageHint: 'hoodie'
     },
     {
@@ -559,7 +559,7 @@ const messages: Message[] = [
         text: 'Do you have this in another size?',
         time: '5d ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1608236904_92fc36c58fbf42af9bdb0b4811ee0070/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517825966_25f10079228047efab9d121a500acbe8/P0.jpg',
         itemImageHint: 'plaid skirt'
     },
     {
@@ -570,7 +570,7 @@ const messages: Message[] = [
         price: '$42',
         time: '5d ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1640306973_3f500ed37798476fa5c6b8ed7e37b8e9/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
         itemImageHint: 'fashionable woman'
     },
     {
@@ -580,7 +580,7 @@ const messages: Message[] = [
         text: 'Could you post a picture of the back?',
         time: '6d ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1642259431_a53e9afda2b34a92a492f0534f13a9c2/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/r1/24152143/2433415968_9a75e370671e4428b6d15ba8f1b0c49f/P0.jpg',
         itemImageHint: 'hat'
     },
     {
@@ -590,7 +590,7 @@ const messages: Message[] = [
         text: 'You: Sorry, it just sold!',
         time: '6d ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1647148394_914634dae6a64df39941613c662b0221/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
         itemImageHint: 'leather shoes'
     },
     {
@@ -601,7 +601,7 @@ const messages: Message[] = [
         price: '£78',
         time: '1w ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/1648279966_a8ae8664d42e4222b835335f7551dc57/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg',
         itemImageHint: 'winter coat'
     },
     {
@@ -612,7 +612,7 @@ const messages: Message[] = [
         price: '$35',
         time: '1w ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/r1/24152143/1911746399_7d43422e79294fee8c268085992fed30/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
         itemImageHint: 'nature t-shirt'
     },
     {
@@ -623,7 +623,7 @@ const messages: Message[] = [
         price: '$18',
         time: '1w ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2326844087_52db60f4130343a79d5a220005f0fc3c/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/r1/24152143/2433415968_9a75e370671e4428b6d15ba8f1b0c49f/P0.jpg',
         itemImageHint: 'fedora hat'
     },
     {
@@ -634,7 +634,7 @@ const messages: Message[] = [
         price: '$22',
         time: '2w ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/r1/24152143/2433425935_fb23ca7fa9984b2ebb95c299c2a3d7e0/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24488266/2751195471_5e55028ca57f49c48cf18a1ed9db97ee/P0.jpg',
         itemImageHint: 'denim shorts'
     },
     {
@@ -645,7 +645,7 @@ const messages: Message[] = [
         price: '$30',
         time: '2w ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2333051779_62165bd3e6354363baeac7479edd55d7/P0.jpg',
         itemImageHint: 'flowy blouse'
     },
     {
@@ -656,7 +656,7 @@ const messages: Message[] = [
         price: '$60',
         time: '3w ago',
         unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg',
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg',
         itemImageHint: 'ankle boots'
     }
 ];

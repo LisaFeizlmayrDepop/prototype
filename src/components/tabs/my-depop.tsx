@@ -199,50 +199,50 @@ export default function MyDepopTab() {
             id: 27,
             status: 'Awaiting shipping',
             eta: 'Arrives by 28 Jun',
-            item: { name: 'Graphic T-shirt', image: 'https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg', imageHint: 'graphic t-shirt' },
+            item: { name: 'Graphic T-shirt', image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', imageHint: 'graphic t-shirt' },
             progress: 10,
         },
         {
             id: 28,
             status: 'Awaiting shipment',
             eta: 'Arrives by 29 Jun',
-            item: { name: 'Colorful Sneakers', image: 'https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg', imageHint: 'colorful sneakers' },
+            item: { name: 'Colorful Sneakers', image: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', imageHint: 'colorful sneakers' },
             progress: 10,
         },
         {
             id: 29,
             status: 'Delivered',
             eta: 'Delivered on 24 Jun',
-            item: { name: 'Denim Shorts', image: 'https://media-photos.depop.com/b1/24152143/2609462785_23662cccfff645899930d6be27ba7985/P6.jpg', imageHint: 'denim shorts' },
+            item: { name: 'Denim Shorts', image: 'https://media-photos.depop.com/b1/24488266/2751195471_5e55028ca57f49c48cf18a1ed9db97ee/P0.jpg', imageHint: 'denim shorts' },
             progress: 100,
         },
         {
             id: 30,
             status: 'In transit',
             eta: 'Arrives by 27 Jun',
-            item: { name: 'Leather Handbag', image: 'https://media-photos.depop.com/b1/24152143/2494047745_7520334f8d25482a8b6ce9b1c0cac190/P6.jpg', imageHint: 'leather handbag' },
+            item: { name: 'Leather Handbag', image: 'https://media-photos.depop.com/r1/24152143/2433528881_3c3508a068194745a518c88110fc7408/P0.jpg', imageHint: 'leather handbag' },
             progress: 60,
         },
         {
             id: 31,
             status: 'Awaiting shipment',
             eta: 'Arrives by 30 Jun',
-            item: { name: 'Grey Tracksuit', image: 'https://media-photos.depop.com/b1/24152143/2517881282_3ff3f92f8f154cde9381c2d836a5ec38/P6.jpg', imageHint: 'grey tracksuit' },
+            item: { name: 'Grey Tracksuit', image: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg', imageHint: 'grey tracksuit' },
             progress: 10,
         },
     ];
 
     const likes = [
-        { src: "https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg", hint: "black t-shirt" },
-        { src: "https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg", hint: "colorful sneakers" },
-        { src: "https://media-photos.depop.com/b1/24152143/2609462785_23662cccfff645899930d6be27ba7985/P6.jpg", hint: "denim jeans" },
-        { src: "https://media-photos.depop.com/b1/24152143/2494047745_7520334f8d25482a8b6ce9b1c0cac190/P6.jpg", hint: "plain t-shirt" },
+        { src: "https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg", hint: "black t-shirt" },
+        { src: "https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg", hint: "colorful sneakers" },
+        { src: "https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg", hint: "denim jeans" },
+        { src: "https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg", hint: "plain t-shirt" },
     ];
     const boards = [
-        { src: "https://media-photos.depop.com/b1/24152143/2517881282_3ff3f92f8f154cde9381c2d836a5ec38/P6.jpg", hint: "leather jacket" },
-        { src: "https://media-photos.depop.com/b1/24152143/2517960265_bf4b37b69d7b44068f090f05d325c96e/P6.jpg", hint: "white dress" },
-        { src: "https://media-photos.depop.com/b1/24152143/2517847698_995d168e81044c6eb734450cbc31e58d/P6.jpg", hint: "red sneaker" },
-        { src: "https://media-photos.depop.com/b1/24152143/2517917369_a3a37cc0048846feb37b253d3c73bd1f/P6.jpg", hint: "patterned t-shirt" },
+        { src: "https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg", hint: "leather jacket" },
+        { src: "https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg", hint: "white dress" },
+        { src: "https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg", hint: "red sneaker" },
+        { src: "https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg", hint: "patterned t-shirt" },
     ];
   
   return (

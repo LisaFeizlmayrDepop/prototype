@@ -77,7 +77,7 @@ const messages: Message[] = [
     {
         id: 105,
         type: 'seller_offer',
-        user: { name: 'denim_dude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile' },
+        user: { name: 'denim_dude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile' },
         text: 'You received an offer',
         price: '$35.00',
         time: '12m ago',
@@ -110,7 +110,7 @@ const messages: Message[] = [
     {
         id: 108,
         type: 'seller_offer',
-        user: { name: '5evak', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile picture' },
+        user: { name: '5evak', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile picture' },
         text: 'You received an offer',
         price: '$900.00',
         time: '22m ago',
@@ -250,7 +250,7 @@ const messages: Message[] = [
     {
         id: 28,
         type: 'bought',
-        user: { name: 'urbanthreads', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'urbanthreads', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
         text: 'You bought this item for $65',
         price: '$65',
         time: '2m ago',
@@ -444,7 +444,7 @@ const messages: Message[] = [
     {
         id: 8,
         type: 'message',
-        user: { name: 'StyleSavvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=40&h=40&fit=crop', avatarHint: 'woman looking away' },
+        user: { name: 'StyleSavvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=50&h=50&fit=crop', avatarHint: 'woman looking away' },
         text: 'What are the measurements?',
         time: '7h ago',
         unread: true,
@@ -472,7 +472,7 @@ const messages: Message[] = [
         id: 4,
         type: 'message',
         user: { name: 'DenimDude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile' },
-        text: 'Hey! What\'s the waist measurement on those jeans?',
+        text: "Hey! What's the waist measurement on those jeans?",
         time: '3h ago',
         unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg',
@@ -668,27 +668,27 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>👛 {msg.text}</p>;
+                return <p className={cn("text-xs text-foreground truncate", msg.unread && "font-bold")}>👛 {msg.text}</p>;
             case 'sold':
-                return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>🎉 {msg.text}</p>;
+                return <p className={cn("text-xs text-foreground truncate", msg.unread && "font-bold")}>🎉 {msg.text}</p>;
             case 'buyer_offer':
-                return <p className="text-sm font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
+                return <p className="text-xs font-semibold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className="text-sm font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>Sent you a special offer</span></p>;
+                return <p className="text-xs font-semibold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>Sent you a special offer</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
                         <CheckCheck className="w-4 h-4 text-muted-foreground" />
-                        <p className="text-sm text-muted-foreground truncate">{msg.text}</p>
+                        <p className="text-xs text-muted-foreground truncate">{msg.text}</p>
                     </div>
                 );
             case 'message':
-                return <p className="text-sm text-foreground truncate">{msg.text}</p>;
+                return <p className="text-xs text-foreground truncate">{msg.text}</p>;
             case 'depop_message':
             case 'special_offer':
             case 'dismissed_offer':
             default:
-                return <p className="text-sm text-muted-foreground truncate">{msg.text}</p>;
+                return <p className="text-xs text-muted-foreground truncate">{msg.text}</p>;
         }
     };
 
@@ -731,7 +731,7 @@ export default function InboxTab() {
   const header = (
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-2 flex justify-between items-center border-b">
           <div className="w-20"></div> {/* Spacer */}
-          <h1 className="text-xl font-bold text-center">Inbox</h1>
+          <h1 className="text-base font-bold text-center">Inbox</h1>
           <div className="flex items-center gap-0 w-20 justify-end">
               <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
                   <Filter className="w-6 h-6" />
@@ -810,7 +810,7 @@ export default function InboxTab() {
               {header}
               <div className="flex-grow flex flex-col items-center justify-center text-center p-8 text-muted-foreground">
                 <Mail className="w-16 h-16 mb-4 text-muted-foreground" />
-                <h2 className="text-xl font-bold text-foreground">Your inbox is empty</h2>
+                <h2 className="text-base font-bold text-foreground">Your inbox is empty</h2>
                 <p>Messages from buyers and sellers will appear here.</p>
               </div>
           </div>
@@ -835,7 +835,7 @@ export default function InboxTab() {
                         <span className="font-bold flex-grow">Respond to offers</span>
                         <div className="flex items-center gap-1.5">
                             <div className="w-2 h-2 bg-destructive rounded-full"></div>
-                            <span className="text-destructive font-semibold text-sm">{offerCount} to action</span>
+                            <span className="text-destructive font-semibold text-xs">{offerCount} to action</span>
                         </div>
                         <ChevronRight className="w-5 h-5 text-muted-foreground" />
                     </div>

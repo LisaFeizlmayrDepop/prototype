@@ -137,7 +137,7 @@ const OfferCard = ({ offer, isAccepted, onAccept }: OfferCardProps) => {
     <Card className="overflow-hidden shadow-none border-none bg-secondary/70 rounded-xl hover:bg-secondary cursor-pointer" onClick={handleCardClick}>
       <CardContent className="p-4 space-y-4">
         <div className="flex justify-between items-start">
-          <p className="text-sm text-muted-foreground">{offer.expiresIn}</p>
+          <p className="text-xs text-muted-foreground">{offer.expiresIn}</p>
           <Button variant="ghost" size="icon" className="h-6 w-6 -mr-2 -mt-1 text-muted-foreground">
             <X className="w-5 h-5" />
           </Button>
@@ -148,18 +148,18 @@ const OfferCard = ({ offer, isAccepted, onAccept }: OfferCardProps) => {
               <AvatarImage src={offer.user.avatar} data-ai-hint={offer.user.avatarHint} />
               <AvatarFallback>{offer.user.name.substring(0, 1)}</AvatarFallback>
             </Avatar>
-            <p className="font-bold text-sm">{offer.user.name}</p>
+            <p className="font-bold text-xs">{offer.user.name}</p>
           </div>
           <div className="text-right">
               <p className="font-bold text-base">{offer.offerPrice}</p>
-              <p className="text-sm text-muted-foreground line-through">{offer.originalPrice}</p>
+              <p className="text-xs text-muted-foreground line-through">{offer.originalPrice}</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
           <div className="w-16 h-16 bg-muted rounded-lg overflow-hidden flex-shrink-0">
             <Image src={offer.item.image} alt={offer.item.imageHint} data-ai-hint={offer.item.imageHint} width={64} height={64} className="object-cover" />
           </div>
-          <p className="text-sm text-muted-foreground">{offer.item.description}</p>
+          <p className="text-xs text-muted-foreground">{offer.item.description}</p>
         </div>
         <div className="grid grid-cols-2 gap-3 pt-1">
             <Button variant="outline" className="font-bold" disabled={isAccepted}>Counter</Button>
@@ -203,7 +203,7 @@ function OffersPageContent({ onBack }: { onBack: () => void }) {
                 <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
                     <ChevronLeft className="w-6 h-6" />
                 </Button>
-                <h1 className="text-lg font-bold">Respond to offers {showOffers && `(${offerCount})`}</h1>
+                <h1 className="text-base font-bold">Respond to offers {showOffers && `(${offerCount})`}</h1>
             </header>
             
             <main className="p-4 space-y-3">
@@ -246,6 +246,3 @@ export default function OffersRoute() {
         </div>
     );
 }
-    
-
-    

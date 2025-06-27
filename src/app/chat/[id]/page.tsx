@@ -591,7 +591,7 @@ const MessageBubble = ({ message, chatData }: { message: any; chatData: any; }) 
                     </Avatar>
                     <div className="grid">
                         <div className="bg-muted p-3 rounded-r-lg rounded-t-lg max-w-[220px] sm:max-w-xs">
-                            <p className="text-sm">{message.content}</p>
+                            <p className="text-xs">{message.content}</p>
                         </div>
                         {message.time && <p className="text-xs text-muted-foreground mt-1 justify-self-start">{message.time}</p>}
                     </div>
@@ -602,7 +602,7 @@ const MessageBubble = ({ message, chatData }: { message: any; chatData: any; }) 
                 <div className="flex justify-end my-2">
                     <div className="grid">
                         <div className="bg-primary text-primary-foreground p-3 rounded-l-lg rounded-t-lg max-w-[220px] sm:max-w-xs">
-                            <p className="text-sm">{message.content}</p>
+                            <p className="text-xs">{message.content}</p>
                         </div>
                          {message.time && <p className="text-xs text-muted-foreground mt-1 justify-self-end">{message.time}</p>}
                     </div>
@@ -620,7 +620,7 @@ const MessageBubble = ({ message, chatData }: { message: any; chatData: any; }) 
                     <div className="inline-block bg-secondary p-3 rounded-lg">
                         <div className="flex flex-col items-center gap-1.5">
                             <ShoppingBag className="w-6 h-6 text-foreground"/>
-                            <p className="text-sm font-semibold text-foreground">{message.content}</p>
+                            <p className="text-xs font-semibold text-foreground">{message.content}</p>
                             <p className="text-xs text-muted-foreground">{message.time}</p>
                         </div>
                     </div>
@@ -631,8 +631,8 @@ const MessageBubble = ({ message, chatData }: { message: any; chatData: any; }) 
                 <div className="flex justify-end my-2">
                     <div className="grid">
                         <div className="bg-muted p-3 rounded-lg max-w-[220px] sm:max-w-xs">
-                            <p className="text-sm font-bold">{message.price} <span className="line-through text-muted-foreground font-normal">{message.originalPrice}</span></p>
-                            <p className="text-sm text-foreground">{message.content}</p>
+                            <p className="text-xs font-bold">{message.price} <span className="line-through text-muted-foreground font-normal">{message.originalPrice}</span></p>
+                            <p className="text-xs text-foreground">{message.content}</p>
                         </div>
                     </div>
                 </div>
@@ -642,7 +642,7 @@ const MessageBubble = ({ message, chatData }: { message: any; chatData: any; }) 
                 <div className="my-4 border-t pt-4">
                      <div className="flex items-start gap-3 text-muted-foreground">
                         <Eye className="w-5 h-5 flex-shrink-0 mt-0.5" />
-                        <div className="text-sm w-full">
+                        <div className="text-xs w-full">
                             <p className="text-xs">Only visible to you</p>
                             <p className="font-bold text-foreground text-base">{message.title}</p>
                             <p className="text-muted-foreground">{message.content}</p>
@@ -706,10 +706,10 @@ const ChatPage = () => {
                                         <div className="flex-grow">
                                             <div className="flex justify-between items-start">
                                                 <div>
-                                                    <p className="text-sm font-medium">{chatData.item.name}</p>
-                                                    <p className="text-sm text-blue-600 font-semibold">{(chatData.item as any).status}</p>
+                                                    <p className="text-xs font-medium">{chatData.item.name}</p>
+                                                    <p className="text-xs text-blue-600 font-semibold">{(chatData.item as any).status}</p>
                                                 </div>
-                                                <p className="text-sm font-bold">{(chatData.item as any).price} <span className="line-through text-muted-foreground font-normal">{(chatData.item as any).originalPrice}</span></p>
+                                                <p className="text-xs font-bold">{(chatData.item as any).price} <span className="line-through text-muted-foreground font-normal">{(chatData.item as any).originalPrice}</span></p>
                                             </div>
                                             <Progress value={(chatData.item as any).progress} className="mt-2 h-2" />
                                         </div>
@@ -737,10 +737,10 @@ const ChatPage = () => {
                                                         </div>
                                                         <div>
                                                             <p className="font-bold">{(chatData.item as any).name}</p>
-                                                            <p className="text-sm text-muted-foreground">Order #{(chatData.receipt as any).orderNumber}</p>
+                                                            <p className="text-xs text-muted-foreground">Order #{(chatData.receipt as any).orderNumber}</p>
                                                         </div>
                                                     </div>
-                                                    <div className="border-t pt-4 space-y-2 text-sm">
+                                                    <div className="border-t pt-4 space-y-2 text-xs">
                                                         <div className="flex justify-between">
                                                             <span className="text-muted-foreground">Subtotal</span>
                                                             <span>{(chatData.receipt as any).subtotal}</span>
@@ -754,7 +754,7 @@ const ChatPage = () => {
                                                             <span>{(chatData.receipt as any).total}</span>
                                                         </div>
                                                     </div>
-                                                    <div className="border-t pt-4 space-y-2 text-sm text-muted-foreground">
+                                                    <div className="border-t pt-4 space-y-2 text-xs text-muted-foreground">
                                                         <div className="flex justify-between">
                                                             <span>Purchase date</span>
                                                             <span>{(chatData.receipt as any).purchaseDate}</span>
@@ -783,8 +783,8 @@ const ChatPage = () => {
                                         )}
                                         </div>
                                         <div className="flex-grow">
-                                            <p className="text-sm font-medium">{chatData.item.name}</p>
-                                            <p className="text-sm text-muted-foreground">{(chatData.item as any).description}</p>
+                                            <p className="text-xs font-medium">{chatData.item.name}</p>
+                                            <p className="text-xs text-muted-foreground">{(chatData.item as any).description}</p>
                                         </div>
                                     </div>
                                     {chatData.sold ? (
@@ -842,7 +842,7 @@ const ChatPage = () => {
                         <div className="bg-muted/50 rounded-lg p-3 mb-4 text-center">
                             <div className="flex justify-center items-center gap-2">
                                 <ShieldCheck className="w-4 h-4 text-muted-foreground"/>
-                                <p className="font-bold text-sm">Keep it on Depop</p>
+                                <p className="font-bold text-xs">Keep it on Depop</p>
                             </div>
                             <p className="text-xs text-muted-foreground mt-1">Never share personal info like your email or phone number. To stay protected, don&apos;t follow links to buy or sell outside the app. <a href="#" className="underline">Learn more</a></p>
                         </div>
@@ -866,5 +866,3 @@ const ChatPage = () => {
 }
 
 export default ChatPage;
-
-    

@@ -18,7 +18,7 @@ export default function SupportPage() {
                     <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={() => router.push('/?tab=profile')}>
                         <ChevronLeft className="w-6 h-6" />
                     </Button>
-                    <h1 className="text-lg font-bold">Support</h1>
+                    <h1 className="text-base font-bold">Support</h1>
                 </header>
                 <div className="flex-1 overflow-hidden">
                     <iframe

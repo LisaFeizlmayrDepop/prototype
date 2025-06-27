@@ -28,7 +28,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
             <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => setCount(count - 1)}>
                 <Minus className="w-4 h-4" />
             </Button>
-            <span className="font-mono text-center w-8 text-sm">{count}</span>
+            <span className="font-mono text-center w-8 text-xs">{count}</span>
             <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => setCount(count + 1)}>
                 <Plus className="w-4 h-4" />
             </Button>
@@ -42,7 +42,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                 <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
                     <ChevronLeft className="w-6 h-6" />
                 </Button>
-                <h1 className="text-lg font-bold">Simulation Command Center</h1>
+                <h1 className="text-base font-bold">Simulation Command Center</h1>
             </header>
             
             <main className="p-4 space-y-6">
@@ -55,7 +55,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <ShoppingBag className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">New Item Sale</span>
+                                <span className="text-xs font-medium">New Item Sale</span>
                             </div>
                             <Counter count={saleCount} setCount={setSaleCount} />
                         </div>
@@ -63,7 +63,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <Tag className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">new offer from buyer</span>
+                                <span className="text-xs font-medium">new offer from buyer</span>
                             </div>
                             <Counter count={offerCount} setCount={setOfferCount} />
                         </div>
@@ -71,7 +71,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <Percent className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">New offer from seller</span>
+                                <span className="text-xs font-medium">New offer from seller</span>
                             </div>
                             <Counter count={sellerOfferCount} setCount={setSellerOfferCount} />
                         </div>
@@ -79,7 +79,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <Heart className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">Like received</span>
+                                <span className="text-xs font-medium">Like received</span>
                             </div>
                             <Counter count={likeCount} setCount={setLikeCount} />
                         </div>
@@ -87,7 +87,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                          <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <CreditCard className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">New Item Purchase</span>
+                                <span className="text-xs font-medium">New Item Purchase</span>
                             </div>
                             <Counter count={purchaseCount} setCount={setPurchaseCount} />
                         </div>
@@ -95,7 +95,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <MessageSquare className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">New message received</span>
+                                <span className="text-xs font-medium">New message received</span>
                             </div>
                             <Counter count={messageCount} setCount={setMessageCount} />
                         </div>
@@ -103,7 +103,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <Bell className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">Depop message received</span>
+                                <span className="text-xs font-medium">Depop message received</span>
                             </div>
                             <Counter count={depopMessageCount} setCount={setDepopMessageCount} />
                         </div>
@@ -111,7 +111,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <AlertTriangle className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">Dispute</span>
+                                <span className="text-xs font-medium">Dispute</span>
                             </div>
                             <Counter count={disputeCount} setCount={setDisputeCount} />
                         </div>
@@ -119,7 +119,7 @@ function SimulationPageContent({ onBack }: { onBack: () => void }) {
                         <div className="flex items-center justify-between">
                            <div className="flex items-center gap-3">
                                 <CheckSquare className="w-5 h-5 text-muted-foreground" />
-                                <span className="text-sm font-medium">Welcome Checklist</span>
+                                <span className="text-xs font-medium">Welcome Checklist</span>
                             </div>
                             <Switch
                                 checked={showWelcomeChecklist}

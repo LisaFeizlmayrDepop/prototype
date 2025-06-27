@@ -381,7 +381,7 @@ const notificationsData: Notification[] = [
     {
         id: 12,
         type: 'offer_sent',
-        user: { name: 'denim_dude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile' },
+        user: { name: 'denim_dude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile' },
         itemImage: { src: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop', hint: 'denim jeans' },
         text: <><b>denim_dude</b> liked your item. Offer sent.</>,
         time: '22 MINUTES AGO',
@@ -405,7 +405,7 @@ const notificationsData: Notification[] = [
     {
         id: 15,
         type: 'offer_sent',
-        user: { name: '5evak', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop', avatarHint: 'man profile picture' },
+        user: { name: '5evak', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile picture' },
         itemImage: { src: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop', hint: 'plain t-shirt' },
         text: <><b>5evak</b> liked your item. Offer sent.</>,
         time: '40 MINUTES AGO',
@@ -578,7 +578,7 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
         <div className={cn("flex items-center gap-3 py-3 px-4 border-b", notification.unread && "bg-accent")}>
             {renderIconOrAvatar()}
             <div className="flex-grow min-w-0">
-                <p className="text-sm text-foreground">{notification.text}</p>
+                <p className="text-xs text-foreground">{notification.text}</p>
                 <p className="text-xs text-muted-foreground uppercase mt-0.5">{notification.time}</p>
             </div>
             <div className="flex-shrink-0">
@@ -637,7 +637,7 @@ export default function NotificationsPage() {
                     <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={() => router.push('/?tab=inbox')}>
                         <ChevronLeft className="w-6 h-6" />
                     </Button>
-                    <h1 className="text-lg font-bold">Notifications</h1>
+                    <h1 className="text-base font-bold">Notifications</h1>
                 </header>
                 
                 <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
@@ -651,5 +651,3 @@ export default function NotificationsPage() {
         </div>
     );
 }
-
-    

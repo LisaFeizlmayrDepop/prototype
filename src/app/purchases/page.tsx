@@ -60,11 +60,11 @@ const PurchaseItemRow = ({ item }: { item: PurchaseItem }) => {
                 <Image src={item.image} alt={item.name} data-ai-hint={item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
             </div>
             <div className="flex-grow">
-                <p className="font-bold text-sm">{item.name}</p>
+                <p className="font-bold text-xs">{item.name}</p>
                 <p className="text-xs text-muted-foreground">Bought from {item.seller} on {item.datePurchased}</p>
                 <p className={`text-xs font-bold ${getStatusColor(item.status)}`}>{item.status}</p>
             </div>
-            <p className="font-bold text-sm">{item.price}</p>
+            <p className="font-bold text-xs">{item.price}</p>
         </div>
     );
 };
@@ -95,7 +95,7 @@ function PurchasesPageContent({ onBack }: { onBack: () => void }) {
                 <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
                     <ChevronLeft className="w-6 h-6" />
                 </Button>
-                <h1 className="text-lg font-bold">Purchases</h1>
+                <h1 className="text-base font-bold">Purchases</h1>
             </header>
             
             <div className="p-4 border-b">

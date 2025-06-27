@@ -33,10 +33,10 @@ const transactionData: Transaction[] = [
 const TransactionItem = ({ transaction }: { transaction: Transaction }) => (
     <div className="flex justify-between items-center py-4">
         <div>
-            <p className="font-semibold text-sm">{transaction.description}</p>
+            <p className="font-semibold text-xs">{transaction.description}</p>
             <p className="text-xs text-muted-foreground">{transaction.date}</p>
         </div>
-        <p className={`font-bold text-sm ${transaction.isPositive ? 'text-green-600' : 'text-foreground'}`}>{transaction.amount}</p>
+        <p className={`font-bold text-xs ${transaction.isPositive ? 'text-green-600' : 'text-foreground'}`}>{transaction.amount}</p>
     </div>
 );
 
@@ -48,13 +48,13 @@ function BalancePageContent({ onBack }: { onBack: () => void }) {
                 <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
                     <ChevronLeft className="w-6 h-6" />
                 </Button>
-                <h1 className="text-lg font-bold">Balance</h1>
+                <h1 className="text-base font-bold">Balance</h1>
             </header>
             
             <main className="p-4 space-y-6">
               <Card>
                 <CardContent className="p-4">
-                    <p className="text-sm text-muted-foreground">Available balance</p>
+                    <p className="text-xs text-muted-foreground">Available balance</p>
                     <div className="flex justify-between items-center mt-2">
                         <p className="text-3xl font-bold">$68.50</p>
                         <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">
@@ -66,7 +66,7 @@ function BalancePageContent({ onBack }: { onBack: () => void }) {
               </Card>
 
               <div>
-                <h2 className="text-lg font-bold">Transactions</h2>
+                <h2 className="text-base font-bold">Transactions</h2>
                 <div className="mt-2">
                     {transactionData.map((item, index) => (
                         <React.Fragment key={item.id}>

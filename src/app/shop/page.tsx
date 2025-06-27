@@ -32,7 +32,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                     </Button>
                 </div>
                 <div className="flex items-center gap-2">
-                    <h1 className="text-xl font-bold">ayla_vintage</h1>
+                    <h1 className="text-base font-bold">ayla_vintage</h1>
                     <CheckCircle className="w-5 h-5 text-blue-500 fill-blue-500 text-white" />
                 </div>
                 <div className="absolute right-2 flex items-center gap-1">
@@ -54,27 +54,27 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                     </div>
                     <div className="flex-grow flex justify-around items-center text-center">
                         <div>
-                            <p className="font-bold text-lg">23k</p>
+                            <p className="font-bold text-base">23k</p>
                             <p className="text-xs text-muted-foreground">followers</p>
                         </div>
                         <div>
-                            <p className="font-bold text-lg">177</p>
+                            <p className="font-bold text-base">177</p>
                             <p className="text-xs text-muted-foreground">following</p>
                         </div>
                         <div>
                             <div className="flex items-center gap-1 justify-center">
-                                <p className="font-bold text-lg">5</p>
+                                <p className="font-bold text-base">5</p>
                                 <Star className="w-4 h-4 fill-current text-current" />
                             </div>
                             <p className="text-xs text-muted-foreground">1998 reviews</p>
                         </div>
                     </div>
                 </div>
-                <div className="mt-4 flex items-center gap-2 text-sm bg-muted px-3 py-1.5 rounded-full w-fit">
+                <div className="mt-4 flex items-center gap-2 text-xs bg-muted px-3 py-1.5 rounded-full w-fit">
                     <Tag className="w-4 h-4 text-muted-foreground" />
                     <span className="font-semibold">4187 sold</span>
                 </div>
-                <p className="mt-3 text-sm">
+                <p className="mt-3 text-xs">
                     Long Island Based Vintage Shop 🗽... <button className="font-bold">more</button>
                 </p>
             </div>
@@ -84,12 +84,12 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                     <CardContent className="p-3 flex items-center justify-between cursor-pointer hover:bg-accent">
                        <div className="flex items-center gap-4">
                             <div>
-                                <p className="font-bold text-base">$348 <span className="text-sm font-normal text-muted-foreground">earned</span></p>
+                                <p className="font-bold text-base">$348 <span className="text-xs font-normal text-muted-foreground">earned</span></p>
                                 <p className="text-xs text-muted-foreground">Last 30 days</p>
                             </div>
                             <div className="w-px h-10 bg-border"></div>
                             <div>
-                                <p className="font-bold text-base">$36.6k <span className="text-sm font-normal text-muted-foreground">potential revenue</span></p>
+                                <p className="font-bold text-base">$36.6k <span className="text-xs font-normal text-muted-foreground">potential revenue</span></p>
                                 <p className="text-xs text-muted-foreground">From 1527 active listings</p>
                             </div>
                        </div>
@@ -99,7 +99,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
             </div>
             
             <div className="p-4 flex justify-between items-center">
-                <h2 className="font-bold text-lg">Active (1527 listings)</h2>
+                <h2 className="font-bold text-base">Active (1527 listings)</h2>
                 <Button variant="outline" size="icon" className="h-9 w-9">
                     <SlidersHorizontal className="w-4 h-4" />
                 </Button>
@@ -141,5 +141,3 @@ export default function ShopRoute() {
         </div>
     );
 }
-
-    

@@ -34,13 +34,13 @@ import { logButtonClick } from "@/lib/logger";
 const Section = ({ title, actionText = "See all", actionHref, children }: { title: string, actionText?: string, actionHref?: string, children: React.ReactNode }) => (
   <div className="space-y-3">
     <div className="flex justify-between items-center px-4">
-      <h2 className="font-bold text-lg">{title}</h2>
+      <h2 className="font-bold text-base">{title}</h2>
       {actionHref ? (
-        <Button variant="link" className="text-sm p-0 h-auto text-blue-600" asChild>
+        <Button variant="link" className="text-xs p-0 h-auto text-blue-600" asChild>
           <Link href={actionHref} target={actionHref.startsWith('http') ? '_blank' : undefined} rel={actionHref.startsWith('http') ? 'noopener noreferrer' : undefined}>{actionText}</Link>
         </Button>
       ) : (
-        <Button variant="link" className="text-sm p-0 h-auto text-blue-600">{actionText}</Button>
+        <Button variant="link" className="text-xs p-0 h-auto text-blue-600">{actionText}</Button>
       )}
     </div>
     {children}
@@ -56,14 +56,14 @@ const HorizontalScroller = ({ children }: { children: React.ReactNode }) => (
 const WelcomeChecklist = () => (
     <div className="bg-violet-100 text-violet-900 dark:bg-violet-900/50 dark:text-violet-200 rounded-2xl flex overflow-hidden cursor-pointer hover:bg-violet-200/80 dark:hover:bg-violet-900/70 transition-colors">
         <div className="p-4 flex-1 space-y-3">
-            <h3 className="font-bold text-lg text-violet-900 dark:text-violet-100">Welcome checklist</h3>
-            <p className="text-sm">1/3 complete</p>
+            <h3 className="font-bold text-base text-violet-900 dark:text-violet-100">Welcome checklist</h3>
+            <p className="text-xs">1/3 complete</p>
             <div className="flex gap-1.5 pt-1">
                 <div className="h-1.5 flex-1 rounded-full bg-violet-700 dark:bg-violet-400"></div>
                 <div className="h-1.5 flex-1 rounded-full bg-violet-300/50 dark:bg-violet-500/30"></div>
                 <div className="h-1.5 flex-1 rounded-full bg-violet-300/50 dark:bg-violet-500/30"></div>
             </div>
-            <p className="text-sm pt-1"><span className="font-bold">next:</span> tell us about you</p>
+            <p className="text-xs pt-1"><span className="font-bold">next:</span> tell us about you</p>
         </div>
         <div className="w-[120px] relative flex-shrink-0">
             <Image
@@ -248,7 +248,7 @@ export default function MyDepopTab() {
   return (
     <div className="animate-fade-in bg-background pb-24">
        <header className="px-4 flex justify-between items-center h-[45px] bg-white">
-        <h1 className="text-2xl font-bold font-headline">My Depop</h1>
+        <h1 className="text-base font-bold font-headline">My Depop</h1>
         <Button variant="ghost" size="icon" className="h-9 w-9" asChild>
             <Link href="/settings">
                 <Settings className="w-6 h-6" />
@@ -263,17 +263,17 @@ export default function MyDepopTab() {
                 <AvatarFallback>AV</AvatarFallback>
             </Avatar>
             <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold">ayla_vintage</h1>
+                <h1 className="text-base font-bold">ayla_vintage</h1>
                 <CheckCircle className="w-6 h-6 text-white fill-blue-500" />
             </div>
             <div className="flex items-center gap-6 text-muted-foreground">
                 <div className="flex items-center gap-2">
                     <Tag className="w-4 h-4" />
-                    <p className="text-sm">231 active listings</p>
+                    <p className="text-xs">231 active listings</p>
                 </div>
                 <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4" />
-                    <p className="text-sm">London, UK</p>
+                    <p className="text-xs">London, UK</p>
                 </div>
             </div>
             <Button className="w-full max-w-sm font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full h-12 text-base mt-2" asChild>
@@ -336,7 +336,7 @@ export default function MyDepopTab() {
                                         <Image src={purchase.item.image} alt={purchase.item.name} data-ai-hint={purchase.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
                                     </div>
                                     <div>
-                                        <p className="font-bold text-sm">{purchase.item.name}</p>
+                                        <p className="font-bold text-xs">{purchase.item.name}</p>
                                         <p className="text-xs text-muted-foreground">Depop shipping</p>
                                     </div>
                                 </div>
@@ -387,7 +387,7 @@ export default function MyDepopTab() {
                                         <Image src={offer.item.image} alt={offer.item.description} data-ai-hint={offer.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
                                     </div>
                                     <div>
-                                        <p className="font-bold text-sm">{offer.item.description}</p>
+                                        <p className="font-bold text-xs">{offer.item.description}</p>
                                         <p className="text-xs text-muted-foreground">{offer.offerPrice} • {offer.user.name}</p>
                                     </div>
                                 </div>
@@ -420,7 +420,7 @@ export default function MyDepopTab() {
                                         <Image src={item.item.image} alt={item.item.name} data-ai-hint={item.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
                                     </div>
                                     <div>
-                                        <p className="font-bold text-sm">{item.item.name}</p>
+                                        <p className="font-bold text-xs">{item.item.name}</p>
                                         <p className="text-xs text-muted-foreground">{item.item.details}</p>
                                     </div>
                                 </div>
@@ -465,7 +465,7 @@ export default function MyDepopTab() {
                                         <Image src={item.item.image} alt={item.item.name} data-ai-hint={item.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
                                     </div>
                                     <div>
-                                        <p className="font-bold text-sm">{item.item.name}</p>
+                                        <p className="font-bold text-xs">{item.item.name}</p>
                                         <p className="text-xs text-muted-foreground">{item.item.reason}</p>
                                     </div>
                                 </div>
@@ -485,12 +485,12 @@ export default function MyDepopTab() {
                 <CardContent className="p-3 flex items-center justify-between cursor-pointer hover:bg-accent">
                     <div className="flex items-center gap-4">
                         <div>
-                            <p className="font-bold text-base">$348 <span className="text-sm font-normal text-muted-foreground">earned</span></p>
+                            <p className="font-bold text-base">$348 <span className="text-xs font-normal text-muted-foreground">earned</span></p>
                             <p className="text-xs text-muted-foreground">Last 30 days</p>
                         </div>
                         <div className="w-px h-10 bg-border"></div>
                         <div>
-                            <p className="font-bold text-base">$36.6k <span className="text-sm font-normal text-muted-foreground">potential revenue</span></p>
+                            <p className="font-bold text-base">$36.6k <span className="text-xs font-normal text-muted-foreground">potential revenue</span></p>
                             <p className="text-xs text-muted-foreground">From 1527 active listings</p>
                         </div>
                     </div>

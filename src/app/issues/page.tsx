@@ -87,7 +87,7 @@ const IssueItemCard = ({ item }: { item: IssueItem }) => (
         <div className="flex-grow space-y-3">
             <p className="text-destructive text-xs font-bold">{item.respondBy}</p>
             <div>
-                <p className="font-bold text-sm">{item.item.name}</p>
+                <p className="font-bold text-xs">{item.item.name}</p>
                 <p className="text-xs text-muted-foreground">{item.item.reason}</p>
             </div>
             <Button size="sm" className="h-9 bg-foreground text-background hover:bg-foreground/90 font-bold px-4" asChild>
@@ -117,7 +117,7 @@ function IssuesPageContent({ onBack }: { onBack: () => void }) {
                 <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
                     <ChevronLeft className="w-6 h-6" />
                 </Button>
-                <h1 className="text-lg font-bold">Order issues {showIssues && `(${disputeCount})`}</h1>
+                <h1 className="text-base font-bold">Order issues {showIssues && `(${disputeCount})`}</h1>
             </header>
             
             <main>
@@ -155,5 +155,3 @@ export default function IssuesRoute() {
         </div>
     );
 }
-
-    

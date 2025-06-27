@@ -15,7 +15,7 @@ export default function DiscoverTab() {
         <div className="flex items-center gap-3">
           <div className="relative flex-grow">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input placeholder="Search for anything" className="pl-10 bg-muted border-none rounded-lg text-base h-10" />
+            <Input placeholder="Search for anything" className="pl-10 bg-muted border-none rounded-lg h-10" />
           </div>
           <button className="focus:outline-none p-1">
             <Heart className="h-6 w-6 text-foreground" />
@@ -40,12 +40,12 @@ export default function DiscoverTab() {
         </div>
 
         <div className="py-2">
-          <h3 className="text-lg font-bold px-4 mb-2">Shop by category</h3>
+          <h3 className="text-base font-bold px-4 mb-2">Shop by category</h3>
           <div>
             {categories.map((category, index) => (
               <div key={category} className="cursor-pointer hover:bg-accent active:bg-neutral-100">
                 <div className="flex items-center justify-between py-3 px-4">
-                  <span className="text-base">{category}</span>
+                  <span className="text-xs">{category}</span>
                   <ChevronRight className="h-5 w-5 text-muted-foreground" />
                 </div>
                 {index < categories.length - 1 && <Separator className="ml-4" />}

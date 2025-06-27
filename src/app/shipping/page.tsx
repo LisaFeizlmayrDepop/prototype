@@ -70,7 +70,7 @@ const ShippingItemCard = ({ item }: { item: ShippingItem }) => (
         <div className="flex-grow space-y-3">
             <p className="text-destructive text-xs font-bold">{item.shipBy}</p>
             <div>
-                <p className="font-bold text-sm">{item.item.name}</p>
+                <p className="font-bold text-xs">{item.item.name}</p>
                 <p className="text-xs text-muted-foreground">{item.item.details}</p>
             </div>
              <Dialog>
@@ -117,7 +117,7 @@ function ShippingPageContent({ onBack }: { onBack: () => void }) {
                 <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
                     <ChevronLeft className="w-6 h-6" />
                 </Button>
-                <h1 className="text-lg font-bold">Orders to ship {showShippingItems && `(${saleCount})`}</h1>
+                <h1 className="text-base font-bold">Orders to ship {showShippingItems && `(${saleCount})`}</h1>
             </header>
             
             <main>
@@ -155,5 +155,3 @@ export default function ShippingRoute() {
         </div>
     );
 }
-
-    

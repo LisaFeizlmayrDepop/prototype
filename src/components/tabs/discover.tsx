@@ -40,12 +40,12 @@ export default function DiscoverTab() {
         </div>
 
         <div className="py-2">
-          <h3 className="text-base font-bold px-4 mb-2">Shop by category</h3>
+          <h3 className="text-lg font-bold px-4 mb-2">Shop by category</h3>
           <div>
             {categories.map((category, index) => (
               <div key={category} className="cursor-pointer hover:bg-accent active:bg-neutral-100">
                 <div className="flex items-center justify-between py-3 px-4">
-                  <span className="text-xs">{category}</span>
+                  <span className="text-sm">{category}</span>
                   <ChevronRight className="h-5 w-5 text-muted-foreground" />
                 </div>
                 {index < categories.length - 1 && <Separator className="ml-4" />}
@@ -57,7 +57,7 @@ export default function DiscoverTab() {
         <div className="p-4 space-y-4">
           <div className="relative aspect-video w-full rounded-lg overflow-hidden group cursor-pointer">
             <Image
-              src="https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=600&h=400&fit=crop"
+              src="https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg"
               alt="Summer styles"
               data-ai-hint="colorful sneakers"
               fill
@@ -69,3 +69,5 @@ export default function DiscoverTab() {
     </div>
   );
 }
+
+    

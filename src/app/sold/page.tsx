@@ -26,19 +26,19 @@ interface SoldItem {
 }
 
 const soldData: SoldItem[] = [
-    { id: 1, name: 'Branded T-shirt', dateSold: '20 Jun 2024', price: '$10.00', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop', imageHint: 'patterned t-shirt', status: 'In transit' },
-    { id: 2, name: 'Vintage Jeans', dateSold: '19 Jun 2024', price: '$25.00', image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop', imageHint: 'denim jeans', status: 'In transit' },
-    { id: 3, name: 'Nike Sneakers', dateSold: '17 Jun 2024', price: '$85.00', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop', imageHint: 'red sneaker', status: 'Completed' },
-    { id: 4, name: 'Graphic Hoodie', dateSold: '15 Jun 2024', price: '$40.00', image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&h=500&fit=crop', imageHint: 'black hoodie', status: 'Completed' },
-    { id: 5, name: 'Leather Jacket', dateSold: '12 Jun 2024', price: '$150.00', image: 'https://images.unsplash.com/photo-1520012802991-758b68c2d28b?w=500&h=500&fit=crop', imageHint: 'leather jacket', status: 'Cancelled' },
+    { id: 1, name: 'Branded T-shirt', dateSold: '20 Jun 2024', price: '$10.00', image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', imageHint: 'patterned t-shirt', status: 'In transit' },
+    { id: 2, name: 'Vintage Jeans', dateSold: '19 Jun 2024', price: '$25.00', image: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', imageHint: 'denim jeans', status: 'In transit' },
+    { id: 3, name: 'Nike Sneakers', dateSold: '17 Jun 2024', price: '$85.00', image: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg', imageHint: 'red sneaker', status: 'Completed' },
+    { id: 4, name: 'Graphic Hoodie', dateSold: '15 Jun 2024', price: '$40.00', image: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg', imageHint: 'black hoodie', status: 'Completed' },
+    { id: 5, name: 'Leather Jacket', dateSold: '12 Jun 2024', price: '$150.00', image: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg', imageHint: 'leather jacket', status: 'Cancelled' },
 ];
 
 const staticSoldData: SoldItem[] = [
-    { id: 6, name: 'Summer Dress', dateSold: '10 May 2024', price: '$35.00', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=500&fit=crop', imageHint: 'summer dress', status: 'Completed' },
-    { id: 7, name: 'Fedora Hat', dateSold: '08 May 2024', price: '$18.00', image: 'https://images.unsplash.com/photo-1533055640235-3f38933453b6?w=500&h=500&fit=crop', imageHint: 'fedora hat', status: 'Completed' },
-    { id: 8, name: 'Denim Shorts', dateSold: '05 May 2024', price: '$22.00', image: 'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=500&h=500&fit=crop', imageHint: 'denim shorts', status: 'Completed' },
-    { id: 9, name: 'Flowy Blouse', dateSold: '02 May 2024', price: '$30.00', image: 'https://images.unsplash.com/photo-1594904351111-a072f877249a?w=500&h=500&fit=crop', imageHint: 'flowy blouse', status: 'Completed' },
-    { id: 10, name: 'Ankle Boots', dateSold: '01 May 2024', price: '$60.00', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=500&fit=crop', imageHint: 'ankle boots', status: 'Completed' },
+    { id: 6, name: 'Summer Dress', dateSold: '10 May 2024', price: '$35.00', image: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg', imageHint: 'summer dress', status: 'Completed' },
+    { id: 7, name: 'Fedora Hat', dateSold: '08 May 2024', price: '$18.00', image: 'https://media-photos.depop.com/r1/24152143/2433415968_9a75e370671e4428b6d15ba8f1b0c49f/P0.jpg', imageHint: 'fedora hat', status: 'Completed' },
+    { id: 8, name: 'Denim Shorts', dateSold: '05 May 2024', price: '$22.00', image: 'https://media-photos.depop.com/b1/24488266/2751195471_5e55028ca57f49c48cf18a1ed9db97ee/P0.jpg', imageHint: 'denim shorts', status: 'Completed' },
+    { id: 9, name: 'Flowy Blouse', dateSold: '02 May 2024', price: '$30.00', image: 'https://media-photos.depop.com/b1/24152143/2333051779_62165bd3e6354363baeac7479edd55d7/P0.jpg', imageHint: 'flowy blouse', status: 'Completed' },
+    { id: 10, name: 'Ankle Boots', dateSold: '01 May 2024', price: '$60.00', image: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg', imageHint: 'ankle boots', status: 'Completed' },
 ];
 
 
@@ -61,11 +61,11 @@ const SoldItemRow = ({ item }: { item: SoldItem }) => {
                 <Image src={item.image} alt={item.name} data-ai-hint={item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
             </div>
             <div className="flex-grow">
-                <p className="font-bold text-xs">{item.name}</p>
+                <p className="font-bold text-sm">{item.name}</p>
                 <p className="text-xs text-muted-foreground">Sold on {item.dateSold}</p>
-                <p className={`text-xs font-bold ${getStatusColor(item.status)}`}>{item.status}</p>
+                <p className={`text-sm font-bold ${getStatusColor(item.status)}`}>{item.status}</p>
             </div>
-            <p className="font-bold text-xs">{item.price}</p>
+            <p className="font-bold text-sm">{item.price}</p>
         </div>
     );
 };
@@ -96,7 +96,7 @@ function SoldPageContent({ onBack }: { onBack: () => void }) {
                 <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
                     <ChevronLeft className="w-6 h-6" />
                 </Button>
-                <h1 className="text-base font-bold">Sold</h1>
+                <h1 className="text-lg font-bold">Sold</h1>
             </header>
             
             <div className="p-4 border-b">
@@ -155,3 +155,5 @@ export default function SoldRoute() {
         </div>
     );
 }
+
+    

@@ -34,7 +34,7 @@ const messages: Message[] = [
     {
         id: 101,
         type: 'seller_offer',
-        user: { name: 'retro_chic', avatar: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=50&h=50&fit=crop', avatarHint: 'woman in blazer' },
+        user: { name: 'retro_chic', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman in blazer' },
         text: 'Sent you a special offer',
         time: '1m ago',
         unread: true,
@@ -44,7 +44,7 @@ const messages: Message[] = [
     {
         id: 102,
         type: 'seller_offer',
-        user: { name: 'denim_dreams', avatar: 'https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?w=40&h=40&fit=crop', avatarHint: 'man with tattoos' },
+        user: { name: 'denim_dreams', avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg', avatarHint: 'man with tattoos' },
         text: 'Sent you a special offer',
         time: '2m ago',
         unread: true,
@@ -54,7 +54,7 @@ const messages: Message[] = [
     {
         id: 103,
         type: 'seller_offer',
-        user: { name: 'style_savvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=50&h=50&fit=crop', avatarHint: 'woman looking away' },
+        user: { name: 'style_savvy', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'woman looking away' },
         text: 'Sent you a special offer',
         time: '5m ago',
         unread: true,
@@ -64,7 +64,7 @@ const messages: Message[] = [
     {
         id: 104,
         type: 'seller_offer',
-        user: { name: 'retro_gems', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
+        user: { name: 'retro_gems', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'woman portrait' },
         text: 'Sent you a special offer',
         time: '10m ago',
         unread: true,
@@ -74,7 +74,7 @@ const messages: Message[] = [
     {
         id: 105,
         type: 'seller_offer',
-        user: { name: 'denim_dude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile' },
+        user: { name: 'denim_dude', avatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg', avatarHint: 'man profile' },
         text: 'Sent you a special offer',
         time: '12m ago',
         unread: true,
@@ -84,7 +84,7 @@ const messages: Message[] = [
     {
         id: 106,
         type: 'seller_offer',
-        user: { name: 'molly_mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'molly_mae', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman model' },
         text: 'Sent you a special offer',
         time: '15m ago',
         unread: true,
@@ -94,7 +94,7 @@ const messages: Message[] = [
     {
         id: 107,
         type: 'seller_offer',
-        user: { name: 'vintage_finds', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop', avatarHint: 'woman posing' },
+        user: { name: 'vintage_finds', avatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg', avatarHint: 'woman posing' },
         text: 'Sent you a special offer',
         time: '20m ago',
         unread: true,
@@ -104,7 +104,7 @@ const messages: Message[] = [
     {
         id: 108,
         type: 'seller_offer',
-        user: { name: '5evak', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile picture' },
+        user: { name: '5evak', avatar: 'https://media-photos.depop.com/b0/32924431/1220363660_533d842ddc6d4866ae0956361d9de63e/U1.jpg', avatarHint: 'man profile picture' },
         text: 'Sent you a special offer',
         time: '22m ago',
         unread: true,
@@ -114,7 +114,7 @@ const messages: Message[] = [
     {
         id: 109,
         type: 'seller_offer',
-        user: { name: 'payne_ella136', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
+        user: { name: 'payne_ella136', avatar: 'https://media-photos.depop.com/b1/280524958/2344797374_64b08a8e14a2414d8d565ac9ab600a13/U1.jpg', avatarHint: 'woman smiling' },
         text: 'Sent you a special offer',
         time: '25m ago',
         unread: true,
@@ -124,7 +124,7 @@ const messages: Message[] = [
     {
         id: 110,
         type: 'seller_offer',
-        user: { name: 'usretro', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
+        user: { name: 'usretro', avatar: 'https://media-photos.depop.com/b1/5460631/2665916369_b9116adf1a1e49678ea5b99b7c7d2c2e/U1.jpg', avatarHint: 'woman portrait' },
         text: 'Sent you a special offer',
         time: '30m ago',
         unread: true,
@@ -134,7 +134,7 @@ const messages: Message[] = [
     {
         id: 111,
         type: 'seller_offer',
-        user: { name: 'thriftgod', avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop', avatarHint: 'dog wearing glasses' },
+        user: { name: 'thriftgod', avatar: 'https://media-photos.depop.com/b1/7925445/2336334378_9728740e32b644a9b4cdaae62f29a69c/U1.jpg', avatarHint: 'dog wearing glasses' },
         text: 'Sent you a special offer',
         time: '32m ago',
         unread: true,
@@ -144,7 +144,7 @@ const messages: Message[] = [
     {
         id: 112,
         type: 'seller_offer',
-        user: { name: 'stylequeen', avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop', avatarHint: 'woman fashion model' },
+        user: { name: 'stylequeen', avatar: 'https://media-photos.depop.com/b1/17534857/2411345722_a051d45695fa40cea80a77579dade3ce/U1.jpg', avatarHint: 'woman fashion model' },
         text: 'Sent you a special offer',
         time: '35m ago',
         unread: true,
@@ -178,7 +178,7 @@ const messages: Message[] = [
     {
         id: 32,
         type: 'message',
-        user: { name: 'threads_n_trends', avatar: 'https://images.unsplash.com/photo-1525134479668-1bee5c7c6845?w=40&h=40&fit=crop', avatarHint: 'woman looking down' },
+        user: { name: 'threads_n_trends', avatar: 'https://media-photos.depop.com/b1/10967746/1527070493_7e17c00e47854b7c86f3b3cc675f41d5/U1.jpg', avatarHint: 'woman looking down' },
         text: 'Hey! Is this still up for grabs?',
         time: '1m ago',
         unread: true,
@@ -188,7 +188,7 @@ const messages: Message[] = [
     {
         id: 33,
         type: 'message',
-        user: { name: 'archive_au', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=40&h=40&fit=crop', avatarHint: 'woman portrait smiling' },
+        user: { name: 'archive_au', avatar: 'https://media-photos.depop.com/b0/24488266/873811200_d7f7e631796f49908aba5ca93d202d1c/U1.jpg', avatarHint: 'woman portrait smiling' },
         text: 'Can I see more pictures?',
         time: '2m ago',
         unread: true,
@@ -198,7 +198,7 @@ const messages: Message[] = [
     {
         id: 34,
         type: 'message',
-        user: { name: 'denim_dreams', avatar: 'https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?w=40&h=40&fit=crop', avatarHint: 'man with tattoos' },
+        user: { name: 'denim_dreams', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'man with tattoos' },
         text: 'What are the measurements?',
         time: '3m ago',
         unread: true,
@@ -208,7 +208,7 @@ const messages: Message[] = [
     {
         id: 35,
         type: 'message',
-        user: { name: 'cozy_corner', avatar: 'https://images.unsplash.com/photo-1512413318999-52b5832c9bae?w=40&h=40&fit=crop', avatarHint: 'woman in sweater' },
+        user: { name: 'cozy_corner', avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg', avatarHint: 'woman in sweater' },
         text: 'is the price negotiable?',
         time: '4m ago',
         unread: true,
@@ -218,7 +218,7 @@ const messages: Message[] = [
     {
         id: 36,
         type: 'message',
-        user: { name: 'sunny_styles', avatar: 'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=40&h=40&fit=crop', avatarHint: 'woman in sunglasses' },
+        user: { name: 'sunny_styles', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'woman in sunglasses' },
         text: 'Hi, would you ship to Canada?',
         time: '5m ago',
         unread: true,
@@ -228,7 +228,7 @@ const messages: Message[] = [
     {
         id: 27,
         type: 'bought',
-        user: { name: 'retrorevival', avatar: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=40&h=40&fit=crop', avatarHint: 'man smiling' },
+        user: { name: 'retrorevival', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'man smiling' },
         text: 'You bought this item for $28',
         price: '$28',
         time: '1m ago',
@@ -239,7 +239,7 @@ const messages: Message[] = [
     {
         id: 28,
         type: 'bought',
-        user: { name: 'urbanthreads', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'urbanthreads', avatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg', avatarHint: 'woman model' },
         text: 'You bought this item for $65',
         price: '$65',
         time: '2m ago',
@@ -250,7 +250,7 @@ const messages: Message[] = [
     {
         id: 29,
         type: 'bought',
-        user: { name: 'stylesource', avatar: 'https://images.unsplash.com/photo-1542206395-9feb3edaa68d?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
+        user: { name: 'stylesource', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman smiling' },
         text: 'You bought this item for $45',
         price: '$45',
         time: '3m ago',
@@ -261,7 +261,7 @@ const messages: Message[] = [
     {
         id: 30,
         type: 'bought',
-        user: { name: 'chicfinds', avatar: 'https://images.unsplash.com/photo-1521119989659-a83eee488004?w=40&h=40&fit=crop', avatarHint: 'woman portrait' },
+        user: { name: 'chicfinds', avatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg', avatarHint: 'woman portrait' },
         text: 'You bought this item for $120',
         price: '$120',
         time: '4m ago',
@@ -272,7 +272,7 @@ const messages: Message[] = [
     {
         id: 31,
         type: 'bought',
-        user: { name: 'nextup', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop', avatarHint: 'man smiling' },
+        user: { name: 'nextup', avatar: 'https://media-photos.depop.com/b0/32924431/1220363660_533d842ddc6d4866ae0956361d9de63e/U1.jpg', avatarHint: 'man smiling' },
         text: 'You bought this item for $32',
         price: '$32',
         time: '5m ago',
@@ -285,7 +285,7 @@ const messages: Message[] = [
         type: 'buyer_offer',
         user: {
           name: '5evak',
-          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop',
+          avatar: 'https://media-photos.depop.com/b1/280524958/2344797374_64b08a8e14a2414d8d565ac9ab600a13/U1.jpg',
           avatarHint: 'man profile'
         },
         text: 'Offer received',
@@ -300,7 +300,7 @@ const messages: Message[] = [
         type: 'buyer_offer',
         user: {
           name: 'payne_ella136',
-          avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop',
+          avatar: 'https://media-photos.depop.com/b1/5460631/2665916369_b9116adf1a1e49678ea5b99b7c7d2c2e/U1.jpg',
           avatarHint: 'woman smiling'
         },
         text: 'Offer received',
@@ -315,7 +315,7 @@ const messages: Message[] = [
         type: 'buyer_offer',
         user: {
           name: 'usretro',
-          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop',
+          avatar: 'https://media-photos.depop.com/b1/7925445/2336334378_9728740e32b644a9b4cdaae62f29a69c/U1.jpg',
           avatarHint: 'woman portrait'
         },
         text: 'Offer received',
@@ -330,7 +330,7 @@ const messages: Message[] = [
         type: 'buyer_offer',
         user: {
           name: 'thriftgod',
-          avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop',
+          avatar: 'https://media-photos.depop.com/b1/17534857/2411345722_a051d45695fa40cea80a77579dade3ce/U1.jpg',
           avatarHint: 'dog glasses'
         },
         text: 'Offer received',
@@ -345,7 +345,7 @@ const messages: Message[] = [
         type: 'buyer_offer',
         user: {
           name: 'stylequeen',
-          avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop',
+          avatar: 'https://media-photos.depop.com/b1/10967746/1527070493_7e17c00e47854b7c86f3b3cc675f41d5/U1.jpg',
           avatarHint: 'woman fashion model'
         },
         text: 'Offer received',
@@ -358,7 +358,7 @@ const messages: Message[] = [
     {
         id: 2,
         type: 'sold',
-        user: { name: 'buyer', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
+        user: { name: 'buyer', avatar: 'https://media-photos.depop.com/b0/24488266/873811200_d7f7e631796f49908aba5ca93d202d1c/U1.jpg', avatarHint: 'woman smiling' },
         text: 'You sold this item for £50',
         price: '£50',
         time: '20m ago',
@@ -369,7 +369,7 @@ const messages: Message[] = [
     {
         id: 18,
         type: 'sold',
-        user: { name: 'fashionista', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop', avatarHint: 'woman posing' },
+        user: { name: 'fashionista', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman posing' },
         text: 'You sold this item for $10',
         price: '$10',
         time: '1h ago',
@@ -380,7 +380,7 @@ const messages: Message[] = [
     {
         id: 19,
         type: 'sold',
-        user: { name: 'sneakerhead', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
+        user: { name: 'sneakerhead', avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg', avatarHint: 'woman portrait' },
         text: 'You sold this item for $85',
         price: '$85',
         time: '2h ago',
@@ -391,7 +391,7 @@ const messages: Message[] = [
     {
         id: 20,
         type: 'sold',
-        user: { name: 'vintagevibes', avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop', avatarHint: 'dog glasses' },
+        user: { name: 'vintagevibes', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'dog glasses' },
         text: 'You sold this item for $45',
         price: '$45',
         time: '3h ago',
@@ -402,7 +402,7 @@ const messages: Message[] = [
     {
         id: 21,
         type: 'sold',
-        user: { name: 'dresslover', avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop', avatarHint: 'woman fashion model' },
+        user: { name: 'dresslover', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'woman fashion model' },
         text: 'You sold this item for $30',
         price: '$30',
         time: '4h ago',
@@ -413,7 +413,7 @@ const messages: Message[] = [
     {
         id: 6,
         type: 'message',
-        user: { name: 'VintageFinds', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop', avatarHint: 'woman posing' },
+        user: { name: 'VintageFinds', avatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg', avatarHint: 'woman posing' },
         text: 'Is this still available?',
         time: '5h ago',
         unread: true,
@@ -423,7 +423,7 @@ const messages: Message[] = [
     {
         id: 7,
         type: 'message',
-        user: { name: 'RetroGems', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
+        user: { name: 'RetroGems', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman portrait' },
         text: 'Can you do a bundle deal?',
         time: '6h ago',
         unread: true,
@@ -433,7 +433,7 @@ const messages: Message[] = [
     {
         id: 8,
         type: 'message',
-        user: { name: 'StyleSavvy', avatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=50&h=50&fit=crop', avatarHint: 'woman looking away' },
+        user: { name: 'StyleSavvy', avatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg', avatarHint: 'woman looking away' },
         text: 'What are the measurements?',
         time: '7h ago',
         unread: true,
@@ -460,8 +460,8 @@ const messages: Message[] = [
     {
         id: 4,
         type: 'message',
-        user: { name: 'DenimDude', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man profile' },
-        text: 'Hey! What\'s the waist measurement on those jeans?',
+        user: { name: 'DenimDude', avatar: 'https://media-photos.depop.com/b0/32924431/1220363660_533d842ddc6d4866ae0956361d9de63e/U1.jpg', avatarHint: 'man profile' },
+        text: "Hey! What's the waist measurement on those jeans?",
         time: '3h ago',
         unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg',
@@ -470,7 +470,7 @@ const messages: Message[] = [
     {
         id: 5,
         type: 'outgoing_read',
-        user: { name: 'molly mae', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'molly mae', avatar: 'https://media-photos.depop.com/b1/280524958/2344797374_64b08a8e14a2414d8d565ac9ab600a13/U1.jpg', avatarHint: 'woman model' },
         text: 'You: Hi! Is this dress still available?',
         time: '4h ago',
         unread: false,
@@ -480,7 +480,7 @@ const messages: Message[] = [
     {
         id: 10,
         type: 'bought',
-        user: { name: 'seller3', avatar: 'https://images.unsplash.com/photo-1552058544-f2b08422138a?w=40&h=40&fit=crop', avatarHint: 'man portrait' },
+        user: { name: 'seller3', avatar: 'https://media-photos.depop.com/b1/5460631/2665916369_b9116adf1a1e49678ea5b99b7c7d2c2e/U1.jpg', avatarHint: 'man portrait' },
         text: 'You bought this item for £42',
         price: '£42',
         time: '2d ago',
@@ -491,7 +491,7 @@ const messages: Message[] = [
     {
         id: 11,
         type: 'bought',
-        user: { name: 'seller4', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
+        user: { name: 'seller4', avatar: 'https://media-photos.depop.com/b1/7925445/2336334378_9728740e32b644a9b4cdaae62f29a69c/U1.jpg', avatarHint: 'woman smiling' },
         text: 'You bought this item for £15',
         price: '£15',
         time: '2d ago',
@@ -502,7 +502,7 @@ const messages: Message[] = [
     {
         id: 12,
         type: 'bought',
-        user: { name: 'seller5', avatar: 'https://images.unsplash.com/photo-1488161628813-04466f872be2?w=40&h=40&fit=crop', avatarHint: 'man beanie' },
+        user: { name: 'seller5', avatar: 'https://media-photos.depop.com/b1/17534857/2411345722_a051d45695fa40cea80a77579dade3ce/U1.jpg', avatarHint: 'man beanie' },
         text: 'You bought this item for £90',
         price: '£90',
         time: '3d ago',
@@ -513,7 +513,7 @@ const messages: Message[] = [
     {
         id: 37,
         type: 'message',
-        user: { name: 'ThriftThreads', avatar: 'https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=40&h=40&fit=crop', avatarHint: 'woman yellow sweater' },
+        user: { name: 'ThriftThreads', avatar: 'https://media-photos.depop.com/b1/10967746/1527070493_7e17c00e47854b7c86f3b3cc675f41d5/U1.jpg', avatarHint: 'woman yellow sweater' },
         text: 'Can I get a discount for a bundle?',
         time: '4d ago',
         unread: false,
@@ -523,7 +523,7 @@ const messages: Message[] = [
     {
         id: 38,
         type: 'outgoing_read',
-        user: { name: 'grailed_gemz', avatar: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=40&h=40&fit=crop', avatarHint: 'man white t-shirt' },
+        user: { name: 'grailed_gemz', avatar: 'https://media-photos.depop.com/b0/24488266/873811200_d7f7e631796f49908aba5ca93d202d1c/U1.jpg', avatarHint: 'man white t-shirt' },
         text: 'You: Yep, still available!',
         time: '4d ago',
         unread: false,
@@ -533,7 +533,7 @@ const messages: Message[] = [
     {
         id: 39,
         type: 'bought',
-        user: { name: 'seller6', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=40&h=40&fit=crop', avatarHint: 'man portrait' },
+        user: { name: 'seller6', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'man portrait' },
         text: 'You bought this item for £25',
         price: '£25',
         time: '5d ago',
@@ -544,7 +544,7 @@ const messages: Message[] = [
     {
         id: 40,
         type: 'message',
-        user: { name: 'VintageVogue', avatar: 'https://images.unsplash.com/photo-1488426862026-39b1ac7075d4?w=40&h=40&fit=crop', avatarHint: 'woman red hat' },
+        user: { name: 'VintageVogue', avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg', avatarHint: 'woman red hat' },
         text: 'Do you have this in another size?',
         time: '5d ago',
         unread: false,
@@ -554,7 +554,7 @@ const messages: Message[] = [
     {
         id: 41,
         type: 'sold',
-        user: { name: 'past_buyer_6', avatar: 'https://images.unsplash.com/photo-1531123414780-f74242c2b052?w=40&h=40&fit=crop', avatarHint: 'woman portrait' },
+        user: { name: 'past_buyer_6', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'woman portrait' },
         text: 'You sold this item for $42',
         price: '$42',
         time: '5d ago',
@@ -565,7 +565,7 @@ const messages: Message[] = [
     {
         id: 42,
         type: 'message',
-        user: { name: '90s_Nostalgia', avatar: 'https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=40&h=40&fit=crop', avatarHint: 'woman bangs' },
+        user: { name: '90s_Nostalgia', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'woman bangs' },
         text: 'Could you post a picture of the back?',
         time: '6d ago',
         unread: false,
@@ -575,7 +575,7 @@ const messages: Message[] = [
     {
         id: 43,
         type: 'outgoing_read',
-        user: { name: 'style_hunter', avatar: 'https://images.unsplash.com/photo-1463453091185-61582044d556?w=40&h=40&fit=crop', avatarHint: 'man beard' },
+        user: { name: 'style_hunter', avatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg', avatarHint: 'man beard' },
         text: 'You: Sorry, it just sold!',
         time: '6d ago',
         unread: false,
@@ -585,7 +585,7 @@ const messages: Message[] = [
     {
         id: 44,
         type: 'bought',
-        user: { name: 'seller7', avatar: 'https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
+        user: { name: 'seller7', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman smiling' },
         text: 'You bought this item for £78',
         price: '£78',
         time: '1w ago',
@@ -596,7 +596,7 @@ const messages: Message[] = [
     {
         id: 22,
         type: 'sold',
-        user: { name: 'past_buyer_1', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop', avatarHint: 'woman portrait' },
+        user: { name: 'past_buyer_1', avatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg', avatarHint: 'woman portrait' },
         text: 'You sold this item for $35',
         price: '$35',
         time: '1w ago',
@@ -607,7 +607,7 @@ const messages: Message[] = [
     {
         id: 23,
         type: 'sold',
-        user: { name: 'past_buyer_2', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop', avatarHint: 'man smiling' },
+        user: { name: 'past_buyer_2', avatar: 'https://media-photos.depop.com/b0/32924431/1220363660_533d842ddc6d4866ae0956361d9de63e/U1.jpg', avatarHint: 'man smiling' },
         text: 'You sold this item for $18',
         price: '$18',
         time: '1w ago',
@@ -618,7 +618,7 @@ const messages: Message[] = [
     {
         id: 24,
         type: 'sold',
-        user: { name: 'past_buyer_3', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop', avatarHint: 'woman smiling' },
+        user: { name: 'past_buyer_3', avatar: 'https://media-photos.depop.com/b1/280524958/2344797374_64b08a8e14a2414d8d565ac9ab600a13/U1.jpg', avatarHint: 'woman smiling' },
         text: 'You sold this item for $22',
         price: '$22',
         time: '2w ago',
@@ -629,7 +629,7 @@ const messages: Message[] = [
     {
         id: 25,
         type: 'sold',
-        user: { name: 'past_buyer_4', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop', avatarHint: 'woman model' },
+        user: { name: 'past_buyer_4', avatar: 'https://media-photos.depop.com/b1/5460631/2665916369_b9116adf1a1e49678ea5b99b7c7d2c2e/U1.jpg', avatarHint: 'woman model' },
         text: 'You sold this item for $30',
         price: '$30',
         time: '2w ago',
@@ -640,7 +640,7 @@ const messages: Message[] = [
     {
         id: 26,
         type: 'sold',
-        user: { name: 'past_buyer_5', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop', avatarHint: 'woman posing' },
+        user: { name: 'past_buyer_5', avatar: 'https://media-photos.depop.com/b1/7925445/2336334378_9728740e32b644a9b4cdaae62f29a69c/U1.jpg', avatarHint: 'woman posing' },
         text: 'You sold this item for $60',
         price: '$60',
         time: '3w ago',
@@ -913,3 +913,5 @@ export default function TestingTab() {
     </div>
   );
 }
+
+    

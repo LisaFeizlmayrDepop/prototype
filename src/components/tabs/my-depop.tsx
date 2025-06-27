@@ -34,13 +34,13 @@ import { logButtonClick } from "@/lib/logger";
 const Section = ({ title, actionText = "See all", actionHref, children }: { title: string, actionText?: string, actionHref?: string, children: React.ReactNode }) => (
   <div className="space-y-3">
     <div className="flex justify-between items-center px-4">
-      <h2 className="font-bold text-base">{title}</h2>
+      <h2 className="font-bold text-lg">{title}</h2>
       {actionHref ? (
-        <Button variant="link" className="text-xs p-0 h-auto text-blue-600" asChild>
+        <Button variant="link" className="text-sm p-0 h-auto text-blue-600" asChild>
           <Link href={actionHref} target={actionHref.startsWith('http') ? '_blank' : undefined} rel={actionHref.startsWith('http') ? 'noopener noreferrer' : undefined}>{actionText}</Link>
         </Button>
       ) : (
-        <Button variant="link" className="text-xs p-0 h-auto text-blue-600">{actionText}</Button>
+        <Button variant="link" className="text-sm p-0 h-auto text-blue-600">{actionText}</Button>
       )}
     </div>
     {children}
@@ -56,18 +56,18 @@ const HorizontalScroller = ({ children }: { children: React.ReactNode }) => (
 const WelcomeChecklist = () => (
     <div className="bg-violet-100 text-violet-900 dark:bg-violet-900/50 dark:text-violet-200 rounded-2xl flex overflow-hidden cursor-pointer hover:bg-violet-200/80 dark:hover:bg-violet-900/70 transition-colors">
         <div className="p-4 flex-1 space-y-3">
-            <h3 className="font-bold text-base text-violet-900 dark:text-violet-100">Welcome checklist</h3>
-            <p className="text-xs">1/3 complete</p>
+            <h3 className="font-bold text-lg text-violet-900 dark:text-violet-100">Welcome checklist</h3>
+            <p className="text-sm">1/3 complete</p>
             <div className="flex gap-1.5 pt-1">
                 <div className="h-1.5 flex-1 rounded-full bg-violet-700 dark:bg-violet-400"></div>
                 <div className="h-1.5 flex-1 rounded-full bg-violet-300/50 dark:bg-violet-500/30"></div>
                 <div className="h-1.5 flex-1 rounded-full bg-violet-300/50 dark:bg-violet-500/30"></div>
             </div>
-            <p className="text-xs pt-1"><span className="font-bold">next:</span> tell us about you</p>
+            <p className="text-sm pt-1"><span className="font-bold">next:</span> tell us about you</p>
         </div>
         <div className="w-[120px] relative flex-shrink-0">
             <Image
-                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=400&fit=crop"
+                src="https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg"
                 alt="Woman in stylish outfit"
                 data-ai-hint="woman fashion"
                 fill
@@ -104,27 +104,27 @@ export default function MyDepopTab() {
         {
             id: 1,
             respondBy: 'Respond in 8 hrs 32 min',
-            item: { name: 'Branded T-shirt', reason: 'Item not as described', image: 'https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg', imageHint: 'patterned t-shirt' },
+            item: { name: 'Branded T-shirt', reason: 'Item not as described', image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', imageHint: 'patterned t-shirt' },
         },
         {
             id: 2,
             respondBy: 'Respond in 1 day 4 hrs',
-            item: { name: 'Vintage Jeans', reason: 'Not received', image: 'https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg', imageHint: 'denim jeans' },
+            item: { name: 'Vintage Jeans', reason: 'Not received', image: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', imageHint: 'denim jeans' },
         },
         {
             id: 3,
             respondBy: 'Respond in 2 days',
-            item: { name: 'Nike Sneakers', reason: 'Item not as described', image: 'https://media-photos.depop.com/b1/24152143/2609462785_23662cccfff645899930d6be27ba7985/P6.jpg', imageHint: 'red sneaker' },
+            item: { name: 'Nike Sneakers', reason: 'Item not as described', image: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg', imageHint: 'red sneaker' },
         },
         {
             id: 4,
             respondBy: 'Respond in 3 days',
-            item: { name: 'Summer Dress', reason: 'Damaged in transit', image: 'https://media-photos.depop.com/b1/24152143/2494047745_7520334f8d25482a8b6ce9b1c0cac190/P6.jpg', imageHint: 'summer dress' },
+            item: { name: 'Summer Dress', reason: 'Damaged in transit', image: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg', imageHint: 'summer dress' },
         },
         {
             id: 5,
             respondBy: 'Respond in 4 days',
-            item: { name: 'Leather Boots', reason: 'Not received', image: 'https://media-photos.depop.com/b1/24152143/2517881282_3ff3f92f8f154cde9381c2d836a5ec38/P6.jpg', imageHint: 'leather boots' },
+            item: { name: 'Leather Boots', reason: 'Not received', image: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg', imageHint: 'leather boots' },
         },
     ];
 
@@ -132,35 +132,35 @@ export default function MyDepopTab() {
       {
         id: 13,
         user: { name: '5evak' },
-        item: { description: 'Vintage T-Shirt', image: 'https://media-photos.depop.com/b1/24152143/2517960265_bf4b37b69d7b44068f090f05d325c96e/P6.jpg', imageHint: 'plain t-shirt' },
+        item: { description: 'Vintage T-Shirt', image: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg', imageHint: 'plain t-shirt' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 21 hours'
       },
       {
         id: 14,
         user: { name: 'payne_ella136' },
-        item: { description: 'Red Sneakers', image: 'https://media-photos.depop.com/b1/24152143/2517847698_995d168e81044c6eb734450cbc31e58d/P6.jpg', imageHint: 'red sneaker' },
+        item: { description: 'Red Sneakers', image: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg', imageHint: 'red sneaker' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 21 hours'
       },
       {
         id: 15,
         user: { name: 'usretro' },
-        item: { description: 'Vintage Denim Jeans', image: 'https://media-photos.depop.com/b1/24152143/2517917369_a3a37cc0048846feb37b253d3c73bd1f/P6.jpg', imageHint: 'denim jeans' },
+        item: { description: 'Vintage Denim Jeans', image: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', imageHint: 'denim jeans' },
         offerPrice: '$820.00',
         expiresIn: 'Expires in 14 hours'
       },
       {
         id: 16,
         user: { name: 'thriftgod' },
-        item: { description: 'Patterned T-Shirt', image: 'https://media-photos.depop.com/b1/24152143/2517970588_2990e88c546d478b89a252ca4b64ef9a/P6.jpg', imageHint: 'patterned t-shirt' },
+        item: { description: 'Patterned T-Shirt', image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', imageHint: 'patterned t-shirt' },
         offerPrice: '$55.00',
         expiresIn: 'Expires in 10 hours'
       },
       {
         id: 17,
         user: { name: 'stylequeen' },
-        item: { description: 'Brown Jacket', image: 'https://media-photos.depop.com/b1/24152143/1608236904_92fc36c58fbf42af9bdb0b4811ee0070/P6.jpg', imageHint: 'brown jacket' },
+        item: { description: 'Brown Jacket', image: 'https://media-photos.depop.com/b1/24152143/2517960263_c42bd9a23d26425fba401f50ad3a9d9e/P0.jpg', imageHint: 'brown jacket' },
         offerPrice: '$95.00',
         expiresIn: 'Expires in 18 hours'
       },
@@ -170,27 +170,27 @@ export default function MyDepopTab() {
         {
             id: 1,
             shipBy: 'Ship in 3 days',
-            item: { name: 'Branded T-shirt', details: '$10 • L', image: 'https://media-photos.depop.com/b1/24152143/1640306973_3f500ed37798476fa5c6b8ed7e37b8e9/P6.jpg', imageHint: 'patterned t-shirt' },
+            item: { name: 'Branded T-shirt', details: '$10 • L', image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', imageHint: 'patterned t-shirt' },
         },
         {
             id: 2,
             shipBy: 'Ship in 1 day',
-            item: { name: 'Nike Sneakers', details: '$85 • 9.5', image: 'https://media-photos.depop.com/b1/24152143/1642259431_a53e9afda2b34a92a492f0534f13a9c2/P6.jpg', imageHint: 'red sneaker' },
+            item: { name: 'Nike Sneakers', details: '$85 • 9.5', image: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg', imageHint: 'red sneaker' },
         },
         {
             id: 3,
             shipBy: 'Ship in 2 days',
-            item: { name: 'Vintage Denim Jacket', details: '$45 • M', image: 'https://media-photos.depop.com/b1/24152143/1647148394_914634dae6a64df39941613c662b0221/P6.jpg', imageHint: 'denim jacket' },
+            item: { name: 'Vintage Denim Jacket', details: '$45 • M', image: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', imageHint: 'denim jacket' },
         },
         {
             id: 4,
             shipBy: 'Ship in 4 days',
-            item: { name: 'Summer Dress', details: '$30 • S', image: 'https://media-photos.depop.com/b1/24152143/1648279966_a8ae8664d42e4222b835335f7551dc57/P6.jpg', imageHint: 'summer dress' },
+            item: { name: 'Summer Dress', details: '$30 • S', image: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg', imageHint: 'summer dress' },
         },
          {
             id: 5,
             shipBy: 'Ship in 1 day',
-            item: { name: 'Leather Boots', details: '$120 • 8', image: 'https://media-photos.depop.com/r1/24152143/1911746399_7d43422e79294fee8c268085992fed30/P6.jpg', imageHint: 'leather boots' },
+            item: { name: 'Leather Boots', details: '$120 • 8', image: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg', imageHint: 'leather boots' },
         },
     ];
 
@@ -248,7 +248,7 @@ export default function MyDepopTab() {
   return (
     <div className="animate-fade-in bg-background pb-24">
        <header className="px-4 flex justify-between items-center h-[45px] bg-white">
-        <h1 className="text-base font-bold font-headline">My Depop</h1>
+        <h1 className="text-lg font-bold font-headline">My Depop</h1>
         <Button variant="ghost" size="icon" className="h-9 w-9" asChild>
             <Link href="/settings">
                 <Settings className="w-6 h-6" />
@@ -259,21 +259,21 @@ export default function MyDepopTab() {
       <div className="px-4 pt-4 pb-6">
         <div className="bg-gradient-to-br from-violet-200 via-rose-200 to-amber-100 rounded-2xl p-6 flex flex-col items-center space-y-4">
             <Avatar className="h-28 w-28">
-                <AvatarImage src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=112&h=112&fit=crop" data-ai-hint="profile avatar" alt="ayla_vintage" />
+                <AvatarImage src="https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg" data-ai-hint="profile avatar" alt="ayla_vintage" />
                 <AvatarFallback>AV</AvatarFallback>
             </Avatar>
             <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold">ayla_vintage</h1>
+                <h1 className="text-lg font-bold">ayla_vintage</h1>
                 <CheckCircle className="w-6 h-6 text-white fill-blue-500" />
             </div>
             <div className="flex items-center gap-6 text-muted-foreground">
                 <div className="flex items-center gap-2">
                     <Tag className="w-4 h-4" />
-                    <p className="text-xs">231 active listings</p>
+                    <p className="text-sm">231 active listings</p>
                 </div>
                 <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4" />
-                    <p className="text-xs">London, UK</p>
+                    <p className="text-sm">London, UK</p>
                 </div>
             </div>
             <Button className="w-full max-w-sm font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full h-12 text-base mt-2" asChild>
@@ -336,15 +336,15 @@ export default function MyDepopTab() {
                                         <Image src={purchase.item.image} alt={purchase.item.name} data-ai-hint={purchase.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
                                     </div>
                                     <div>
-                                        <p className="font-bold text-xs">{purchase.item.name}</p>
+                                        <p className="font-bold text-sm">{purchase.item.name}</p>
                                         <p className="text-xs text-muted-foreground">Depop shipping</p>
                                     </div>
                                 </div>
                                 
                                 <div className="pt-1">
                                     <div className="flex justify-between items-center mb-1">
-                                        <p className="font-bold text-base">{purchase.status}</p>
-                                        <p className="text-xs text-muted-foreground">{purchase.eta}</p>
+                                        <p className="font-bold text-lg">{purchase.status}</p>
+                                        <p className="text-sm text-muted-foreground">{purchase.eta}</p>
                                     </div>
                                     <div className="relative h-8 flex items-center">
                                         <div className="w-full h-1.5 bg-muted rounded-full" />
@@ -387,7 +387,7 @@ export default function MyDepopTab() {
                                         <Image src={offer.item.image} alt={offer.item.description} data-ai-hint={offer.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
                                     </div>
                                     <div>
-                                        <p className="font-bold text-xs">{offer.item.description}</p>
+                                        <p className="font-bold text-sm">{offer.item.description}</p>
                                         <p className="text-xs text-muted-foreground">{offer.offerPrice} • {offer.user.name}</p>
                                     </div>
                                 </div>
@@ -420,7 +420,7 @@ export default function MyDepopTab() {
                                         <Image src={item.item.image} alt={item.item.name} data-ai-hint={item.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
                                     </div>
                                     <div>
-                                        <p className="font-bold text-xs">{item.item.name}</p>
+                                        <p className="font-bold text-sm">{item.item.name}</p>
                                         <p className="text-xs text-muted-foreground">{item.item.details}</p>
                                     </div>
                                 </div>
@@ -465,7 +465,7 @@ export default function MyDepopTab() {
                                         <Image src={item.item.image} alt={item.item.name} data-ai-hint={item.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
                                     </div>
                                     <div>
-                                        <p className="font-bold text-xs">{item.item.name}</p>
+                                        <p className="font-bold text-sm">{item.item.name}</p>
                                         <p className="text-xs text-muted-foreground">{item.item.reason}</p>
                                     </div>
                                 </div>
@@ -485,13 +485,13 @@ export default function MyDepopTab() {
                 <CardContent className="p-3 flex items-center justify-between cursor-pointer hover:bg-accent">
                     <div className="flex items-center gap-4">
                         <div>
-                            <p className="font-bold text-base">$348 <span className="text-xs font-normal text-muted-foreground">earned</span></p>
-                            <p className="text-xs text-muted-foreground">Last 30 days</p>
+                            <p className="font-bold text-lg">$348 <span className="text-sm font-normal text-muted-foreground">earned</span></p>
+                            <p className="text-sm text-muted-foreground">Last 30 days</p>
                         </div>
                         <div className="w-px h-10 bg-border"></div>
                         <div>
-                            <p className="font-bold text-base">$36.6k <span className="text-xs font-normal text-muted-foreground">potential revenue</span></p>
-                            <p className="text-xs text-muted-foreground">From 1527 active listings</p>
+                            <p className="font-bold text-lg">$36.6k <span className="text-sm font-normal text-muted-foreground">potential revenue</span></p>
+                            <p className="text-sm text-muted-foreground">From 1527 active listings</p>
                         </div>
                     </div>
                     <ChevronRight className="w-5 h-5 text-muted-foreground" />
@@ -532,3 +532,5 @@ export default function MyDepopTab() {
     </div>
   );
 }
+
+    

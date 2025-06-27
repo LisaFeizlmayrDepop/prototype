@@ -32,7 +32,7 @@ const issueData: IssueItem[] = [
         item: { 
             name: 'Branded T-shirt', 
             reason: 'Item not as described',
-            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
             imageHint: 'patterned t-shirt'
         },
     },
@@ -42,7 +42,7 @@ const issueData: IssueItem[] = [
         item: { 
             name: 'Vintage Jeans', 
             reason: 'Not received',
-            image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
             imageHint: 'denim jeans'
         },
     },
@@ -52,7 +52,7 @@ const issueData: IssueItem[] = [
         item: { 
             name: 'Nike Sneakers', 
             reason: 'Item not as described',
-            image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
             imageHint: 'red sneaker'
         },
     },
@@ -62,7 +62,7 @@ const issueData: IssueItem[] = [
         item: { 
             name: 'Summer Dress', 
             reason: 'Damaged in transit',
-            image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
             imageHint: 'summer dress'
         },
     },
@@ -72,7 +72,7 @@ const issueData: IssueItem[] = [
         item: { 
             name: 'Leather Boots', 
             reason: 'Not received',
-            image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg',
             imageHint: 'leather boots'
         },
     },
@@ -87,8 +87,8 @@ const IssueItemCard = ({ item }: { item: IssueItem }) => (
         <div className="flex-grow space-y-3">
             <p className="text-destructive text-xs font-bold">{item.respondBy}</p>
             <div>
-                <p className="font-bold text-xs">{item.item.name}</p>
-                <p className="text-xs text-muted-foreground">{item.item.reason}</p>
+                <p className="font-bold text-base">{item.item.name}</p>
+                <p className="text-sm text-muted-foreground">{item.item.reason}</p>
             </div>
             <Button size="sm" className="h-9 bg-foreground text-background hover:bg-foreground/90 font-bold px-4" asChild>
                 <Link href="https://depophelp.zendesk.com/hc/en-gb/articles/4417835938577-Resolution-Centre-for-buyers" target="_blank" rel="noopener noreferrer">
@@ -117,7 +117,7 @@ function IssuesPageContent({ onBack }: { onBack: () => void }) {
                 <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={onBack}>
                     <ChevronLeft className="w-6 h-6" />
                 </Button>
-                <h1 className="text-base font-bold">Order issues {showIssues && `(${disputeCount})`}</h1>
+                <h1 className="text-lg font-bold">Order issues {showIssues && `(${disputeCount})`}</h1>
             </header>
             
             <main>
@@ -155,3 +155,5 @@ export default function IssuesRoute() {
         </div>
     );
 }
+
+    

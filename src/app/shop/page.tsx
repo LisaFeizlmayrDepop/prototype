@@ -12,14 +12,14 @@ import { Card, CardContent } from '@/components/ui/card';
 import FloatingActionButtons from '@/components/floating-action-buttons';
 
 const listings = [
-    { id: 1, src: "https://images.unsplash.com/photo-1619485188830-449776999a94?w=500&h=500&fit=crop", hint: "orange bandana", views: 141 },
-    { id: 2, src: "https://images.unsplash.com/photo-1594252159518-84233810c3b5?w=500&h=500&fit=crop", hint: "baseball bandana", views: 389 },
-    { id: 3, src: "https://images.unsplash.com/photo-1622470438338-e69c5365e63b?w=500&h=500&fit=crop", hint: "blue t-shirt", views: 331 },
-    { id: 4, src: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&h=500&fit=crop", hint: "graphic t-shirt", views: 658 },
-    { id: 5, src: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&h=500&fit=crop", hint: 'black t-shirt', views: 606 },
-    { id: 6, src: "https://images.unsplash.com/photo-1554967533-b1567a978a48?w=500&h=500&fit=crop", hint: "nature t-shirt", views: 452 },
-    { id: 7, src: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop", hint: "white t-shirt", views: 720 },
-    { id: 8, src: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&h=500&fit=crop", hint: "black hoodie", views: 510 },
+    { id: 1, src: "https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg", hint: "orange bandana", views: 141 },
+    { id: 2, src: "https://media-photos.depop.com/b1/24152143/2471709983_6fbcb1f4e61a4d0088c7c411f55652bc/P0.jpg", hint: "baseball bandana", views: 389 },
+    { id: 3, src: "https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg", hint: "blue t-shirt", views: 331 },
+    { id: 4, src: "https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg", hint: "graphic t-shirt", views: 658 },
+    { id: 5, src: "https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg", hint: 'black t-shirt', views: 606 },
+    { id: 6, src: "https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg", hint: "nature t-shirt", views: 452 },
+    { id: 7, src: "https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg", hint: "white t-shirt", views: 720 },
+    { id: 8, src: "https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg", hint: "black hoodie", views: 510 },
 ];
 
 function ShopPageContent({ onBack }: { onBack: () => void }) {
@@ -32,7 +32,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                     </Button>
                 </div>
                 <div className="flex items-center gap-2">
-                    <h1 className="text-base font-bold">ayla_vintage</h1>
+                    <h1 className="text-lg font-bold">ayla_vintage</h1>
                     <CheckCircle className="w-5 h-5 text-blue-500 fill-blue-500 text-white" />
                 </div>
                 <div className="absolute right-2 flex items-center gap-1">
@@ -45,7 +45,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                 <div className="flex items-center gap-4">
                     <div className="relative">
                         <Avatar className="h-16 w-16">
-                            <AvatarImage src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=64&h=64&fit=crop" data-ai-hint="profile avatar" alt="ayla_vintage" />
+                            <AvatarImage src="https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg" data-ai-hint="profile avatar" alt="ayla_vintage" />
                             <AvatarFallback>AV</AvatarFallback>
                         </Avatar>
                         <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-px">
@@ -54,19 +54,19 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                     </div>
                     <div className="flex-grow flex justify-around items-center text-center">
                         <div>
-                            <p className="font-bold text-base">23k</p>
-                            <p className="text-xs text-muted-foreground">followers</p>
+                            <p className="font-bold text-lg">23k</p>
+                            <p className="text-sm text-muted-foreground">followers</p>
                         </div>
                         <div>
-                            <p className="font-bold text-base">177</p>
-                            <p className="text-xs text-muted-foreground">following</p>
+                            <p className="font-bold text-lg">177</p>
+                            <p className="text-sm text-muted-foreground">following</p>
                         </div>
                         <div>
                             <div className="flex items-center gap-1 justify-center">
-                                <p className="font-bold text-base">5</p>
+                                <p className="font-bold text-lg">5</p>
                                 <Star className="w-4 h-4 fill-current text-current" />
                             </div>
-                            <p className="text-xs text-muted-foreground">1998 reviews</p>
+                            <p className="text-sm text-muted-foreground">1998 reviews</p>
                         </div>
                     </div>
                 </div>
@@ -74,7 +74,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                     <Tag className="w-4 h-4 text-muted-foreground" />
                     <span className="font-semibold">4187 sold</span>
                 </div>
-                <p className="mt-3 text-xs">
+                <p className="mt-3 text-sm">
                     Long Island Based Vintage Shop 🗽... <button className="font-bold">more</button>
                 </p>
             </div>
@@ -84,13 +84,13 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                     <CardContent className="p-3 flex items-center justify-between cursor-pointer hover:bg-accent">
                        <div className="flex items-center gap-4">
                             <div>
-                                <p className="font-bold text-base">$348 <span className="text-xs font-normal text-muted-foreground">earned</span></p>
-                                <p className="text-xs text-muted-foreground">Last 30 days</p>
+                                <p className="font-bold text-lg">$348 <span className="text-sm font-normal text-muted-foreground">earned</span></p>
+                                <p className="text-sm text-muted-foreground">Last 30 days</p>
                             </div>
                             <div className="w-px h-10 bg-border"></div>
                             <div>
-                                <p className="font-bold text-base">$36.6k <span className="text-xs font-normal text-muted-foreground">potential revenue</span></p>
-                                <p className="text-xs text-muted-foreground">From 1527 active listings</p>
+                                <p className="font-bold text-lg">$36.6k <span className="text-sm font-normal text-muted-foreground">potential revenue</span></p>
+                                <p className="text-sm text-muted-foreground">From 1527 active listings</p>
                             </div>
                        </div>
                        <ChevronRight className="w-5 h-5 text-muted-foreground" />
@@ -99,7 +99,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
             </div>
             
             <div className="p-4 flex justify-between items-center">
-                <h2 className="font-bold text-base">Active (1527 listings)</h2>
+                <h2 className="font-bold text-lg">Active (1527 listings)</h2>
                 <Button variant="outline" size="icon" className="h-9 w-9">
                     <SlidersHorizontal className="w-4 h-4" />
                 </Button>
@@ -141,3 +141,5 @@ export default function ShopRoute() {
         </div>
     );
 }
+
+    

@@ -33,7 +33,7 @@ export default function AppContent() {
     setIsMounted(true);
   }, []);
   
-  const hasUnreadInbox = isMounted && (purchaseCount > 0 || messageCount > 0 || depopMessageCount > 0 || offerCount > 0 || sellerOfferCount > 0);
+  const hasUnreadInbox = isMounted && (purchaseCount > 0 || messageCount > 0 || depopMessageCount > 0 || offerCount > 0 || sellerOfferCount > 0 || saleCount > 0);
   const hasUnreadMyDepop = isMounted && (saleCount > 0 || disputeCount > 0);
 
 

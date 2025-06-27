@@ -29,6 +29,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from "@/contexts/simulation-context";
 import React from "react";
+import { logButtonClick } from "@/lib/logger";
 
 const Section = ({ title, actionText = "See all", actionHref, children }: { title: string, actionText?: string, actionHref?: string, children: React.ReactNode }) => (
   <div className="space-y-3">
@@ -92,6 +93,10 @@ export default function MyDepopTab() {
 
     const handleAcceptOffer = (offerId: number) => {
         setAcceptedOffers(prev => new Set(prev).add(offerId));
+    };
+
+    const handleViewShopClick = () => {
+        logButtonClick('View shop', 'My Depop');
     };
 
 
@@ -272,7 +277,7 @@ export default function MyDepopTab() {
                 </div>
             </div>
             <Button className="w-full max-w-sm font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full h-12 text-base mt-2" asChild>
-                <Link href="/shop">View shop</Link>
+                <Link href="/shop" onClick={handleViewShopClick}>View shop</Link>
             </Button>
         </div>
       </div>

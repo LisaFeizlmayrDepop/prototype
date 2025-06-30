@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -5,7 +6,8 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
-import { X, Copy, Folder, Camera } from 'lucide-react';
+import { X, Copy, Folder, Camera, ChevronRight } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
 export default function SellTab() {
     const router = useRouter();
@@ -68,16 +70,75 @@ export default function SellTab() {
                 <div className="space-y-5">
                     <h2 className="text-lg font-bold">Info</h2>
                     <div className="flex justify-between items-center">
-                        <p className="font-bold text-base">Category</p>
+                        <p className="text-base">Category</p>
                         <Button variant="outline" className="rounded-full text-sm font-normal px-6 border-neutral-300">Select</Button>
                     </div>
                     <div className="flex justify-between items-center">
-                        <p className="font-bold text-base">Brand</p>
+                        <p className="text-base">Brand</p>
                         <Button variant="outline" className="rounded-full text-sm font-normal px-6 border-neutral-300">Select</Button>
                     </div>
                     <div className="flex justify-between items-center">
-                        <p className="font-bold text-base">Condition</p>
+                        <p className="text-base">Condition</p>
                         <Button variant="outline" className="rounded-full text-sm font-normal px-6 border-neutral-300">Select</Button>
+                    </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-3">
+                    <h2 className="text-lg font-bold">Price</h2>
+                    <div className="relative flex items-center">
+                        <span className="absolute left-3 text-base text-muted-foreground">£</span>
+                        <Input 
+                            placeholder="0.00" 
+                            className="pl-7 text-base border-neutral-300 focus-visible:ring-black h-12"
+                        />
+                    </div>
+                    <div className="bg-blue-100 border-none text-blue-900 p-2.5 rounded-lg flex items-center justify-between text-sm">
+                        <div className="flex items-center gap-2">
+                            <span role="img" aria-label="party popper">🎉</span>
+                            <p className="font-semibold">No selling fees</p>
+                            <a href="#" className="underline font-semibold">More info</a>
+                        </div>
+                        <Button variant="ghost" size="icon" className="h-6 w-6 text-blue-900 hover:bg-blue-200">
+                            <X className="w-4 h-4" />
+                        </Button>
+                    </div>
+                </div>
+
+                <Separator />
+                
+                <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                        <h2 className="text-lg font-bold">Shipping</h2>
+                        <Button variant="link" className="text-blue-600 p-0 h-auto text-sm font-bold">Change</Button>
+                    </div>
+                    <p className="text-xs text-muted-foreground">You can change your shipping method in your shipping settings.</p>
+
+                    <div className="pt-2">
+                        <button className="flex justify-between items-center w-full py-3">
+                            <p className="text-base">Parcel size</p>
+                            <div className="flex items-center text-muted-foreground text-base">
+                                <span>Select</span>
+                                <ChevronRight className="w-5 h-5 ml-2 text-muted-foreground/70" />
+                            </div>
+                        </button>
+                        <Separator/>
+                        <button className="flex justify-between items-center w-full py-3">
+                            <p className="text-base">Worldwide</p>
+                            <div className="flex items-center text-muted-foreground text-base">
+                                <span>Optional</span>
+                                <ChevronRight className="w-5 h-5 ml-2 text-muted-foreground/70" />
+                            </div>
+                        </button>
+                        <Separator/>
+                        <button className="flex justify-between items-center w-full py-3">
+                            <p className="text-base">Shipping from</p>
+                            <div className="flex items-center text-muted-foreground text-base">
+                                <span>London, GB</span>
+                                <ChevronRight className="w-5 h-5 ml-2 text-muted-foreground/70" />
+                            </div>
+                        </button>
                     </div>
                 </div>
             </main>

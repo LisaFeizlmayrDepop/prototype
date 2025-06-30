@@ -188,7 +188,7 @@ export default function HomeTab() {
             <div className="grid grid-cols-2 gap-4">
               {suggestedItems.map((item) => (
                 <div key={item.id} className="group">
-                  <div className="relative aspect-square w-full rounded-lg overflow-hidden">
+                  <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden">
                     <Image src={item.src} alt={item.hint} data-ai-hint={item.hint} fill className="object-cover" />
                     <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 bg-black/30 hover:bg-black/50 text-white rounded-full">
                        <Heart className="w-5 h-5" />

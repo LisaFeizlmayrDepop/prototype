@@ -15,7 +15,7 @@ export default function DiscoverTab() {
         <div className="flex items-center gap-3">
           <div className="relative flex-grow">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input placeholder="Search for anything" className="pl-10 bg-muted border-none rounded-lg h-10" />
+            <Input placeholder="Search for everything" className="pl-10 bg-muted border-none rounded-lg h-10" />
           </div>
           <button className="focus:outline-none p-1">
             <Heart className="h-6 w-6 text-foreground" />

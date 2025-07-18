@@ -33,7 +33,7 @@ export default function AppContent() {
     setIsMounted(true);
   }, []);
   
-  const hasUnreadInbox = isMounted && (purchaseCount > 0 || messageCount > 0 || depopMessageCount > 0 || offerCount > 0 || sellerOfferCount > 0 || saleCount > 0);
+  const unreadInboxCount = isMounted ? purchaseCount + messageCount + depopMessageCount + offerCount + sellerOfferCount + saleCount : 0;
   const hasUnreadMyDepop = isMounted && (saleCount > 0 || disputeCount > 0);
 
 
@@ -66,7 +66,7 @@ export default function AppContent() {
         <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
           {renderContent()}
         </div>
-        <BottomNav activeTab={activeTab} setActiveTab={handleSetTab} hasUnreadInbox={hasUnreadInbox} hasUnreadMyDepop={hasUnreadMyDepop} />
+        <BottomNav activeTab={activeTab} setActiveTab={handleSetTab} unreadInboxCount={unreadInboxCount} hasUnreadMyDepop={hasUnreadMyDepop} />
         <FloatingActionButtons />
       </div>
     </div>

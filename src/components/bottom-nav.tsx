@@ -11,7 +11,7 @@ type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile' | 'testing';
 interface BottomNavProps {
   activeTab: Tab;
   setActiveTab: (tab: Tab) => void;
-  hasUnreadInbox?: boolean;
+  unreadInboxCount?: number;
   hasUnreadMyDepop?: boolean;
 }
 
@@ -26,7 +26,7 @@ const baseNavItems = [
 const testingNavItem = { id: 'testing', label: 'Testing', icon: FlaskConical } as const;
 
 
-export default function BottomNav({ activeTab, setActiveTab, hasUnreadInbox, hasUnreadMyDepop }: BottomNavProps) {
+export default function BottomNav({ activeTab, setActiveTab, unreadInboxCount = 0, hasUnreadMyDepop }: BottomNavProps) {
   const { showTestingTab } = useSimulation();
 
   const navItems = showTestingTab ? [...baseNavItems, testingNavItem] : baseNavItems;
@@ -52,8 +52,10 @@ export default function BottomNav({ activeTab, setActiveTab, hasUnreadInbox, has
                 )}
                 fill={(isActive && ['home', 'inbox', 'profile'].includes(item.id)) ? 'currentColor' : 'none'}
               />
-              {item.id === 'inbox' && hasUnreadInbox && (
-                <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
+              {item.id === 'inbox' && unreadInboxCount > 0 && (
+                <div className="absolute -top-1.5 -right-2.5 flex items-center justify-center min-w-[18px] h-4 px-1 text-xs font-bold text-white bg-red-500 rounded-full border-2 border-background">
+                  {unreadInboxCount}
+                </div>
               )}
                {item.id === 'profile' && hasUnreadMyDepop && (
                 <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />

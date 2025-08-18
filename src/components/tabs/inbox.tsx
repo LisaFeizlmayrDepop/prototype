@@ -676,13 +676,13 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("truncate text-xs text-foreground", msg.unread ? "font-bold" : "font-normal")}>👛 {msg.text}</p>;
+                return <p className={cn("truncate text-xs text-foreground", "font-normal")}>👛 {msg.text}</p>;
             case 'sold':
-                return <p className={cn("truncate text-xs text-foreground", msg.unread ? "font-bold" : "font-normal")}>🎉 {msg.text}</p>;
+                return <p className={cn("truncate text-xs text-foreground", "font-normal")}>🎉 {msg.text}</p>;
             case 'buyer_offer':
-                return <p className="flex items-center gap-1.5 text-xs font-bold"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
+                return <p className="flex items-center gap-1.5 text-xs font-normal"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className="flex items-center gap-1.5 text-xs font-bold"><Ticket className="h-4 w-4" /><span>Sent you a special offer</span></p>;
+                return <p className="flex items-center gap-1.5 text-xs font-normal"><Ticket className="h-4 w-4" /><span>Sent you a special offer</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
@@ -691,12 +691,12 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                     </div>
                 );
             case 'message':
-                 return <p className={cn("text-xs text-[#262626] truncate", msg.unread ? "font-[700]" : "font-[400]")}>{msg.text}</p>;
+                 return <p className={cn("text-xs text-[#262626] truncate", "font-normal")}>{msg.text}</p>;
             case 'depop_message':
             case 'special_offer':
             case 'dismissed_offer':
             default:
-                return <p className={cn("text-xs text-muted-foreground truncate", msg.unread ? "font-bold" : "font-normal")}>{msg.text}</p>;
+                return <p className={cn("text-xs text-muted-foreground truncate", "font-normal")}>{msg.text}</p>;
         }
     };
     
@@ -730,10 +730,10 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1.5">
-                    <p className={cn("truncate text-xs text-[#262626]", msg.unread ? "font-[700]" : "font-[400]")}>{msg.user.name}</p>
+                    <p className={cn("truncate text-xs text-[#262626]", "font-normal")}>{msg.user.name}</p>
                 </div>
                 {renderContent()}
-                <p className="text-xs font-[400] text-[#747474] mt-0.5">{msg.time}</p>
+                <p className="text-xs font-normal text-[#747474] mt-0.5">{msg.time}</p>
             </div>
         </li>
     );
@@ -756,7 +756,7 @@ export default function InboxTab() {
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-between border-b">
           <div className="w-1/3"></div>
           <div className="w-1/3 text-center">
-            <h1 className="text-base font-bold">Inbox</h1>
+            <h1 className="text-base font-normal">Inbox</h1>
           </div>
           <div className="w-1/3 flex items-center gap-0 justify-end">
               <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
@@ -836,7 +836,7 @@ export default function InboxTab() {
               {header}
               <div className="flex-grow flex flex-col items-center justify-center text-center p-8 text-muted-foreground">
                 <Mail className="w-16 h-16 mb-4 text-muted-foreground" />
-                <h2 className="text-lg font-bold text-foreground">Your inbox is empty</h2>
+                <h2 className="text-lg font-normal text-foreground">Your inbox is empty</h2>
                 <p>Messages from buyers and sellers will appear here.</p>
               </div>
           </div>
@@ -858,10 +858,10 @@ export default function InboxTab() {
                 <Link href="/offers" className="block cursor-pointer">
                     <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">
                         <Copy className="w-6 h-6 text-foreground" />
-                        <span className="font-bold flex-grow text-xs">Respond to offers</span>
+                        <span className="font-normal flex-grow text-xs">Respond to offers</span>
                         <div className="flex items-center gap-1.5">
                             <div className="w-2 h-2 bg-destructive rounded-full"></div>
-                            <span className="text-destructive font-semibold text-xs">{offerCount} to action</span>
+                            <span className="text-destructive font-normal text-xs">{offerCount} to action</span>
                         </div>
                         <ChevronRight className="w-5 h-5 text-muted-foreground" />
                     </div>
@@ -881,4 +881,5 @@ export default function InboxTab() {
     
 
     
+
 

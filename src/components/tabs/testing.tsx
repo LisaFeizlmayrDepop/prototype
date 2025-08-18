@@ -172,7 +172,7 @@ export default function TestingTab() {
 
   
   const header = (
-      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-2.5 py-2 flex justify-between items-center">
+      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-between">
           <div className="w-1/3">
             <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.back()}>
                 <ChevronLeft className="w-6 h-6" />
@@ -222,9 +222,9 @@ export default function TestingTab() {
         {header}
         
         {isMounted && offerCount > 0 && (
-            <div className="px-4 py-3 border-b">
+            <div className="px-4 py-3">
                 <Link href="/offers" className="block cursor-pointer">
-                    <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">
+                    <div className="bg-white border rounded-lg p-3 flex items-center gap-3 hover:bg-gray-50">
                         <Copy className="w-6 h-6 text-[#262626]" />
                         <span className="font-normal flex-grow text-xs text-[#262626]">Respond to offers</span>
                         <div className="flex items-center gap-1.5">

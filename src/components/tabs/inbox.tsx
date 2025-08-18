@@ -677,18 +677,18 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("truncate text-xs text-[#262626]", isUnread ? "font-bold" : "font-normal")}>👛 {msg.text}</p>;
+                return <p className={cn("truncate text-xs", isUnread ? "font-bold" : "font-normal", "text-[#262626]")}>👛 {msg.text}</p>;
             case 'sold':
-                return <p className={cn("truncate text-xs text-[#262626]", isUnread ? "font-bold" : "font-normal")}>🎉 {msg.text}</p>;
+                return <p className={cn("truncate text-xs", isUnread ? "font-bold" : "font-normal", "text-[#262626]")}>🎉 {msg.text}</p>;
             case 'buyer_offer':
-                return <p className={cn("flex items-center gap-1.5 text-xs text-[#262626]", isUnread ? "font-bold" : "font-normal")}><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
+                return <p className={cn("flex items-center gap-1.5 text-xs", isUnread ? "font-bold" : "font-normal", "text-[#262626]")}><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className={cn("flex items-center gap-1.5 text-xs text-[#262626]", isUnread ? "font-bold" : "font-normal")}><Ticket className="h-4 w-4" /><span>Sent you a special offer</span></p>;
+                return <p className={cn("flex items-center gap-1.5 text-xs", isUnread ? "font-bold" : "font-normal", "text-[#262626]")}><Ticket className="h-4 w-4" /><span>Sent you a special offer</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
                         <CheckCheck className="h-4 w-4 text-[#262626]" />
-                        <p className="truncate text-xs text-[#262626] font-normal">{msg.text}</p>
+                        <p className={cn("truncate text-xs font-normal", "text-[#262626]")}>{msg.text}</p>
                     </div>
                 );
             case 'message':
@@ -696,7 +696,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'special_offer':
             case 'dismissed_offer':
             default:
-                return <p className={cn("text-xs text-[#262626] truncate", isUnread ? "font-bold" : "font-normal")}>{msg.text}</p>;
+                return <p className={cn("text-xs truncate", isUnread ? "font-bold" : "font-normal", "text-[#262626]")}>{msg.text}</p>;
         }
     };
     
@@ -731,7 +731,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1.5">
                     {isUnread && <div className="w-2 h-2 rounded-full bg-red-500 flex-shrink-0"></div>}
-                    <p className={cn("truncate text-xs text-[#262626]", isUnread ? "font-bold" : "font-normal")}>{msg.user.name}</p>
+                    <p className={cn("truncate text-xs", isUnread ? "font-bold" : "font-normal", "text-[#262626]")}>{msg.user.name}</p>
                 </div>
                 {renderContent()}
                 <p className="text-xs font-normal text-[#747474] mt-0.5">{msg.time}</p>
@@ -855,9 +855,9 @@ export default function InboxTab() {
         {header}
         
         {isMounted && offerCount > 0 && !showUnreadOnly && (
-            <div className="px-4 py-3 border-b">
+            <div className="px-4 py-3">
                 <Link href="/offers" className="block cursor-pointer">
-                    <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">
+                    <div className="bg-white border rounded-lg p-3 flex items-center gap-3 hover:bg-gray-50">
                         <Copy className="w-6 h-6 text-[#262626]" />
                         <span className="font-normal flex-grow text-xs text-[#262626]">Respond to offers</span>
                         <div className="flex items-center gap-1.5">

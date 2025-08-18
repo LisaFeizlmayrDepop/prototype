@@ -731,7 +731,7 @@ export default function InboxTab() {
   const header = (
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-2 flex justify-between items-center border-b">
           <div className="w-20"></div> {/* Spacer */}
-          <h1 className="text-lg font-bold text-center">Inbox</h1>
+          <h1 className="text-base font-bold text-center">Inbox</h1>
           <div className="flex items-center gap-0 w-20 justify-end">
               <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
                   <Filter className="w-6 h-6" />

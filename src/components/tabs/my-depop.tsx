@@ -264,7 +264,7 @@ export default function MyDepopTab() {
             </Avatar>
             <div className="flex items-center gap-2">
                 <h1 className="text-lg font-bold">ayla_vintage</h1>
-                <Image src="https://contentful.depop.com/ctful/images/brands/verified-badge.svg" alt="Verified" width={24} height={24} />
+                <CheckCircle className="w-5 h-5 text-[#262626] fill-[#262626]" />
             </div>
             <div className="flex items-center gap-6 text-muted-foreground">
                 <div className="flex items-center gap-2">
@@ -532,3 +532,5 @@ export default function MyDepopTab() {
     </div>
   );
 }
+
+    

@@ -111,7 +111,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                 return <p className="text-sm text-muted-foreground truncate">{msg.text}</p>;
             case 'message':
             default:
-                 return <p className={cn("text-sm truncate", msg.unread ? "text-foreground font-bold" : "text-muted-foreground")}>{msg.text}</p>;
+                 return <p className={cn("truncate text-sm", msg.unread ? "text-foreground font-bold" : "text-muted-foreground")}>{msg.text}</p>;
         }
     };
 
@@ -142,7 +142,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                 <div className="flex items-center gap-1.5">
                     <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal")}>{msg.user.name}</p>
                     {msg.user.verified && (
-                        <Image src="https://contentful.depop.com/ctful/images/brands/verified-badge.svg" alt="Verified" width={16} height={16} />
+                        <CheckCircle className="w-4 h-4 text-[#262626] fill-[#262626]" />
                     )}
                 </div>
                 {renderContent()}

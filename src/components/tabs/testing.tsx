@@ -71,7 +71,7 @@ const messages: Message[] = [
     {
         id: 5,
         type: 'depop_message',
-        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D', verified: true },
+        user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo', verified: true },
         text: 'Your issue has been resolved! We appreciate your patience on this.',
         time: '6d',
         unread: false,
@@ -188,3 +188,5 @@ export default function TestingTab() {
     </div>
   );
 }
+
+    

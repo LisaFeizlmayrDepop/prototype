@@ -165,7 +165,7 @@ const messages: Message[] = [
     {
         id: 46,
         type: 'depop_message',
-        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo' },
         text: 'Your payout is on the way!',
         time: '1m ago',
         unread: true,
@@ -173,7 +173,7 @@ const messages: Message[] = [
     {
         id: 47,
         type: 'depop_message',
-        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo' },
         text: 'Action required: Please verify your identity.',
         time: '2m ago',
         unread: true,
@@ -181,7 +181,7 @@ const messages: Message[] = [
     {
         id: 48,
         type: 'depop_message',
-        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo' },
         text: 'Fee-free selling starts this weekend!',
         time: '3m ago',
         unread: true,
@@ -455,7 +455,7 @@ const messages: Message[] = [
     {
         id: 3,
         type: 'depop_message',
-        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo' },
         text: 'Important update: Our selling fees are changing.',
         time: '1h ago',
         unread: false,
@@ -463,7 +463,7 @@ const messages: Message[] = [
     {
         id: 45,
         type: 'depop_message',
-        user: { name: 'Depop', avatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D', avatarHint: 'Depop logo D' },
+        user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo' },
         text: 'Reminder: Update your shipping preferences.',
         time: '1w ago',
         unread: false,
@@ -851,5 +851,7 @@ export default function InboxTab() {
     </div>
   );
 }
+
+    
 
     

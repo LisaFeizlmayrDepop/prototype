@@ -89,8 +89,8 @@ const chats = {
     },
     '3': { // Depop message
         username: 'Depop',
-        userAvatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D',
-        userAvatarHint: 'Depop logo D',
+        userAvatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg',
+        userAvatarHint: 'Depop logo',
         item: null,
         messages: [
             { type: 'date', content: 'June 1 2024' },
@@ -866,5 +866,7 @@ const ChatPage = () => {
 }
 
 export default ChatPage;
+
+    
 
     

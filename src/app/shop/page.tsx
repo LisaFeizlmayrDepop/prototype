@@ -33,7 +33,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                 </div>
                 <div className="flex items-center gap-2">
                     <h1 className="text-lg font-bold">ayla_vintage</h1>
-                    <CheckCircle className="w-5 h-5 text-blue-500 fill-blue-500 text-white" />
+                    <CheckCircle className="w-5 h-5 text-[#3D37BD] fill-[#3D37BD]" />
                 </div>
                 <div className="absolute right-2 flex items-center gap-1">
                     <Button variant="ghost" size="icon" className="h-9 w-9"><Plus className="w-5 h-5" /></Button>
@@ -49,7 +49,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                             <AvatarFallback>AV</AvatarFallback>
                         </Avatar>
                         <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-px">
-                           <CheckCircle className="w-5 h-5 text-blue-500 fill-blue-500 text-white" />
+                           <CheckCircle className="w-5 h-5 text-[#3D37BD] fill-[#3D37BD]" />
                         </div>
                     </div>
                     <div className="flex-grow flex justify-around items-center text-center">

@@ -142,7 +142,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                 <div className="flex items-center gap-1.5">
                     <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal")}>{msg.user.name}</p>
                     {msg.user.verified && (
-                        <CheckCircle className="w-4 h-4 text-[#262626] fill-[#262626]" />
+                        <CheckCircle className="w-4 h-4 text-[#3D37BD] fill-[#3D37BD]" />
                     )}
                 </div>
                 {renderContent()}

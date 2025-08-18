@@ -264,7 +264,7 @@ export default function MyDepopTab() {
             </Avatar>
             <div className="flex items-center gap-2">
                 <h1 className="text-lg font-bold">ayla_vintage</h1>
-                <CheckCircle className="w-5 h-5 text-[#262626] fill-[#262626]" />
+                <CheckCircle className="w-5 h-5 text-[#3D37BD] fill-[#3D37BD]" />
             </div>
             <div className="flex items-center gap-6 text-muted-foreground">
                 <div className="flex items-center gap-2">

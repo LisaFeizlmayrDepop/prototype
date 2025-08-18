@@ -4,7 +4,7 @@
 import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Bell, Check, CheckCheck, Filter, ChevronLeft } from 'lucide-react';
+import { Bell, CheckCheck, Filter, ChevronLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
@@ -137,7 +137,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     }
 
     return (
-        <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors border-b", msg.unread ? "bg-background" : "bg-muted/50")}>
+        <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors border-b", msg.unread ? "bg-muted/50" : "bg-white")}>
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
                 <p className="font-bold truncate text-sm">{msg.user.name}</p>

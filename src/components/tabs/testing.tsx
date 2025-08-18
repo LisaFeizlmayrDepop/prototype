@@ -105,13 +105,13 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("text-xs text-foreground truncate flex items-center gap-1.5", msg.unread ? "font-bold" : "text-muted-foreground")}><span>🎉</span> {msg.text}</p>;
+                return <p className={cn("text-sm text-foreground truncate flex items-center gap-1.5", msg.unread ? "font-bold" : "text-muted-foreground")}><span>🎉</span> {msg.text}</p>;
             case 'offer_expired':
             case 'depop_message':
-                return <p className="text-xs text-muted-foreground truncate">{msg.text}</p>;
+                return <p className="text-sm text-muted-foreground truncate">{msg.text}</p>;
             case 'message':
             default:
-                 return <p className={cn("text-xs truncate", msg.unread ? "text-foreground font-bold" : "text-muted-foreground")}>{msg.text}</p>;
+                 return <p className={cn("text-sm truncate", msg.unread ? "text-foreground font-bold" : "text-muted-foreground")}>{msg.text}</p>;
         }
     };
 
@@ -140,7 +140,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
-                    <p className="font-bold truncate text-sm">{msg.user.name}</p>
+                    <p className="font-bold truncate text-xs">{msg.user.name}</p>
                     {msg.user.verified && (
                         <Image src="https://contentful.depop.com/ctful/images/brands/verified-badge.svg" alt="Verified" width={16} height={16} />
                     )}

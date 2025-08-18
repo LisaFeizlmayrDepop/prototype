@@ -4,7 +4,7 @@
 import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Bell, CheckCheck, Filter, ChevronLeft, Check } from 'lucide-react';
+import { Bell, CheckCheck, SlidersHorizontal, ChevronLeft, Check } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
@@ -169,10 +169,10 @@ export default function TestingTab() {
           <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.back()}>
               <ChevronLeft className="w-6 h-6" />
           </Button>
-          <h1 className="text-lg font-bold text-center">Inbox</h1>
+          <h1 className="text-base font-bold text-center">Inbox</h1>
           <div className="flex items-center gap-0 justify-end">
               <Button variant="ghost" size="icon" className="h-9 w-9">
-                  <Filter className="w-6 h-6" />
+                  <SlidersHorizontal className="w-6 h-6" />
               </Button>
               <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
                   <Bell className="w-6 h-6" />

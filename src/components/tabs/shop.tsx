@@ -6,10 +6,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import BottomNav from '@/components/bottom-nav';
-import { Plus, Menu, SlidersHorizontal, Eye, Star, CheckCircle, Tag, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Plus, Menu, SlidersHorizontal, Eye, Star, Check, Tag, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from '@/components/ui/card';
 import FloatingActionButtons from '@/components/floating-action-buttons';
+
+const CheckCircle = ({ className }: { className?: string }) => (
+    <div className={`relative ${className}`}>
+        <div className="w-full h-full rounded-full bg-[#3D37BD]"></div>
+        <Check className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 text-white" />
+    </div>
+);
 
 const listings = [
     { id: 1, src: "https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg", hint: "orange bandana", views: 141 },
@@ -33,7 +40,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                 </div>
                 <div className="flex items-center gap-2">
                     <h1 className="text-lg font-bold">ayla_vintage</h1>
-                    <CheckCircle className="w-5 h-5 text-[#3D37BD] fill-[#3D37BD]" />
+                    <CheckCircle className="w-5 h-5" />
                 </div>
                 <div className="absolute right-2 flex items-center gap-1">
                     <Button variant="ghost" size="icon" className="h-9 w-9"><Plus className="w-5 h-5" /></Button>
@@ -139,5 +146,7 @@ export default function ShopRoute() {
         </div>
     );
 }
+
+    
 
     

@@ -4,12 +4,20 @@
 import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Bell, CheckCheck, Filter, ChevronLeft, CheckCircle } from 'lucide-react';
+import { Bell, CheckCheck, Filter, ChevronLeft, Check } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
 import React from 'react';
 import { cn } from '@/lib/utils';
+
+const CheckCircle = ({ className }: { className?: string }) => (
+    <div className={`relative ${className}`}>
+        <div className="w-full h-full rounded-full bg-[#3D37BD]"></div>
+        <Check className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 text-white" />
+    </div>
+);
+
 
 type MessageType = 'message' | 'bought' | 'depop_message' | 'offer_expired';
 
@@ -105,13 +113,13 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("text-sm text-foreground truncate flex items-center gap-1.5", msg.unread ? "font-bold" : "text-muted-foreground")}><span>🎉</span> {msg.text}</p>;
+                return <p className={cn("truncate", msg.unread ? "font-bold text-sm" : "text-muted-foreground text-sm")}><span>🎉</span> Bought your item</p>;
             case 'offer_expired':
             case 'depop_message':
                 return <p className="text-sm text-muted-foreground truncate">{msg.text}</p>;
             case 'message':
             default:
-                 return <p className={cn("truncate text-sm", msg.unread ? "text-foreground font-bold" : "text-muted-foreground")}>{msg.text}</p>;
+                 return <p className={cn("truncate text-sm", msg.unread ? "text-foreground font-normal" : "text-muted-foreground")}>{msg.text}</p>;
         }
     };
 
@@ -142,7 +150,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                 <div className="flex items-center gap-1.5">
                     <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal")}>{msg.user.name}</p>
                     {msg.user.verified && (
-                        <CheckCircle className="w-4 h-4 text-[#3D37BD] fill-[#3D37BD]" />
+                        <CheckCircle className="w-4 h-4" />
                     )}
                 </div>
                 {renderContent()}
@@ -188,5 +196,7 @@ export default function TestingTab() {
     </div>
   );
 }
+
+    
 
     

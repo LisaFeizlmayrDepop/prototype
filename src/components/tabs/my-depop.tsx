@@ -23,13 +23,21 @@ import {
   ChevronRight,
   Package,
   MapPin,
-  CheckCircle
+  Check,
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from "@/contexts/simulation-context";
 import React from "react";
 import { logButtonClick } from "@/lib/logger";
+
+const CheckCircle = ({ className }: { className?: string }) => (
+    <div className={`relative ${className}`}>
+        <div className="w-full h-full rounded-full bg-[#3D37BD]"></div>
+        <Check className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 text-white" />
+    </div>
+);
+
 
 const Section = ({ title, actionText = "See all", actionHref, children }: { title: string, actionText?: string, actionHref?: string, children: React.ReactNode }) => (
   <div className="space-y-3">
@@ -264,7 +272,7 @@ export default function MyDepopTab() {
             </Avatar>
             <div className="flex items-center gap-2">
                 <h1 className="text-lg font-bold">ayla_vintage</h1>
-                <CheckCircle className="w-5 h-5 text-[#3D37BD] fill-[#3D37BD]" />
+                <CheckCircle className="w-5 h-5" />
             </div>
             <div className="flex items-center gap-6 text-muted-foreground">
                 <div className="flex items-center gap-2">
@@ -532,5 +540,7 @@ export default function MyDepopTab() {
     </div>
   );
 }
+
+    
 
     

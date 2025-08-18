@@ -147,7 +147,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
         <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors border-b", msg.unread ? "bg-neutral-100" : "bg-white")}>
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-1.5 mb-1">
+                <div className="flex items-center gap-2 mb-1">
                     <p className={cn("truncate text-[12px]", msg.unread ? "font-[700]" : "font-[400]", "text-[#262626]")}>{msg.user.name}</p>
                     {msg.user.verified && (
                         <CheckCircle className="w-3 h-3" />
@@ -169,7 +169,7 @@ export default function TestingTab() {
           <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.back()}>
               <ChevronLeft className="w-6 h-6" />
           </Button>
-          <h1 className="text-base font-bold text-center">Inbox</h1>
+          <h1 className="text-base font-bold text-center w-full">Inbox</h1>
           <div className="flex items-center gap-0 justify-end">
               <Button variant="ghost" size="icon" className="h-9 w-9">
                   <SlidersHorizontal className="w-6 h-6" />
@@ -196,4 +196,3 @@ export default function TestingTab() {
     </div>
   );
 }
-

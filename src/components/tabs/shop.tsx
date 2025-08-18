@@ -33,7 +33,7 @@ function ShopPageContent({ onBack }: { onBack: () => void }) {
                 </div>
                 <div className="flex items-center gap-2">
                     <h1 className="text-lg font-bold">ayla_vintage</h1>
-                    <CheckCircle className="w-5 h-5 text-blue-500 fill-blue-500 text-white" />
+                    <Image src="https://contentful.depop.com/ctful/images/brands/verified-badge.svg" alt="Verified" width={24} height={24} />
                 </div>
                 <div className="absolute right-2 flex items-center gap-1">
                     <Button variant="ghost" size="icon" className="h-9 w-9"><Plus className="w-5 h-5" /></Button>
@@ -139,5 +139,3 @@ export default function ShopRoute() {
         </div>
     );
 }
-
-    

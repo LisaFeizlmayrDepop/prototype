@@ -506,7 +506,11 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
         
         let verificationIcon: React.ReactNode = null;
         if (!isItem && notification.user.verified) {
-            verificationIcon = null;
+            verificationIcon = (
+                <div className="absolute -bottom-1 -right-1">
+                    <Image src="https://contentful.depop.com/ctful/images/brands/verified-badge.svg" alt="Verified" width={16} height={16} />
+                </div>
+            );
         }
 
         return (
@@ -647,5 +651,3 @@ export default function NotificationsPage() {
         </div>
     );
 }
-
-    

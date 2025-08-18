@@ -142,7 +142,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                 <div className="flex items-center gap-1.5">
                     <p className="font-bold truncate text-sm">{msg.user.name}</p>
                     {msg.user.verified && (
-                        <CheckCircle className="w-4 h-4 text-blue-500 fill-current flex-shrink-0" />
+                        <Image src="https://contentful.depop.com/ctful/images/brands/verified-badge.svg" alt="Verified" width={16} height={16} />
                     )}
                 </div>
                 {renderContent()}

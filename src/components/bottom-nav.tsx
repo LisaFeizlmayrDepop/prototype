@@ -47,7 +47,7 @@ export default function BottomNav({ activeTab, setActiveTab, unreadInboxCount = 
             <div className="relative">
               <Icon 
                 className={cn(
-                  "h-7 w-7 transition-colors", 
+                  "h-6 w-6 transition-colors", 
                   isActive ? "text-foreground" : "text-muted-foreground"
                 )}
                 fill={(isActive && ['home', 'inbox', 'profile'].includes(item.id)) ? 'currentColor' : 'none'}

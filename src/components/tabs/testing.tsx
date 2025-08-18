@@ -126,16 +126,16 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderLeftImage = () => {
         if (msg.itemImage) {
             return (
-                <div className="relative w-12 h-12 flex-shrink-0">
-                    <div className="w-12 h-12 rounded-md overflow-hidden bg-muted border">
-                        <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
+                <div className="relative w-16 h-16 flex-shrink-0">
+                    <div className="w-16 h-16 rounded-md overflow-hidden bg-muted border">
+                        <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={64} height={64} className="object-cover w-full h-full" />
                     </div>
                 </div>
             );
         }
         return (
             <div className="relative">
-                <Avatar className="h-12 w-12 border flex-shrink-0">
+                <Avatar className="h-16 w-16 border flex-shrink-0">
                     <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
                     <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
                 </Avatar>

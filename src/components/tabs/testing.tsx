@@ -113,13 +113,13 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("truncate text-neutral-800 text-xs", msg.unread ? "font-bold" : "font-normal")}><span>🎉</span> Bought your item</p>;
+                return <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal", "text-[#262626]")}><span>🎉</span> Bought your item</p>;
             case 'offer_expired':
             case 'depop_message':
-                return <p className={cn("truncate text-neutral-800 text-xs", msg.unread ? "font-bold" : "font-normal")}>{msg.text}</p>;
+                return <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal", "text-[#262626]")}>{msg.text}</p>;
             case 'message':
             default:
-                 return <p className={cn("truncate text-neutral-800 text-xs", msg.unread ? "font-bold" : "font-normal")}>{msg.text}</p>;
+                 return <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal", "text-[#262626]")}>{msg.text}</p>;
         }
     };
 
@@ -148,13 +148,13 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
-                    <p className={cn("truncate text-neutral-800 text-xs", msg.unread ? "font-bold" : "font-normal")}>{msg.user.name}</p>
+                    <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal", "text-[#262626]")}>{msg.user.name}</p>
                     {msg.user.verified && (
                         <CheckCircle className="w-4 h-4" />
                     )}
                 </div>
                 {renderContent()}
-                <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
+                <p className="text-xs font-normal text-muted-foreground mt-0.5">{msg.time}</p>
             </div>
         </li>
     );

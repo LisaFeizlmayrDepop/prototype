@@ -4,12 +4,19 @@
 import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Bell, CheckCheck, SlidersHorizontal, Ticket, Copy, ChevronRight, Mail } from 'lucide-react';
+import { Bell, CheckCheck, SlidersHorizontal, Ticket, Copy, ChevronRight, Mail, Check } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
 import React from 'react';
 import { cn } from '@/lib/utils';
+
+const CheckCircle = ({ className }: { className?: string }) => (
+    <div className={`relative ${className}`}>
+        <div className="w-full h-full rounded-full bg-[#3D37BD]"></div>
+        <Check className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 text-white" />
+    </div>
+);
 
 type MessageType = 'buyer_offer' | 'seller_offer' | 'message' | 'depop_message' | 'special_offer' | 'dismissed_offer' | 'bought' | 'sold' | 'outgoing_read';
 
@@ -20,6 +27,7 @@ interface Message {
     name: string;
     avatar: string;
     avatarHint: string;
+    verified?: boolean;
   };
   text: string;
   time: string;
@@ -668,49 +676,65 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>👛 {msg.text}</p>;
+                return <p className={cn("truncate text-sm text-foreground", msg.unread ? "font-bold" : "font-normal")}>👛 {msg.text}</p>;
             case 'sold':
-                return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>🎉 {msg.text}</p>;
+                return <p className={cn("truncate text-sm text-foreground", msg.unread ? "font-bold" : "font-normal")}>🎉 {msg.text}</p>;
             case 'buyer_offer':
-                return <p className="text-sm font-bold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
+                return <p className="flex items-center gap-1.5 text-sm font-bold"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className="text-sm font-bold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>Sent you a special offer</span></p>;
+                return <p className="flex items-center gap-1.5 text-sm font-bold"><Ticket className="h-4 w-4" /><span>Sent you a special offer</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
-                        <CheckCheck className="w-4 h-4 text-muted-foreground" />
-                        <p className="text-sm text-muted-foreground truncate">{msg.text}</p>
+                        <CheckCheck className="h-4 w-4 text-muted-foreground" />
+                        <p className="truncate text-sm text-muted-foreground">{msg.text}</p>
                     </div>
                 );
             case 'message':
-                return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>{msg.text}</p>;
+                 return <p className={cn("text-sm text-[#262626] truncate", msg.unread ? "font-[700]" : "font-[400]")}>{msg.text}</p>;
             case 'depop_message':
             case 'special_offer':
             case 'dismissed_offer':
             default:
-                return <p className={cn("text-sm text-muted-foreground truncate", msg.unread && "font-bold")}>{msg.text}</p>;
+                return <p className={cn("text-sm text-muted-foreground truncate", msg.unread ? "font-bold" : "font-normal")}>{msg.text}</p>;
         }
     };
+    
+    const renderLeftImage = () => {
+        if (msg.itemImage) {
+            return (
+                <div className="relative w-16 h-16 flex-shrink-0">
+                    <div className="w-16 h-16 rounded-md overflow-hidden bg-muted border">
+                        <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={64} height={64} className="object-cover w-full h-full" />
+                    </div>
+                </div>
+            );
+        }
+        return (
+            <div className="relative">
+                <Avatar className="h-16 w-16 border flex-shrink-0">
+                    <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
+                    <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
+                </Avatar>
+                {msg.user.verified && (
+                  <div className="absolute -bottom-1 -right-1">
+                      <CheckCircle className="w-4 h-4" />
+                  </div>
+                )}
+            </div>
+        );
+    }
 
     return (
-        <li onClick={() => router.push(`/chat/${msg.id}`)} className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors border-b">
-            <Avatar className="h-12 w-12 border flex-shrink-0">
-                <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
-                <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
-            </Avatar>
+        <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors border-b", msg.unread ? "bg-neutral-100" : "bg-white")}>
+            {renderLeftImage()}
             <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                    {msg.unread && <div className="w-2 h-2 rounded-full bg-red-500"></div>}
-                    <p className="font-bold truncate">{msg.user.name}</p>
+                <div className="flex items-center gap-2 mb-1.5">
+                    <p className={cn("truncate text-[12px] text-[#262626]", msg.unread ? "font-[700]" : "font-[400]")}>{msg.user.name}</p>
                 </div>
                 {renderContent()}
-                <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
+                <p className="text-[12px] font-[400] text-[#747474] mt-0.5">{msg.time}</p>
             </div>
-            {msg.itemImage && (
-                <div className="ml-auto flex-shrink-0 w-12 h-12 rounded-md overflow-hidden bg-muted border">
-                    <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
-                </div>
-            )}
         </li>
     );
 };
@@ -729,10 +753,12 @@ export default function InboxTab() {
   const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
   
   const header = (
-      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-2 flex justify-between items-center border-b">
-          <div className="w-20"></div> {/* Spacer */}
-          <h1 className="text-base font-bold text-center">Inbox</h1>
-          <div className="flex items-center gap-0 w-20 justify-end">
+      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-between border-b">
+          <div className="w-1/3"></div>
+          <div className="w-1/3 text-center">
+            <h1 className="text-base font-bold">Inbox</h1>
+          </div>
+          <div className="w-1/3 flex items-center gap-0 justify-end">
               <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
                   <SlidersHorizontal className="w-6 h-6" />
               </Button>

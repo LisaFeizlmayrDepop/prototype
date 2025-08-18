@@ -122,10 +122,6 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                     <div className="w-12 h-12 rounded-md overflow-hidden bg-muted border">
                         <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
                     </div>
-                    <Avatar className="absolute -bottom-2 -right-2 h-6 w-6 border-2 border-background">
-                        <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
-                        <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
-                    </Avatar>
                 </div>
             );
         }

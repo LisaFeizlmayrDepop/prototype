@@ -147,7 +147,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
         <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors border-b", msg.unread ? "bg-neutral-100" : "bg-white")}>
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
+                <div className="flex items-center gap-2 mb-1.5">
                     <p className={cn("truncate text-[12px]", msg.unread ? "font-[700]" : "font-[400]", "text-[#262626]")}>{msg.user.name}</p>
                     {msg.user.verified && (
                         <CheckCircle className="w-3 h-3" />
@@ -166,11 +166,15 @@ export default function TestingTab() {
   
   const header = (
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-2.5 py-2 flex justify-between items-center border-b">
-          <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.back()}>
-              <ChevronLeft className="w-6 h-6" />
-          </Button>
-          <h1 className="text-base font-bold text-center w-full">Inbox</h1>
-          <div className="flex items-center gap-0 justify-end">
+          <div className="w-1/3">
+            <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.back()}>
+                <ChevronLeft className="w-6 h-6" />
+            </Button>
+          </div>
+          <div className="w-1/3 text-center">
+            <h1 className="text-base font-bold">Inbox</h1>
+          </div>
+          <div className="w-1/3 flex items-center gap-0 justify-end">
               <Button variant="ghost" size="icon" className="h-9 w-9">
                   <SlidersHorizontal className="w-6 h-6" />
               </Button>

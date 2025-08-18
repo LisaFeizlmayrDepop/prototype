@@ -131,11 +131,6 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                     <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
                     <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
                 </Avatar>
-                {msg.user.verified && (
-                     <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-px">
-                        <CheckCircle className="w-5 h-5 text-blue-500 fill-current" />
-                    </div>
-                )}
             </div>
         );
     }
@@ -144,7 +139,12 @@ const MessageItem = ({ msg }: { msg: Message }) => {
         <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors border-b", msg.unread ? "bg-muted/50" : "bg-white")}>
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
-                <p className="font-bold truncate text-sm">{msg.user.name}</p>
+                <div className="flex items-center gap-1.5">
+                    <p className="font-bold truncate text-sm">{msg.user.name}</p>
+                    {msg.user.verified && (
+                        <CheckCircle className="w-4 h-4 text-blue-500 fill-current flex-shrink-0" />
+                    )}
+                </div>
                 {renderContent()}
                 <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
             </div>

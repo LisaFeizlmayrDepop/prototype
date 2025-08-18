@@ -676,43 +676,43 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("truncate text-sm text-foreground", msg.unread ? "font-bold" : "font-normal")}>👛 {msg.text}</p>;
+                return <p className={cn("truncate text-xs text-foreground", msg.unread ? "font-bold" : "font-normal")}>👛 {msg.text}</p>;
             case 'sold':
-                return <p className={cn("truncate text-sm text-foreground", msg.unread ? "font-bold" : "font-normal")}>🎉 {msg.text}</p>;
+                return <p className={cn("truncate text-xs text-foreground", msg.unread ? "font-bold" : "font-normal")}>🎉 {msg.text}</p>;
             case 'buyer_offer':
-                return <p className="flex items-center gap-1.5 text-sm font-bold"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
+                return <p className="flex items-center gap-1.5 text-xs font-bold"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className="flex items-center gap-1.5 text-sm font-bold"><Ticket className="h-4 w-4" /><span>Sent you a special offer</span></p>;
+                return <p className="flex items-center gap-1.5 text-xs font-bold"><Ticket className="h-4 w-4" /><span>Sent you a special offer</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
                         <CheckCheck className="h-4 w-4 text-muted-foreground" />
-                        <p className="truncate text-sm text-muted-foreground">{msg.text}</p>
+                        <p className="truncate text-xs text-muted-foreground">{msg.text}</p>
                     </div>
                 );
             case 'message':
-                 return <p className={cn("text-sm text-[#262626] truncate", msg.unread ? "font-[700]" : "font-[400]")}>{msg.text}</p>;
+                 return <p className={cn("text-xs text-[#262626] truncate", msg.unread ? "font-[700]" : "font-[400]")}>{msg.text}</p>;
             case 'depop_message':
             case 'special_offer':
             case 'dismissed_offer':
             default:
-                return <p className={cn("text-sm text-muted-foreground truncate", msg.unread ? "font-bold" : "font-normal")}>{msg.text}</p>;
+                return <p className={cn("text-xs text-muted-foreground truncate", msg.unread ? "font-bold" : "font-normal")}>{msg.text}</p>;
         }
     };
     
     const renderLeftImage = () => {
         if (msg.itemImage) {
             return (
-                <div className="relative w-16 h-16 flex-shrink-0">
-                    <div className="w-16 h-16 rounded-md overflow-hidden bg-muted border">
-                        <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={64} height={64} className="object-cover w-full h-full" />
+                <div className="relative w-12 h-12 flex-shrink-0">
+                    <div className="w-12 h-12 rounded-md overflow-hidden bg-muted border">
+                        <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
                     </div>
                 </div>
             );
         }
         return (
             <div className="relative">
-                <Avatar className="h-16 w-16 border flex-shrink-0">
+                <Avatar className="h-12 w-12 border flex-shrink-0">
                     <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
                     <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
                 </Avatar>
@@ -730,10 +730,10 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1.5">
-                    <p className={cn("truncate text-[12px] text-[#262626]", msg.unread ? "font-[700]" : "font-[400]")}>{msg.user.name}</p>
+                    <p className={cn("truncate text-xs text-[#262626]", msg.unread ? "font-[700]" : "font-[400]")}>{msg.user.name}</p>
                 </div>
                 {renderContent()}
-                <p className="text-[12px] font-[400] text-[#747474] mt-0.5">{msg.time}</p>
+                <p className="text-xs font-[400] text-[#747474] mt-0.5">{msg.time}</p>
             </div>
         </li>
     );
@@ -858,7 +858,7 @@ export default function InboxTab() {
                 <Link href="/offers" className="block cursor-pointer">
                     <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">
                         <Copy className="w-6 h-6 text-foreground" />
-                        <span className="font-bold flex-grow">Respond to offers</span>
+                        <span className="font-bold flex-grow text-xs">Respond to offers</span>
                         <div className="flex items-center gap-1.5">
                             <div className="w-2 h-2 bg-destructive rounded-full"></div>
                             <span className="text-destructive font-semibold text-xs">{offerCount} to action</span>
@@ -881,3 +881,4 @@ export default function InboxTab() {
     
 
     
+

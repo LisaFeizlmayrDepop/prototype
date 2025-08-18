@@ -144,7 +144,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     }
 
     return (
-        <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors border-b", msg.unread ? "bg-neutral-100" : "bg-white")}>
+        <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors", msg.unread ? "bg-neutral-100" : "bg-white")}>
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1.5">
@@ -221,7 +221,7 @@ export default function TestingTab() {
     <div className="animate-fade-in bg-background">
         {header}
         
-      <ul className="divide-y divide-border">
+      <ul>
         {displayedMessages.map((msg) => (
           <MessageItem key={msg.id} msg={msg} />
         ))}

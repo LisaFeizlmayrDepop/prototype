@@ -172,7 +172,7 @@ export default function TestingTab() {
 
   
   const header = (
-      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-2.5 py-2 flex justify-between items-center border-b">
+      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-2.5 py-2 flex justify-between items-center">
           <div className="w-1/3">
             <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.back()}>
                 <ChevronLeft className="w-6 h-6" />

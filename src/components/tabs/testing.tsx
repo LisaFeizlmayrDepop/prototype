@@ -140,7 +140,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
-                    <p className="font-bold truncate text-xs">{msg.user.name}</p>
+                    <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal")}>{msg.user.name}</p>
                     {msg.user.verified && (
                         <Image src="https://contentful.depop.com/ctful/images/brands/verified-badge.svg" alt="Verified" width={16} height={16} />
                     )}

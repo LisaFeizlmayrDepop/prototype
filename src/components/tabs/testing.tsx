@@ -4,7 +4,7 @@
 import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Bell, CheckCheck, Filter, ChevronLeft } from 'lucide-react';
+import { Bell, CheckCheck, Filter, ChevronLeft, CheckCircle } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
@@ -131,7 +131,11 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                     <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
                     <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
                 </Avatar>
-                
+                {msg.user.verified && (
+                     <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-px">
+                        <CheckCircle className="w-5 h-5 text-blue-500 fill-current" />
+                    </div>
+                )}
             </div>
         );
     }

@@ -172,24 +172,24 @@ export default function TestingTab() {
 
   
   const header = (
-      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-between">
-          <div className="w-1/3">
-            <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.back()}>
-                <ChevronLeft className="w-6 h-6" />
+    <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-between">
+        <div className="w-1/3">
+          <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.back()}>
+              <ChevronLeft className="w-6 h-6" />
+          </Button>
+        </div>
+        <div className="w-1/3 text-center">
+          <h1 className="text-base font-bold">Inbox</h1>
+        </div>
+        <div className="w-1/3 flex items-center gap-0 justify-end">
+            <Button variant="ghost" size="icon" className="h-9 w-9">
+                <SlidersHorizontal className="w-6 h-6" />
             </Button>
-          </div>
-          <div className="w-1/3 text-center">
-            <h1 className="text-base font-bold">Inbox</h1>
-          </div>
-          <div className="w-1/3 flex items-center gap-0 justify-end">
-              <Button variant="ghost" size="icon" className="h-9 w-9">
-                  <SlidersHorizontal className="w-6 h-6" />
-              </Button>
-              <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
-                  <Bell className="w-6 h-6" />
-              </Button>
-          </div>
-      </header>
+            <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
+                <Bell className="w-6 h-6" />
+            </Button>
+        </div>
+    </header>
   );
 
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
@@ -224,7 +224,7 @@ export default function TestingTab() {
         {isMounted && offerCount > 0 && (
             <div className="px-4 py-3">
                 <Link href="/offers" className="block cursor-pointer">
-                    <div className="bg-white border rounded-lg p-3 flex items-center gap-3 hover:bg-gray-50">
+                    <div className="bg-white rounded-lg p-3 flex items-center gap-3 hover:bg-gray-50">
                         <Copy className="w-6 h-6 text-[#262626]" />
                         <span className="font-normal flex-grow text-xs text-[#262626]">Respond to offers</span>
                         <div className="flex items-center gap-1.5">

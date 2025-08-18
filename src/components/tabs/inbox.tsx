@@ -857,7 +857,7 @@ export default function InboxTab() {
         {isMounted && offerCount > 0 && !showUnreadOnly && (
             <div className="px-4 py-3">
                 <Link href="/offers" className="block cursor-pointer">
-                    <div className="bg-white border rounded-lg p-3 flex items-center gap-3 hover:bg-gray-50">
+                    <div className="bg-white rounded-lg p-3 flex items-center gap-3 hover:bg-gray-50">
                         <Copy className="w-6 h-6 text-[#262626]" />
                         <span className="font-normal flex-grow text-xs text-[#262626]">Respond to offers</span>
                         <div className="flex items-center gap-1.5">

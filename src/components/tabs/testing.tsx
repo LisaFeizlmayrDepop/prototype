@@ -131,11 +131,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                     <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
                     <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
                 </Avatar>
-                {msg.user.verified && (
-                    <div className="absolute -bottom-1 -right-1 bg-blue-500 rounded-full flex items-center justify-center border-2 border-background">
-                        <Check className="w-2.5 h-2.5 text-white" />
-                    </div>
-                )}
+                
             </div>
         );
     }

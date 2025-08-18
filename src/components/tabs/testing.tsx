@@ -176,9 +176,6 @@ export default function TestingTab() {
               </Button>
               <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
                   <Bell className="w-6 h-6" />
-                  <div className="absolute top-1.5 right-1.5 min-w-[20px] h-5 px-1.5 flex items-center justify-center text-xs font-bold text-white bg-red-500 rounded-full border-2 border-background">
-                    9+
-                  </div>
               </Button>
           </div>
       </header>

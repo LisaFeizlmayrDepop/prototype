@@ -676,18 +676,18 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("truncate text-xs text-foreground", "font-normal")}>👛 {msg.text}</p>;
+                return <p className={cn("truncate text-xs text-[#262626]", "font-normal")}>👛 {msg.text}</p>;
             case 'sold':
-                return <p className={cn("truncate text-xs text-foreground", "font-normal")}>🎉 {msg.text}</p>;
+                return <p className={cn("truncate text-xs text-[#262626]", "font-normal")}>🎉 {msg.text}</p>;
             case 'buyer_offer':
-                return <p className="flex items-center gap-1.5 text-xs font-normal"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
+                return <p className="flex items-center gap-1.5 text-xs font-normal text-[#262626]"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
             case 'seller_offer':
-                return <p className="flex items-center gap-1.5 text-xs font-normal"><Ticket className="h-4 w-4" /><span>Sent you a special offer</span></p>;
+                return <p className="flex items-center gap-1.5 text-xs font-normal text-[#262626]"><Ticket className="h-4 w-4" /><span>Sent you a special offer</span></p>;
             case 'outgoing_read':
                 return (
                     <div className="flex items-center gap-1.5">
-                        <CheckCheck className="h-4 w-4 text-muted-foreground" />
-                        <p className="truncate text-xs text-muted-foreground">{msg.text}</p>
+                        <CheckCheck className="h-4 w-4 text-[#262626]" />
+                        <p className="truncate text-xs text-[#262626]">{msg.text}</p>
                     </div>
                 );
             case 'message':
@@ -696,23 +696,23 @@ const MessageItem = ({ msg }: { msg: Message }) => {
             case 'special_offer':
             case 'dismissed_offer':
             default:
-                return <p className={cn("text-xs text-muted-foreground truncate", "font-normal")}>{msg.text}</p>;
+                return <p className={cn("text-xs text-[#262626] truncate", "font-normal")}>{msg.text}</p>;
         }
     };
     
     const renderLeftImage = () => {
         if (msg.itemImage) {
             return (
-                <div className="relative w-12 h-12 flex-shrink-0">
-                    <div className="w-12 h-12 rounded-md overflow-hidden bg-muted border">
-                        <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
+                <div className="relative w-16 h-16 flex-shrink-0">
+                    <div className="w-16 h-16 rounded-md overflow-hidden bg-muted border">
+                        <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={64} height={64} className="object-cover w-full h-full" />
                     </div>
                 </div>
             );
         }
         return (
             <div className="relative">
-                <Avatar className="h-12 w-12 border flex-shrink-0">
+                <Avatar className="h-16 w-16 border flex-shrink-0">
                     <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
                     <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
                 </Avatar>
@@ -756,13 +756,13 @@ export default function InboxTab() {
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-between border-b">
           <div className="w-1/3"></div>
           <div className="w-1/3 text-center">
-            <h1 className="text-base font-normal">Inbox</h1>
+            <h1 className="text-base font-normal text-[#262626]">Inbox</h1>
           </div>
           <div className="w-1/3 flex items-center gap-0 justify-end">
-              <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
+              <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9 text-[#262626]" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
                   <SlidersHorizontal className="w-6 h-6" />
               </Button>
-              <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
+              <Button variant="ghost" size="icon" className="relative h-9 w-9 text-[#262626]" onClick={() => router.push('/notifications')}>
                   <Bell className="w-6 h-6" />
                   {hasUnreadNotifications && (
                       <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-red-500 ring-1 ring-background"></div>
@@ -834,9 +834,9 @@ export default function InboxTab() {
       return (
           <div className="animate-fade-in bg-background h-full flex flex-col">
               {header}
-              <div className="flex-grow flex flex-col items-center justify-center text-center p-8 text-muted-foreground">
-                <Mail className="w-16 h-16 mb-4 text-muted-foreground" />
-                <h2 className="text-lg font-normal text-foreground">Your inbox is empty</h2>
+              <div className="flex-grow flex flex-col items-center justify-center text-center p-8 text-[#262626]">
+                <Mail className="w-16 h-16 mb-4 text-[#262626]" />
+                <h2 className="text-lg font-normal text-[#262626]">Your inbox is empty</h2>
                 <p>Messages from buyers and sellers will appear here.</p>
               </div>
           </div>
@@ -857,13 +857,13 @@ export default function InboxTab() {
             <div className="px-4 py-3 border-b">
                 <Link href="/offers" className="block cursor-pointer">
                     <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">
-                        <Copy className="w-6 h-6 text-foreground" />
-                        <span className="font-normal flex-grow text-xs">Respond to offers</span>
+                        <Copy className="w-6 h-6 text-[#262626]" />
+                        <span className="font-normal flex-grow text-xs text-[#262626]">Respond to offers</span>
                         <div className="flex items-center gap-1.5">
                             <div className="w-2 h-2 bg-destructive rounded-full"></div>
                             <span className="text-destructive font-normal text-xs">{offerCount} to action</span>
                         </div>
-                        <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                        <ChevronRight className="w-5 h-5 text-[#262626]" />
                     </div>
                 </Link>
             </div>
@@ -877,9 +877,3 @@ export default function InboxTab() {
     </div>
   );
 }
-
-    
-
-    
-
-

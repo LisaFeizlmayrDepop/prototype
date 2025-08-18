@@ -113,13 +113,13 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("truncate", msg.unread ? "font-bold text-sm" : "text-muted-foreground text-sm")}><span>🎉</span> Bought your item</p>;
+                return <p className={cn("truncate text-neutral-800 text-xs", msg.unread ? "font-bold" : "font-normal")}><span>🎉</span> Bought your item</p>;
             case 'offer_expired':
             case 'depop_message':
-                return <p className="text-sm text-muted-foreground truncate">{msg.text}</p>;
+                return <p className={cn("truncate text-neutral-800 text-xs", msg.unread ? "font-bold" : "font-normal")}>{msg.text}</p>;
             case 'message':
             default:
-                 return <p className={cn("truncate text-sm", msg.unread ? "text-foreground font-normal" : "text-muted-foreground")}>{msg.text}</p>;
+                 return <p className={cn("truncate text-neutral-800 text-xs", msg.unread ? "font-bold" : "font-normal")}>{msg.text}</p>;
         }
     };
 
@@ -144,11 +144,11 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     }
 
     return (
-        <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors border-b", msg.unread ? "bg-muted/50" : "bg-white")}>
+        <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors border-b", msg.unread ? "bg-neutral-100" : "bg-white")}>
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
-                    <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal")}>{msg.user.name}</p>
+                    <p className={cn("truncate text-neutral-800 text-xs", msg.unread ? "font-bold" : "font-normal")}>{msg.user.name}</p>
                     {msg.user.verified && (
                         <CheckCircle className="w-4 h-4" />
                     )}
@@ -196,7 +196,3 @@ export default function TestingTab() {
     </div>
   );
 }
-
-    
-
-    

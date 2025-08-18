@@ -4,7 +4,7 @@
 import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Bell, CheckCheck, Filter, Ticket, Copy, ChevronRight, Mail } from 'lucide-react';
+import { Bell, Check, CheckCheck, Filter, Ticket, Copy, ChevronRight, Mail, ChevronLeft, Settings } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
@@ -21,6 +21,7 @@ interface Message {
     name: string;
     avatar: string;
     avatarHint: string;
+    verified?: boolean;
   };
   text: string;
   time: string;
@@ -228,8 +229,8 @@ const messages: Message[] = [
     {
         id: 27,
         type: 'bought',
-        user: { name: 'retrorevival', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'man smiling' },
-        text: 'You bought this item for $28',
+        user: { name: 'retrorevival', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'man smiling', verified: true },
+        text: 'Bought your item',
         price: '$28',
         time: '1m ago',
         unread: true,
@@ -240,7 +241,7 @@ const messages: Message[] = [
         id: 28,
         type: 'bought',
         user: { name: 'urbanthreads', avatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg', avatarHint: 'woman model' },
-        text: 'You bought this item for $65',
+        text: 'Bought your item',
         price: '$65',
         time: '2m ago',
         unread: true,
@@ -250,8 +251,8 @@ const messages: Message[] = [
     {
         id: 29,
         type: 'bought',
-        user: { name: 'stylesource', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman smiling' },
-        text: 'You bought this item for $45',
+        user: { name: 'stylesource', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman smiling', verified: true },
+        text: 'Bought your item',
         price: '$45',
         time: '3m ago',
         unread: true,
@@ -262,7 +263,7 @@ const messages: Message[] = [
         id: 30,
         type: 'bought',
         user: { name: 'chicfinds', avatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg', avatarHint: 'woman portrait' },
-        text: 'You bought this item for $120',
+        text: 'Bought your item',
         price: '$120',
         time: '4m ago',
         unread: true,
@@ -273,7 +274,7 @@ const messages: Message[] = [
         id: 31,
         type: 'bought',
         user: { name: 'nextup', avatar: 'https://media-photos.depop.com/b0/32924431/1220363660_533d842ddc6d4866ae0956361d9de63e/U1.jpg', avatarHint: 'man smiling' },
-        text: 'You bought this item for $32',
+        text: 'Bought your item',
         price: '$32',
         time: '5m ago',
         unread: true,
@@ -288,8 +289,8 @@ const messages: Message[] = [
           avatar: 'https://media-photos.depop.com/b1/280524958/2344797374_64b08a8e14a2414d8d565ac9ab600a13/U1.jpg',
           avatarHint: 'man profile'
         },
-        text: 'Offer received',
-        price: '$820.00',
+        text: 'Offered',
+        price: '£15',
         time: '10m ago',
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
@@ -301,12 +302,13 @@ const messages: Message[] = [
         user: {
           name: 'payne_ella136',
           avatar: 'https://media-photos.depop.com/b1/5460631/2665916369_b9116adf1a1e49678ea5b99b7c7d2c2e/U1.jpg',
-          avatarHint: 'woman smiling'
+          avatarHint: 'woman smiling',
+          verified: true
         },
-        text: 'Offer received',
-        price: '$820.00',
+        text: 'Offered',
+        price: '£20',
         time: '15m ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
         itemImageHint: 'red sneaker',
     },
@@ -318,10 +320,10 @@ const messages: Message[] = [
           avatar: 'https://media-photos.depop.com/b1/7925445/2336334378_9728740e32b644a9b4cdaae62f29a69c/U1.jpg',
           avatarHint: 'woman portrait'
         },
-        text: 'Offer received',
-        price: '$820.00',
+        text: 'Offer expired',
+        price: '£30',
         time: '25m ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'denim jeans',
     },
@@ -333,10 +335,10 @@ const messages: Message[] = [
           avatar: 'https://media-photos.depop.com/b1/17534857/2411345722_a051d45695fa40cea80a77579dade3ce/U1.jpg',
           avatarHint: 'dog glasses'
         },
-        text: 'Offer received',
+        text: 'Offer expired',
         price: '$55.00',
         time: '30m ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
         itemImageHint: 'patterned t-shirt',
     },
@@ -346,23 +348,24 @@ const messages: Message[] = [
         user: {
           name: 'stylequeen',
           avatar: 'https://media-photos.depop.com/b1/10967746/1527070493_7e17c00e47854b7c86f3b3cc675f41d5/U1.jpg',
-          avatarHint: 'woman fashion model'
+          avatarHint: 'woman fashion model',
+          verified: true
         },
-        text: 'Offer received',
+        text: 'Offer expired',
         price: '$95.00',
         time: '35m ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517960263_c42bd9a23d26425fba401f50ad3a9d9e/P0.jpg',
         itemImageHint: 'brown jacket',
     },
     {
         id: 2,
         type: 'sold',
-        user: { name: 'buyer', avatar: 'https://media-photos.depop.com/b0/24488266/873811200_d7f7e631796f49908aba5ca93d202d1c/U1.jpg', avatarHint: 'woman smiling' },
+        user: { name: 'buyer', avatar: 'https://media-photos.depop.com/b0/24488266/873811200_d7f7e631796f49908aba5ca93d202d1c/U1.jpg', avatarHint: 'woman smiling', verified: true },
         text: 'You sold this item for £50',
         price: '£50',
         time: '20m ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg',
         itemImageHint: 'black coat'
     },
@@ -373,7 +376,7 @@ const messages: Message[] = [
         text: 'You sold this item for $10',
         price: '$10',
         time: '1h ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
         itemImageHint: 'plain t-shirt',
     },
@@ -384,7 +387,7 @@ const messages: Message[] = [
         text: 'You sold this item for $85',
         price: '$85',
         time: '2h ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
         itemImageHint: 'red sneaker'
     },
@@ -395,7 +398,7 @@ const messages: Message[] = [
         text: 'You sold this item for $45',
         price: '$45',
         time: '3h ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'denim jacket'
     },
@@ -406,7 +409,7 @@ const messages: Message[] = [
         text: 'You sold this item for $30',
         price: '$30',
         time: '4h ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
         itemImageHint: 'summer dress'
     },
@@ -416,7 +419,7 @@ const messages: Message[] = [
         user: { name: 'VintageFinds', avatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg', avatarHint: 'woman posing' },
         text: 'Is this still available?',
         time: '5h ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
         itemImageHint: 'leather jacket'
     },
@@ -426,7 +429,7 @@ const messages: Message[] = [
         user: { name: 'RetroGems', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman portrait' },
         text: 'Can you do a bundle deal?',
         time: '6h ago',
-        unread: true,
+        unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
         itemImageHint: 'plain t-shirt'
     },
@@ -461,7 +464,7 @@ const messages: Message[] = [
         id: 4,
         type: 'message',
         user: { name: 'DenimDude', avatar: 'https://media-photos.depop.com/b0/32924431/1220363660_533d842ddc6d4866ae0956361d9de63e/U1.jpg', avatarHint: 'man profile' },
-        text: "Hey! What's the waist measurement on those jeans?",
+        text: "What's the length of the jeans?",
         time: '3h ago',
         unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
@@ -657,11 +660,11 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>👛 {msg.text}</p>;
+                return <p className={cn("text-sm text-foreground truncate flex items-center gap-1.5", msg.unread && "font-bold")}><span>🎉</span> {msg.text}</p>;
             case 'sold':
-                return <p className={cn("text-sm text-foreground truncate", msg.unread && "font-bold")}>🎉 {msg.text}</p>;
+                return <p className={cn("text-sm text-foreground truncate flex items-center gap-1.5", msg.unread && "font-bold")}><span>🎉</span> {msg.text}</p>;
             case 'buyer_offer':
-                return <p className="text-sm font-bold flex items-center gap-1.5"><span>💰</span><span>{msg.text}: {msg.price}</span></p>;
+                return <p className={cn("text-sm truncate flex items-center gap-1.5", msg.unread ? "font-bold" : "text-muted-foreground")}><span className={cn(msg.unread && "text-yellow-500")}>💰</span><span>{msg.text} {msg.price}</span></p>;
             case 'seller_offer':
                 return <p className="text-sm font-bold flex items-center gap-1.5"><Ticket className="w-4 h-4" /><span>Sent you a special offer</span></p>;
             case 'outgoing_read':
@@ -682,16 +685,20 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     };
 
     return (
-        <li onClick={() => router.push(`/chat/${msg.id}`)} className="px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors border-b">
-            <Avatar className="h-12 w-12 border flex-shrink-0">
-                <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
-                <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
-            </Avatar>
+        <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 hover:bg-accent cursor-pointer transition-colors border-b", msg.unread ? "bg-white" : "bg-muted/30")}>
+            <div className="relative">
+                <Avatar className="h-12 w-12 border flex-shrink-0">
+                    <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
+                    <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
+                </Avatar>
+                {msg.user.verified && (
+                    <div className="absolute -bottom-1 -right-1 bg-blue-500 rounded-full flex items-center justify-center border-2 border-background">
+                        <Check className="w-2.5 h-2.5 text-white" />
+                    </div>
+                )}
+            </div>
             <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                    {msg.unread && <div className="w-2 h-2 rounded-full bg-red-500"></div>}
-                    <p className="font-bold truncate">{msg.user.name}</p>
-                </div>
+                <p className="font-bold truncate">{msg.user.name}</p>
                 {renderContent()}
                 <p className="text-xs text-muted-foreground mt-0.5">{msg.time}</p>
             </div>
@@ -715,20 +722,24 @@ export default function InboxTab() {
     setIsMounted(true);
   }, []);
 
-  const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
+  const unreadCount = isMounted ? offerCount + saleCount + purchaseCount + messageCount + depopMessageCount + likeCount + sellerOfferCount : 0;
   
   const header = (
-      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-2 flex justify-between items-center border-b">
-          <div className="w-20"></div> {/* Spacer */}
+      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-2.5 py-2 flex justify-between items-center border-b">
+          <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => router.back()}>
+              <ChevronLeft className="w-6 h-6" />
+          </Button>
           <h1 className="text-lg font-bold text-center">Inbox</h1>
-          <div className="flex items-center gap-0 w-20 justify-end">
-              <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
+          <div className="flex items-center gap-0 justify-end">
+              <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
                   <Filter className="w-6 h-6" />
               </Button>
               <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
                   <Bell className="w-6 h-6" />
-                  {hasUnreadNotifications && (
-                      <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-red-500 ring-1 ring-background"></div>
+                  {unreadCount > 0 && (
+                      <div className="absolute top-1.5 right-1.5 min-w-[20px] h-5 px-1.5 flex items-center justify-center text-xs font-bold text-white bg-red-500 rounded-full border-2 border-background">
+                        {unreadCount > 9 ? '9+' : unreadCount}
+                      </div>
                   )}
               </Button>
           </div>
@@ -816,23 +827,7 @@ export default function InboxTab() {
     <div className="animate-fade-in bg-background">
         {header}
         
-        {isMounted && offerCount > 0 && !showUnreadOnly && (
-            <div className="px-4 py-3 border-b">
-                <Link href="/offers" className="block cursor-pointer">
-                    <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">
-                        <Copy className="w-6 h-6 text-foreground" />
-                        <span className="font-bold flex-grow">Respond to offers</span>
-                        <div className="flex items-center gap-1.5">
-                            <div className="w-2 h-2 bg-destructive rounded-full"></div>
-                            <span className="text-destructive font-semibold text-xs">{offerCount} to action</span>
-                        </div>
-                        <ChevronRight className="w-5 h-5 text-muted-foreground" />
-                    </div>
-                </Link>
-            </div>
-        )}
-
-      <ul>
+      <ul className="divide-y divide-border">
         {displayedMessages.map((msg) => (
           <MessageItem key={msg.id} msg={msg} />
         ))}
@@ -840,3 +835,4 @@ export default function InboxTab() {
     </div>
   );
 }
+

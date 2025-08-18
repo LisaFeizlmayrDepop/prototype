@@ -165,6 +165,7 @@ export default function TestingTab() {
   const router = useRouter();
   const { messageCount, depopMessageCount, offerCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
+  const [activeFilter, setActiveFilter] = React.useState('all');
 
   React.useEffect(() => {
     setIsMounted(true);
@@ -195,7 +196,7 @@ export default function TestingTab() {
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
   const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
 
-  const displayedMessages = messages.filter(msg => {
+  let displayedMessages = messages.filter(msg => {
     if (!msg.unread) {
         return true;
     }
@@ -217,14 +218,32 @@ export default function TestingTab() {
     return true;
   });
 
+  const filters = ['all', 'messages', 'buying', 'selling'];
+
   return (
     <div className="animate-fade-in bg-background">
         {header}
+
+        <div className="p-4 border-b">
+            <div className="flex gap-2">
+                {filters.map(filter => (
+                    <Button 
+                        key={filter} 
+                        variant={activeFilter === filter ? 'default' : 'outline'}
+                        size="sm"
+                        className="rounded-full capitalize"
+                        onClick={() => setActiveFilter(filter)}
+                    >
+                        {filter}
+                    </Button>
+                ))}
+            </div>
+        </div>
         
         {isMounted && offerCount > 0 && (
             <div className="px-4 py-3">
                 <Link href="/offers" className="block cursor-pointer">
-                    <div className="bg-white rounded-lg p-3 flex items-center gap-3 hover:bg-gray-50">
+                    <div className="bg-white rounded-lg p-3 flex items-center gap-3">
                         <Copy className="w-6 h-6 text-[#262626]" />
                         <span className="font-normal flex-grow text-xs text-[#262626]">Respond to offers</span>
                         <div className="flex items-center gap-1.5">

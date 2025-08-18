@@ -4,7 +4,7 @@
 import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Bell, CheckCheck, SlidersHorizontal, ChevronLeft, Check } from 'lucide-react';
+import { Bell, CheckCheck, SlidersHorizontal, ChevronLeft, Check, Copy, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from '@/contexts/simulation-context';
@@ -163,7 +163,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function TestingTab() {
   const router = useRouter();
-  const { messageCount, depopMessageCount } = useSimulation();
+  const { messageCount, depopMessageCount, offerCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -221,6 +221,22 @@ export default function TestingTab() {
     <div className="animate-fade-in bg-background">
         {header}
         
+        {isMounted && offerCount > 0 && (
+            <div className="px-4 py-3 border-b">
+                <Link href="/offers" className="block cursor-pointer">
+                    <div className="bg-secondary rounded-lg p-3 flex items-center gap-3 hover:bg-secondary/80">
+                        <Copy className="w-6 h-6 text-[#262626]" />
+                        <span className="font-normal flex-grow text-xs text-[#262626]">Respond to offers</span>
+                        <div className="flex items-center gap-1.5">
+                            <div className="w-2 h-2 bg-destructive rounded-full"></div>
+                            <span className="text-destructive font-normal text-xs">{offerCount} to action</span>
+                        </div>
+                        <ChevronRight className="w-5 h-5 text-[#262626]" />
+                    </div>
+                </Link>
+            </div>
+        )}
+
       <ul>
         {displayedMessages.map((msg) => (
           <MessageItem key={msg.id} msg={msg} />

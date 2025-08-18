@@ -113,13 +113,13 @@ const MessageItem = ({ msg }: { msg: Message }) => {
     const renderContent = () => {
         switch (msg.type) {
             case 'bought':
-                return <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal", "text-[#262626]")}><span>🎉</span> Bought your item</p>;
+                return <p className={cn("truncate text-[12px]", msg.unread ? "font-bold" : "font-[400]", "text-[#262626]")}><span>🎉</span> Bought your item</p>;
             case 'offer_expired':
             case 'depop_message':
-                return <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal", "text-[#262626]")}>{msg.text}</p>;
+                return <p className={cn("truncate text-[12px]", msg.unread ? "font-bold" : "font-[400]", "text-[#262626]")}>{msg.text}</p>;
             case 'message':
             default:
-                 return <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal", "text-[#262626]")}>{msg.text}</p>;
+                 return <p className={cn("truncate text-[12px]", msg.unread ? "font-[700]" : "font-[400]", "text-[#262626]")}>{msg.text}</p>;
         }
     };
 
@@ -147,14 +147,14 @@ const MessageItem = ({ msg }: { msg: Message }) => {
         <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors border-b", msg.unread ? "bg-neutral-100" : "bg-white")}>
             {renderLeftImage()}
             <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-1.5">
-                    <p className={cn("truncate text-xs", msg.unread ? "font-bold" : "font-normal", "text-[#262626]")}>{msg.user.name}</p>
+                <div className="flex items-center gap-1.5 mb-1">
+                    <p className={cn("truncate text-[12px]", msg.unread ? "font-[700]" : "font-[400]", "text-[#262626]")}>{msg.user.name}</p>
                     {msg.user.verified && (
                         <CheckCircle className="w-4 h-4" />
                     )}
                 </div>
                 {renderContent()}
-                <p className="text-xs font-normal text-muted-foreground mt-0.5">{msg.time}</p>
+                <p className="text-[12px] font-[400] text-[#747474] mt-0.5">{msg.time}</p>
             </div>
         </li>
     );

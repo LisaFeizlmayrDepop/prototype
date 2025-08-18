@@ -82,17 +82,7 @@ const messages: Message[] = [
         user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo', verified: true },
         text: 'Your issue has been resolved! We appreciate your patience on this.',
         time: '6d',
-        unread: false,
-    },
-    {
-        id: 6,
-        type: 'offer_expired',
-        user: { name: 'Kim Lee', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman portrait' },
-        text: 'Offer expired',
-        time: '1w',
-        unread: false,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
-        itemImageHint: 'blue jeans'
+        unread: true,
     },
      {
         id: 7,
@@ -103,6 +93,16 @@ const messages: Message[] = [
         unread: false,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg',
         itemImageHint: 'shirt'
+    },
+    {
+        id: 6,
+        type: 'offer_expired',
+        user: { name: 'Kim Lee', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman portrait' },
+        text: 'Offer expired',
+        time: '1w',
+        unread: false,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
+        itemImageHint: 'blue jeans'
     },
 ];
 
@@ -163,6 +163,13 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function TestingTab() {
   const router = useRouter();
+  const { messageCount, depopMessageCount } = useSimulation();
+  const [isMounted, setIsMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   
   const header = (
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-2.5 py-2 flex justify-between items-center border-b">
@@ -185,12 +192,37 @@ export default function TestingTab() {
       </header>
   );
 
+  const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
+  const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
+
+  const displayedMessages = messages.filter(msg => {
+    if (!msg.unread) {
+        return true;
+    }
+    
+    if (!isMounted) {
+        return false;
+    }
+
+    if (msg.type === 'message') {
+        const index = allSimulatedMessages.findIndex(m => m.id === msg.id);
+        return index < messageCount;
+    }
+
+    if (msg.type === 'depop_message') {
+        const index = allDepopMessages.findIndex(m => m.id === msg.id);
+        return index < depopMessageCount;
+    }
+    
+    return true;
+  });
+
   return (
     <div className="animate-fade-in bg-background">
         {header}
         
       <ul className="divide-y divide-border">
-        {messages.map((msg) => (
+        {displayedMessages.map((msg) => (
           <MessageItem key={msg.id} msg={msg} />
         ))}
       </ul>

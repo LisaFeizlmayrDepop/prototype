@@ -11,6 +11,7 @@ module.exports = {
         body: ['"YourCustomFont"', 'sans-serif'],
         headline: ['"YourCustomFont"', 'sans-serif'],
         code: ['monospace'],
+        nav: ['Helvetica', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',

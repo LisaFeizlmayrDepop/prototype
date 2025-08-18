@@ -61,7 +61,7 @@ export default function BottomNav({ activeTab, setActiveTab, unreadInboxCount = 
                 <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
               )}
             </div>
-            <span className={cn("text-xs font-normal", isActive ? "text-foreground font-bold" : "text-muted-foreground")}>{item.label}</span>
+            <span className={cn("text-xs font-nav", isActive ? "text-foreground font-bold" : "text-muted-foreground font-normal")}>{item.label}</span>
           </button>
         );
       })}

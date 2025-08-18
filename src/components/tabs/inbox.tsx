@@ -754,7 +754,7 @@ export default function InboxTab() {
   const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
   
   const header = (
-      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-between border-b">
+      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-between">
           <div className="w-1/3"></div>
           <div className="w-1/3 text-center">
             <h1 className="text-base font-normal text-[#262626]">Inbox</h1>

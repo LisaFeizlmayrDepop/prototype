@@ -150,7 +150,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                 <div className="flex items-center gap-1.5 mb-1">
                     <p className={cn("truncate text-[12px]", msg.unread ? "font-[700]" : "font-[400]", "text-[#262626]")}>{msg.user.name}</p>
                     {msg.user.verified && (
-                        <CheckCircle className="w-4 h-4" />
+                        <CheckCircle className="w-3 h-3" />
                     )}
                 </div>
                 {renderContent()}
@@ -196,3 +196,4 @@ export default function TestingTab() {
     </div>
   );
 }
+

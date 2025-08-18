@@ -224,14 +224,14 @@ export default function TestingTab() {
     <div className="animate-fade-in bg-background">
         {header}
 
-        <div className="p-4 border-b">
+        <div className="p-4">
             <div className="flex gap-2">
                 {filters.map(filter => (
                     <Button 
                         key={filter} 
                         variant={activeFilter === filter ? 'default' : 'outline'}
                         size="sm"
-                        className="rounded-full capitalize"
+                        className={cn("rounded-full capitalize", activeFilter === filter && "bg-black text-white hover:bg-black/80")}
                         onClick={() => setActiveFilter(filter)}
                     >
                         {filter}

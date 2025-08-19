@@ -130,9 +130,9 @@ const TasksOverview = () => {
     }
 
     return (
-        <div>
+        <div style={{color: '#43484D'}}>
             <div className="flex justify-between items-center mb-3">
-              <h2 className="font-bold text-xs">Things to do</h2>
+              <h2 className="font-bold text-[12px]">Things to do</h2>
             </div>
             <div className="flex overflow-x-auto gap-3 pb-2 scrollbar-hide -mx-4 px-4">
                 {tasks.map(task => (
@@ -142,8 +142,8 @@ const TasksOverview = () => {
                                 <div className="bg-primary/10 text-primary rounded-lg p-2 w-fit mb-3">
                                     <task.icon className="w-5 h-5" />
                                 </div>
-                                <p className="font-bold text-xs leading-tight">{task.title}</p>
-                                <p className="text-xs text-muted-foreground mt-1">{task.description}</p>
+                                <p className="font-bold text-[12px] leading-tight">{task.title}</p>
+                                <p className="text-[12px] text-muted-foreground mt-1">{task.description}</p>
                             </CardContent>
                         </Card>
                     </Link>
@@ -156,7 +156,7 @@ const TasksOverview = () => {
 
 export default function HomeTab() {
   return (
-    <div className="animate-fade-in bg-background">
+    <div className="animate-fade-in bg-background" style={{color: '#43484D'}}>
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-3 border-b">
         <div className="flex items-center gap-3">
           <div className="relative flex-grow">
@@ -182,8 +182,8 @@ export default function HomeTab() {
 
         <div>
             <div className="flex justify-between items-center mb-3">
-              <h2 className="font-bold text-xs">Suggested for you</h2>
-              <Button variant="link" className="text-xs p-0 h-auto text-blue-600">See all</Button>
+              <h2 className="font-bold text-[12px]">Suggested for you</h2>
+              <Button variant="link" className="text-[12px] p-0 h-auto text-blue-600">See all</Button>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {suggestedItems.map((item) => (
@@ -195,10 +195,10 @@ export default function HomeTab() {
                     </Button>
                   </div>
                   <div className="mt-2">
-                    {item.size && <p className="text-xs text-muted-foreground">{item.size}</p>}
+                    {item.size && <p className="text-[12px] text-muted-foreground">{item.size}</p>}
                     <div className="flex items-center gap-2">
-                       <p className="font-bold text-xs">{item.price}</p>
-                       {item.oldPrice && <p className="text-xs text-muted-foreground line-through">{item.oldPrice}</p>}
+                       <p className="font-bold text-[12px]">{item.price}</p>
+                       {item.oldPrice && <p className="text-[12px] text-muted-foreground line-through">{item.oldPrice}</p>}
                     </div>
                   </div>
                 </div>

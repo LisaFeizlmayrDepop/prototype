@@ -12,14 +12,14 @@ import { useSimulation } from '@/contexts/simulation-context';
 const suggestedItems = [
   {
     id: 1,
-    src: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
+    src: 'https://media-photos.depop.com/b1/10725040/2846389878_203a0014a5dd4c6284aefe248e68e5ff/P0.jpg',
     hint: 'fashion item',
     size: 'M',
     price: '$20',
   },
   {
     id: 2,
-    src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
+    src: 'https://media-photos.depop.com/b1/46232370/repop_24185279_2026911993/2749602909_3857994e4b644d6ba454d9b90c0b7c10/P0.jpg',
     hint: 'fashion item',
     size: 'L',
     price: '$75',
@@ -27,67 +27,67 @@ const suggestedItems = [
   },
   {
     id: 3,
-    src: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
+    src: 'https://media-photos.depop.com/b1/38897493/2841972185_36ba570a251e43638589ca0d73cd9358/P0.jpg',
     hint: 'fashion item',
     price: '$40',
   },
   {
     id: 4,
-    src: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
+    src: 'https://media-photos.depop.com/b1/6030004/2876640477_e5ccfb4c8b134fd0b3ff6a6341332a50/P0.jpg',
     hint: 'fashion item',
     size: '10',
     price: '$90',
   },
    {
     id: 5,
-    src: "https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg",
+    src: "https://media-photos.depop.com/b0/2097671/1114729290_34a07d8dc8b647199395a7dfd433c89c/P0.jpg",
     hint: "fashion item",
     price: '$15',
     size: 'S',
   },
   {
     id: 6,
-    src: "https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg",
+    src: "https://media-photos.depop.com/b1/2285342/2875817346_a58dd729dc6e4d8781eafd2a3c74a975/P0.jpg",
     hint: "fashion item",
     price: '$120',
     size: 'M',
   },
   {
     id: 7,
-    src: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg',
+    src: 'https://media-photos.depop.com/b1/223811174/2878030255_1ad3a454295e41e38cbdfeee669ebf56/P0.jpg',
     hint: 'fashion item',
     price: '$150',
   },
   {
     id: 8,
-    src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
+    src: 'https://media-photos.depop.com/b1/49226006/2754729110_da9ea09601394fe38ba1538e1f49ec61/P0.jpg',
     hint: 'fashion item',
     price: '$30',
   },
   {
     id: 9,
-    src: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg',
+    src: 'https://media-photos.depop.com/b1/49226006/2866818951_17bfd6e8b2584cdf838fd1e5921b5da2/P0.jpg',
     hint: 'fashion item',
     size: 'M',
     price: '$25',
   },
   {
     id: 10,
-    src: 'https://media-photos.depop.com/b1/24152143/2333051779_62165bd3e6354363baeac7479edd55d7/P0.jpg',
+    src: 'https://media-photos.depop.com/b1/49226006/2866818952_d6e1688ec39b4c17bf91aa9454157118/P0.jpg',
     hint: 'fashion item',
     size: '9',
     price: '$180',
   },
   {
     id: 11,
-    src: 'https://media-photos.depop.com/b1/24488266/2751195471_5e55028ca57f49c48cf18a1ed9db97ee/P0.jpg',
+    src: 'https://media-photos.depop.com/b1/49226006/2752820299_17f7fb3b30064950aca5492d30641cd8/P0.jpg',
     hint: 'fashion item',
     size: 'L',
     price: '$80',
   },
   {
     id: 12,
-    src: 'https://media-photos.depop.com/r1/24152143/2433415968_9a75e370671e4428b6d15ba8f1b0c49f/P0.jpg',
+    src: 'https://media-photos.depop.com/r1/3866625/2851157439_1dffec5e47574662a474507f88bbc866/P0.jpg',
     hint: 'fashion item',
     size: '11',
     price: '$110',
@@ -182,7 +182,7 @@ export default function HomeTab() {
 
         <div>
             <div className="flex justify-between items-center mb-3">
-              <h2 className="font-bold text-[16px]">Suggested for you</h2>
+              <h2 className="font-bold text-[16px] font-headline">Suggested for you</h2>
               <Button variant="link" className="text-[12px] p-0 h-auto text-blue-600">See all</Button>
             </div>
             <div className="grid grid-cols-2 gap-4">

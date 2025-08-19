@@ -182,7 +182,7 @@ export default function HomeTab() {
 
         <div>
             <div className="flex justify-between items-center mb-3">
-              <h2 className="font-bold text-[12px]">Suggested for you</h2>
+              <h2 className="font-bold text-[16px]">Suggested for you</h2>
               <Button variant="link" className="text-[12px] p-0 h-auto text-blue-600">See all</Button>
             </div>
             <div className="grid grid-cols-2 gap-4">

@@ -132,7 +132,7 @@ const TasksOverview = () => {
     return (
         <div>
             <div className="flex justify-between items-center mb-3">
-              <h2 className="font-bold text-sm">Things to do</h2>
+              <h2 className="font-bold text-xs">Things to do</h2>
             </div>
             <div className="flex overflow-x-auto gap-3 pb-2 scrollbar-hide -mx-4 px-4">
                 {tasks.map(task => (
@@ -182,7 +182,7 @@ export default function HomeTab() {
 
         <div>
             <div className="flex justify-between items-center mb-3">
-              <h2 className="font-bold text-sm">Suggested for you</h2>
+              <h2 className="font-bold text-xs">Suggested for you</h2>
               <Button variant="link" className="text-xs p-0 h-auto text-blue-600">See all</Button>
             </div>
             <div className="grid grid-cols-2 gap-4">
@@ -197,7 +197,7 @@ export default function HomeTab() {
                   <div className="mt-2">
                     {item.size && <p className="text-xs text-muted-foreground">{item.size}</p>}
                     <div className="flex items-center gap-2">
-                       <p className="font-bold text-sm">{item.price}</p>
+                       <p className="font-bold text-xs">{item.price}</p>
                        {item.oldPrice && <p className="text-xs text-muted-foreground line-through">{item.oldPrice}</p>}
                     </div>
                   </div>

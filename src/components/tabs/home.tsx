@@ -103,32 +103,36 @@ const suggestedItems = [
 
 
 const TasksOverview = () => {
-    const { saleCount, offerCount, disputeCount } = useSimulation();
+    const { saleCount, offerCount, sellerOfferCount, disputeCount } = useSimulation();
 
     const tasks = [
         { 
             count: saleCount, 
-            title: `${saleCount} item${saleCount > 1 ? 's' : ''} to ship`, 
+            title: `${saleCount} item${saleCount !== 1 ? 's' : ''} to ship`, 
             description: "Ship soon to get paid", 
             icon: Tag, 
-            href: '/shipping',
-            id: 'shipping'
+            href: '/shipping'
         },
         { 
             count: offerCount, 
-            title: `${offerCount} offer${offerCount > 1 ? 's' : ''} to review`, 
+            title: `${offerCount} offer${offerCount !== 1 ? 's' : ''} to review`, 
             description: "Respond before they expire", 
             icon: Copy, 
-            href: '/offers',
-            id: 'offers'
+            href: '/offers'
+        },
+        { 
+            count: sellerOfferCount, 
+            title: `You have ${sellerOfferCount} new offer${sellerOfferCount !== 1 ? 's' : ''}`,
+            description: "Check them out before they expire", 
+            icon: Tag, 
+            href: '/inbox'
         },
         { 
             count: disputeCount, 
-            title: `${disputeCount} order issue${disputeCount > 1 ? 's' : ''}`, 
+            title: `${disputeCount} order issue${disputeCount !== 1 ? 's' : ''}`, 
             description: "Resolve to get paid", 
             icon: AlertTriangle, 
-            href: '/issues',
-            id: 'issues'
+            href: '/issues'
         }
     ].filter(task => task.count > 0);
 
@@ -141,31 +145,24 @@ const TasksOverview = () => {
             <div className="flex justify-between items-center mb-3">
               <h2 className="font-bold text-[12px]">Things to do</h2>
             </div>
-            <Card className="shadow-none border rounded-xl overflow-hidden">
-                <CardContent className="p-4">
-                    <div className="flex justify-between">
-                        <div className="space-y-2">
-                            <div className="flex items-center gap-2 border-b pb-2">
-                                <ArrowUpDown className="h-5 w-5"/>
-                                <h3 className="font-bold text-base">Title</h3>
+            {tasks.map((task, index) => (
+                <Link href={task.href} key={index}>
+                    <Card className="shadow-none border rounded-xl overflow-hidden mb-3">
+                        <CardContent className="p-4 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="bg-muted rounded-full p-2">
+                                    <task.icon className="h-5 w-5 text-foreground"/>
+                                </div>
+                                <div>
+                                    <h3 className="font-bold text-sm">{task.title}</h3>
+                                    <p className="text-xs text-muted-foreground">{task.description}</p>
+                                </div>
                             </div>
-                            <p className="text-sm">From Vintageheart</p>
-                            <p className="text-sm text-green-600">Expires in 12hrs 10mins</p>
-                            <div className="flex items-baseline gap-2 pt-2">
-                                <p className="font-bold text-xl">£46.00</p>
-                                <p className="text-base text-muted-foreground line-through">£50.00</p>
-                            </div>
-                        </div>
-                        <div className="w-24 h-32 rounded-lg overflow-hidden">
-                            <Image src="https://media-photos.depop.com/b1/49226006/2752820299_17f7fb3b30064950aca5492d30641cd8/P0.jpg" alt="jeans" data-ai-hint="jeans" width={96} height={128} className="object-cover w-full h-full"/>
-                        </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3 mt-4">
-                        <Button variant="outline" size="lg">Counter</Button>
-                        <Button variant="default" size="lg" className="bg-foreground text-background hover:bg-foreground/90">Buy</Button>
-                    </div>
-                </CardContent>
-            </Card>
+                            <ChevronRight className="h-5 w-5 text-muted-foreground"/>
+                        </CardContent>
+                    </Card>
+                </Link>
+            ))}
         </div>
     );
 };

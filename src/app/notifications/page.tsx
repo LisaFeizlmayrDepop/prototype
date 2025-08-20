@@ -494,7 +494,7 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
 
     const renderAction = () => {
         if (notification.cta) {
-            const button = <Button size="sm" className="h-8 px-4 font-semibold bg-foreground text-background hover:bg-foreground/90 rounded-md">{notification.cta.text}</Button>;
+            const button = <Button size="sm" className="h-7 px-3 text-xs font-semibold bg-foreground text-background hover:bg-foreground/90 rounded-md">{notification.cta.text}</Button>;
             if (notification.cta.text === 'Ship it') {
                 return (
                     <Dialog>
@@ -628,3 +628,5 @@ export default function NotificationsPage() {
         </div>
     );
 }
+
+    

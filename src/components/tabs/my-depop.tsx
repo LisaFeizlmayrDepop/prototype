@@ -317,9 +317,9 @@ export default function MyDepopTab() {
                       </div>
                   </div>
               </div>
-              <div className="mt-4 flex items-center gap-2 text-[12px] bg-muted px-3 py-1.5 rounded-full w-fit">
+              <div className="mt-4 flex items-center gap-2 text-[12px] bg-accent px-3 py-1.5 rounded-full w-fit">
                   <Tag className="w-4 h-4 text-muted-foreground" />
-                  <span className="font-bold">33 sold</span>
+                  <span className="font-normal">33 sold</span>
               </div>
           </div>
           <ShopTab />

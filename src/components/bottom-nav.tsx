@@ -13,6 +13,7 @@ interface BottomNavProps {
   setActiveTab: (tab: Tab) => void;
   unreadInboxCount?: number;
   hasUnreadMyDepop?: boolean;
+  hasUnreadTesting?: boolean;
 }
 
 const baseNavItems = [
@@ -26,7 +27,7 @@ const baseNavItems = [
 const testingNavItem = { id: 'testing', label: 'Testing', icon: FlaskConical } as const;
 
 
-export default function BottomNav({ activeTab, setActiveTab, unreadInboxCount = 0, hasUnreadMyDepop }: BottomNavProps) {
+export default function BottomNav({ activeTab, setActiveTab, unreadInboxCount = 0, hasUnreadMyDepop, hasUnreadTesting }: BottomNavProps) {
   const { showTestingTab } = useSimulation();
 
   const navItems = showTestingTab ? [...baseNavItems, testingNavItem] : baseNavItems;
@@ -58,6 +59,9 @@ export default function BottomNav({ activeTab, setActiveTab, unreadInboxCount = 
                 </div>
               )}
                {item.id === 'profile' && hasUnreadMyDepop && (
+                <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
+              )}
+               {item.id === 'testing' && hasUnreadTesting && (
                 <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
               )}
             </div>

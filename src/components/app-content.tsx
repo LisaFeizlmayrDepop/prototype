@@ -27,14 +27,15 @@ export default function AppContent() {
   
   const activeTab: Tab = isTab(tabParam) ? tabParam : 'home';
 
-  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, disputeCount, sellerOfferCount } = useSimulation();
+  const { offerCount, saleCount, purchaseCount, messageCount, depopMessageCount, disputeCount, sellerOfferCount, likeCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   React.useEffect(() => {
     setIsMounted(true);
   }, []);
   
   const unreadInboxCount = isMounted ? purchaseCount + messageCount + depopMessageCount + offerCount + sellerOfferCount + saleCount : 0;
-  const hasUnreadMyDepop = isMounted && (saleCount > 0 || disputeCount > 0);
+  const hasUnreadMyDepop = false;
+  const hasUnreadTesting = isMounted && (offerCount > 0 || saleCount > 0 || purchaseCount > 0 || messageCount > 0 || depopMessageCount > 0 || disputeCount > 0 || sellerOfferCount > 0 || likeCount > 0);
 
 
   const handleSetTab = (tab: Tab) => {
@@ -66,7 +67,7 @@ export default function AppContent() {
         <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
           {renderContent()}
         </div>
-        <BottomNav activeTab={activeTab} setActiveTab={handleSetTab} unreadInboxCount={unreadInboxCount} hasUnreadMyDepop={hasUnreadMyDepop} />
+        <BottomNav activeTab={activeTab} setActiveTab={handleSetTab} unreadInboxCount={unreadInboxCount} hasUnreadMyDepop={hasUnreadMyDepop} hasUnreadTesting={hasUnreadTesting} />
         <FloatingActionButtons />
       </div>
     </div>

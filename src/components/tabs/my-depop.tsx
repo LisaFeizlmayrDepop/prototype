@@ -46,7 +46,7 @@ const CheckCircle = ({ className }: { className?: string }) => (
 const Section = ({ title, actionText = "See all", actionHref, children }: { title: string, actionText?: string, actionHref?: string, children: React.ReactNode }) => (
   <div className="space-y-3">
     <div className="flex justify-between items-center px-4">
-      <h2 className="font-bold text-lg">{title}</h2>
+      <h2 className="font-bold text-base">{title}</h2>
       {actionHref ? (
         <Button variant="link" className="text-sm p-0 h-auto text-blue-600" asChild>
           <Link href={actionHref} target={actionHref.startsWith('http') ? '_blank' : undefined} rel={actionHref.startsWith('http') ? 'noopener noreferrer' : undefined}>{actionText}</Link>
@@ -68,7 +68,7 @@ const HorizontalScroller = ({ children }: { children: React.ReactNode }) => (
 const WelcomeChecklist = () => (
     <div className="bg-violet-100 text-violet-900 dark:bg-violet-900/50 dark:text-violet-200 rounded-2xl flex overflow-hidden cursor-pointer hover:bg-violet-200/80 dark:hover:bg-violet-900/70 transition-colors">
         <div className="p-4 flex-1 space-y-3">
-            <h3 className="font-bold text-lg text-violet-900 dark:text-violet-100">Welcome checklist</h3>
+            <h3 className="font-bold text-base text-violet-900 dark:text-violet-100">Welcome checklist</h3>
             <p className="text-sm">1/3 complete</p>
             <div className="flex gap-1.5 pt-1">
                 <div className="h-1.5 flex-1 rounded-full bg-violet-700 dark:bg-violet-400"></div>
@@ -258,12 +258,12 @@ export default function MyDepopTab() {
     ];
   
   return (
-    <div className="animate-fade-in bg-background pb-24">
+    <div className="animate-fade-in bg-background pb-24 font-body text-[12px] font-normal">
        <Tabs defaultValue="shop" className="w-full">
          <header className="px-4 flex justify-between items-center h-[45px] bg-white">
           <div className="w-1/3"></div>
           <div className="flex items-center gap-2 w-1/3 justify-center">
-              <h1 className="text-lg font-bold font-headline">lisa_ef</h1>
+              <h1 className="text-[16px] font-bold">lisa_ef</h1>
               <CheckCircle className="w-5 h-5 flex-shrink-0"/>
           </div>
           <div className="w-1/3 flex justify-end items-center gap-2">
@@ -279,10 +279,10 @@ export default function MyDepopTab() {
         </header>
 
         <TabsList className="grid w-full grid-cols-4 rounded-none border-b h-12 bg-transparent p-0">
-          <TabsTrigger value="shop" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Shop</TabsTrigger>
-          <TabsTrigger value="sold" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Sold</TabsTrigger>
-          <TabsTrigger value="purchases" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Purchases</TabsTrigger>
-          <TabsTrigger value="likes" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Likes</TabsTrigger>
+          <TabsTrigger value="shop" className="text-[12px] font-normal rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground data-[state=active]:font-bold">Shop</TabsTrigger>
+          <TabsTrigger value="sold" className="text-[12px] font-normal rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground data-[state=active]:font-bold">Sold</TabsTrigger>
+          <TabsTrigger value="purchases" className="text-[12px] font-normal rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground data-[state=active]:font-bold">Purchases</TabsTrigger>
+          <TabsTrigger value="likes" className="text-[12px] font-normal rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground data-[state=active]:font-bold">Likes</TabsTrigger>
         </TabsList>
         
         <TabsContent value="shop">
@@ -299,27 +299,27 @@ export default function MyDepopTab() {
                   </div>
                   <div className="flex-grow flex justify-around items-center text-center">
                       <div>
-                          <p className="font-bold text-lg">138</p>
-                          <p className="text-sm text-muted-foreground">followers</p>
+                          <p className="font-bold text-base">138</p>
+                          <p className="text-[12px] font-normal text-muted-foreground">followers</p>
                       </div>
                       <div>
-                          <p className="font-bold text-lg">86</p>
-                          <p className="text-sm text-muted-foreground">following</p>
+                          <p className="font-bold text-base">86</p>
+                          <p className="text-[12px] font-normal text-muted-foreground">following</p>
                       </div>
                       <div>
                           <div className="flex items-center gap-1 justify-center">
-                              <p className="font-bold text-lg">4.89</p>
+                              <p className="font-bold text-base">4.89</p>
                               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                                   <path d="M6 0L7.854 3.756L12 4.362L9 7.242L9.708 11.4L6 9.492L2.292 11.4L3 7.242L0 4.362L4.146 3.756L6 0Z" fill="currentColor"/>
                               </svg>
                           </div>
-                          <p className="text-sm text-muted-foreground">20 reviews</p>
+                          <p className="text-[12px] font-normal text-muted-foreground">20 reviews</p>
                       </div>
                   </div>
               </div>
-              <div className="mt-4 flex items-center gap-2 text-xs bg-muted px-3 py-1.5 rounded-full w-fit">
+              <div className="mt-4 flex items-center gap-2 text-[12px] bg-muted px-3 py-1.5 rounded-full w-fit">
                   <Tag className="w-4 h-4 text-muted-foreground" />
-                  <span className="font-semibold">33 sold</span>
+                  <span className="font-bold">33 sold</span>
               </div>
           </div>
           <ShopTab />
@@ -337,5 +337,3 @@ export default function MyDepopTab() {
     </div>
   );
 }
-
-    

@@ -50,7 +50,7 @@ const notificationsData: Notification[] = [
     {
         id: 1,
         type: 'sold',
-        user: { name: 'babyguava' },
+        user: { name: 'babyguava', avatar: 'https://media-photos.depop.com/b1/447954665/2538606260_e6fe48ec256d4e3b8b14e49ea3fb71cd/U1.jpg', avatarHint: 'woman portrait' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg', hint: 'black t-shirt' },
         text: <>Congrats! You sold an item to <span className="font-bold">babyguava</span>.</>,
         time: '5 MINUTES AGO',
@@ -60,7 +60,7 @@ const notificationsData: Notification[] = [
     {
         id: 50,
         type: 'sold',
-        user: { name: 'sneakerfan' },
+        user: { name: 'sneakerfan', avatar: 'https://media-photos.depop.com/b1/208926776/2882744348_0fefc068fb1043158cffd66a820426ed/U1.jpg', avatarHint: 'man posing' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg', hint: 'red sneaker' },
         text: <>Congrats! You sold an item to <span className="font-bold">sneakerfan</span>.</>,
         time: '10 MINUTES AGO',
@@ -70,7 +70,7 @@ const notificationsData: Notification[] = [
     {
         id: 51,
         type: 'sold',
-        user: { name: 'vintagevibes' },
+        user: { name: 'vintagevibes', avatar: 'https://media-photos.depop.com/b1/300128244/2855041963_bfdf6553950344f9ad33aff2a22552d6/U1.jpg', avatarHint: 'woman smiling' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'denim jacket' },
         text: <>Congrats! You sold an item to <span className="font-bold">vintagevibes</span>.</>,
         time: '12 MINUTES AGO',
@@ -80,7 +80,7 @@ const notificationsData: Notification[] = [
     {
         id: 52,
         type: 'sold',
-        user: { name: 'dresslover' },
+        user: { name: 'dresslover', avatar: 'https://media-photos.depop.com/b0/4005007/567571312_Owhz3f62px/U1.jpg', avatarHint: 'woman in dress' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg', hint: 'summer dress' },
         text: <>Congrats! You sold an item to <span className="font-bold">dresslover</span>.</>,
         time: '15 MINUTES AGO',
@@ -90,7 +90,7 @@ const notificationsData: Notification[] = [
     {
         id: 53,
         type: 'sold',
-        user: { name: 'bootcollector' },
+        user: { name: 'bootcollector', avatar: 'https://media-photos.depop.com/b1/16185512/1435558689_d8d25e36adb4408eb7dc813dc20ae6e5/U1.jpg', avatarHint: 'man with glasses' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg', hint: 'leather boots' },
         text: <>Congrats! You sold an item to <span className="font-bold">bootcollector</span>.</>,
         time: '20 MINUTES AGO',
@@ -107,7 +107,7 @@ const notificationsData: Notification[] = [
     {
         id: 4,
         type: 'liked',
-        user: { name: 'liviaevans' },
+        user: { name: 'liviaevans', avatar: 'https://media-photos.depop.com/b1/9574717/1484554133_538fb1c9a51a49f387a82f47cfb522e4/U1.jpg', avatarHint: 'woman selfie' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg', hint: 'black t-shirt' },
         text: <><span className="font-bold">liviaevans</span> likes your item.</>,
         time: '5 MINUTES AGO',
@@ -117,7 +117,7 @@ const notificationsData: Notification[] = [
     {
         id: 17,
         type: 'liked',
-        user: { name: 'retro_chic', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'woman in blazer' },
+        user: { name: 'retro_chic', avatar: 'https://media-photos.depop.com/b1/69957/2513682540_d678627cac454f7da4b01227bec12df4/U1.jpg', avatarHint: 'woman in hat' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'colorful sneakers' },
         text: <><span className="font-bold">retro_chic</span> likes your item.</>,
         time: '6 MINUTES AGO',
@@ -157,7 +157,7 @@ const notificationsData: Notification[] = [
     {
         id: 64,
         type: 'liked',
-        user: { name: 'modern_muse' },
+        user: { name: 'modern_muse', avatar: 'https://media-photos.depop.com/b1/447954665/2538606260_e6fe48ec256d4e3b8b14e49ea3fb71cd/U1.jpg', avatarHint: 'woman portrait' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517825966_25f10079228047efab9d121a500acbe8/P0.jpg', hint: 'plaid skirt' },
         text: <><span className="font-bold">modern_muse</span> likes your item.</>,
         time: '10 MINUTES AGO',
@@ -167,7 +167,7 @@ const notificationsData: Notification[] = [
     {
         id: 65,
         type: 'liked',
-        user: { name: 'archive_au' },
+        user: { name: 'archive_au', avatar: 'https://media-photos.depop.com/b1/208926776/2882744348_0fefc068fb1043158cffd66a820426ed/U1.jpg', avatarHint: 'man posing' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'yellow sneakers' },
         text: <><span className="font-bold">archive_au</span> likes your item.</>,
         time: '11 MINUTES AGO',
@@ -177,7 +177,7 @@ const notificationsData: Notification[] = [
     {
         id: 66,
         type: 'liked',
-        user: { name: 'threads_n_trends' },
+        user: { name: 'threads_n_trends', avatar: 'https://media-photos.depop.com/b1/300128244/2855041963_bfdf6553950344f9ad33aff2a22552d6/U1.jpg', avatarHint: 'woman smiling' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg', hint: 'checkered shirt' },
         text: <><span className="font-bold">threads_n_trends</span> likes your item.</>,
         time: '12 MINUTES AGO',
@@ -187,7 +187,7 @@ const notificationsData: Notification[] = [
     {
         id: 67,
         type: 'liked',
-        user: { name: 'cozy_corner' },
+        user: { name: 'cozy_corner', avatar: 'https://media-photos.depop.com/b0/4005007/567571312_Owhz3f62px/U1.jpg', avatarHint: 'woman in dress' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2333051779_62165bd3e6354363baeac7479edd55d7/P0.jpg', hint: 'knitted sweater' },
         text: <><span className="font-bold">cozy_corner</span> likes your item.</>,
         time: '13 MINUTES AGO',
@@ -197,7 +197,7 @@ const notificationsData: Notification[] = [
     {
         id: 68,
         type: 'liked',
-        user: { name: 'sunny_styles' },
+        user: { name: 'sunny_styles', avatar: 'https://media-photos.depop.com/b1/16185512/1435558689_d8d25e36adb4408eb7dc813dc20ae6e5/U1.jpg', avatarHint: 'man with glasses' },
         itemImage: { src: 'https://media-photos.depop.com/r1/24152143/2433528881_3c3508a068194745a518c88110fc7408/P0.jpg', hint: 'leather handbag' },
         text: <><span className="font-bold">sunny_styles</span> likes your item.</>,
         time: '14 MINUTES AGO',
@@ -207,7 +207,7 @@ const notificationsData: Notification[] = [
     {
         id: 69,
         type: 'liked',
-        user: { name: 'thrift_threads' },
+        user: { name: 'thrift_threads', avatar: 'https://media-photos.depop.com/b1/9574717/1484554133_538fb1c9a51a49f387a82f47cfb522e4/U1.jpg', avatarHint: 'woman selfie' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', hint: 'woman t-shirt' },
         text: <><span className="font-bold">thrift_threads</span> likes your item.</>,
         time: '15 MINUTES AGO',
@@ -217,7 +217,7 @@ const notificationsData: Notification[] = [
     {
         id: 70,
         type: 'liked',
-        user: { name: 'grailed_gemz' },
+        user: { name: 'grailed_gemz', avatar: 'https://media-photos.depop.com/b1/69957/2513682540_d678627cac454f7da4b01227bec12df4/U1.jpg', avatarHint: 'woman in hat' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'orange sneakers' },
         text: <><span className="font-bold">grailed_gemz</span> likes your item.</>,
         time: '16 MINUTES AGO',
@@ -227,7 +227,7 @@ const notificationsData: Notification[] = [
     {
         id: 71,
         type: 'liked',
-        user: { name: 'vintage_vogue' },
+        user: { name: 'vintage_vogue', avatar: 'https://media-photos.depop.com/b1/447954665/2538606260_e6fe48ec256d4e3b8b14e49ea3fb71cd/U1.jpg', avatarHint: 'woman portrait' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'bomber jacket' },
         text: <><span className="font-bold">vintage_vogue</span> likes your item.</>,
         time: '17 MINUTES AGO',
@@ -237,7 +237,7 @@ const notificationsData: Notification[] = [
     {
         id: 72,
         type: 'liked',
-        user: { name: '90s_nostalgia' },
+        user: { name: '90s_nostalgia', avatar: 'https://media-photos.depop.com/b1/208926776/2882744348_0fefc068fb1043158cffd66a820426ed/U1.jpg', avatarHint: 'man posing' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg', hint: 'fashionable woman' },
         text: <><span className="font-bold">90s_nostalgia</span> likes your item.</>,
         time: '18 MINUTES AGO',
@@ -247,7 +247,7 @@ const notificationsData: Notification[] = [
     {
         id: 73,
         type: 'liked',
-        user: { name: 'style_hunter' },
+        user: { name: 'style_hunter', avatar: 'https://media-photos.depop.com/b1/300128244/2855041963_bfdf6553950344f9ad33aff2a22552d6/U1.jpg', avatarHint: 'woman smiling' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'leather shoes' },
         text: <><span className="font-bold">style_hunter</span> likes your item.</>,
         time: '19 MINUTES AGO',
@@ -257,7 +257,7 @@ const notificationsData: Notification[] = [
     {
         id: 74,
         type: 'liked',
-        user: { name: 'streetwear_staples' },
+        user: { name: 'streetwear_staples', avatar: 'https://media-photos.depop.com/b0/4005007/567571312_Owhz3f62px/U1.jpg', avatarHint: 'woman in dress' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg', hint: 'winter coat' },
         text: <><span className="font-bold">streetwear_staples</span> likes your item.</>,
         time: '20 MINUTES AGO',
@@ -267,7 +267,7 @@ const notificationsData: Notification[] = [
     {
         id: 75,
         type: 'liked',
-        user: { name: 'designer_deals' },
+        user: { name: 'designer_deals', avatar: 'https://media-photos.depop.com/b1/16185512/1435558689_d8d25e36adb4408eb7dc813dc20ae6e5/U1.jpg', avatarHint: 'man with glasses' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', hint: 'nature t-shirt' },
         text: <><span className="font-bold">designer_deals</span> likes your item.</>,
         time: '21 MINUTES AGO',
@@ -277,7 +277,7 @@ const notificationsData: Notification[] = [
     {
         id: 76,
         type: 'liked',
-        user: { name: 'hat_hoarder' },
+        user: { name: 'hat_hoarder', avatar: 'https://media-photos.depop.com/b1/9574717/1484554133_538fb1c9a51a49f387a82f47cfb522e4/U1.jpg', avatarHint: 'woman selfie' },
         itemImage: { src: 'https://media-photos.depop.com/r1/24152143/2433415968_9a75e370671e4428b6d15ba8f1b0c49f/P0.jpg', hint: 'fedora hat' },
         text: <><span className="font-bold">hat_hoarder</span> likes your item.</>,
         time: '22 MINUTES AGO',
@@ -287,7 +287,7 @@ const notificationsData: Notification[] = [
     {
         id: 77,
         type: 'liked',
-        user: { name: 'denim_days' },
+        user: { name: 'denim_days', avatar: 'https://media-photos.depop.com/b1/69957/2513682540_d678627cac454f7da4b01227bec12df4/U1.jpg', avatarHint: 'woman in hat' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24488266/2751195471_5e55028ca57f49c48cf18a1ed9db97ee/P0.jpg', hint: 'denim shorts' },
         text: <><span className="font-bold">denim_days</span> likes your item.</>,
         time: '23 MINUTES AGO',
@@ -297,7 +297,7 @@ const notificationsData: Notification[] = [
     {
         id: 78,
         type: 'liked',
-        user: { name: 'blouse_babe' },
+        user: { name: 'blouse_babe', avatar: 'https://media-photos.depop.com/b1/447954665/2538606260_e6fe48ec256d4e3b8b14e49ea3fb71cd/U1.jpg', avatarHint: 'woman portrait' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2333051779_62165bd3e6354363baeac7479edd55d7/P0.jpg', hint: 'flowy blouse' },
         text: <><span className="font-bold">blouse_babe</span> likes your item.</>,
         time: '24 MINUTES AGO',
@@ -307,7 +307,7 @@ const notificationsData: Notification[] = [
     {
         id: 79,
         type: 'liked',
-        user: { name: 'boot_barn' },
+        user: { name: 'boot_barn', avatar: 'https://media-photos.depop.com/b1/208926776/2882744348_0fefc068fb1043158cffd66a820426ed/U1.jpg', avatarHint: 'man posing' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg', hint: 'ankle boots' },
         text: <><span className="font-bold">boot_barn</span> likes your item.</>,
         time: '25 MINUTES AGO',
@@ -317,7 +317,7 @@ const notificationsData: Notification[] = [
     {
         id: 80,
         type: 'liked',
-        user: { name: 'hoodie_heaven' },
+        user: { name: 'hoodie_heaven', avatar: 'https://media-photos.depop.com/b1/300128244/2855041963_bfdf6553950344f9ad33aff2a22552d6/U1.jpg', avatarHint: 'woman smiling' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg', hint: 'hoodie' },
         text: <><span className="font-bold">hoodie_heaven</span> likes your item.</>,
         time: '26 MINUTES AGO',
@@ -327,7 +327,7 @@ const notificationsData: Notification[] = [
     {
         id: 81,
         type: 'liked',
-        user: { name: 'plaid_princess' },
+        user: { name: 'plaid_princess', avatar: 'https://media-photos.depop.com/b0/4005007/567571312_Owhz3f62px/U1.jpg', avatarHint: 'woman in dress' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517825966_25f10079228047efab9d121a500acbe8/P0.jpg', hint: 'plaid skirt' },
         text: <><span className="font-bold">plaid_princess</span> likes your item.</>,
         time: '27 MINUTES AGO',
@@ -337,7 +337,7 @@ const notificationsData: Notification[] = [
     {
         id: 82,
         type: 'liked',
-        user: { name: 'sneaker_supreme' },
+        user: { name: 'sneaker_supreme', avatar: 'https://media-photos.depop.com/b1/16185512/1435558689_d8d25e36adb4408eb7dc813dc20ae6e5/U1.jpg', avatarHint: 'man with glasses' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'yellow sneakers' },
         text: <><span className="font-bold">sneaker_supreme</span> likes your item.</>,
         time: '28 MINUTES AGO',
@@ -347,7 +347,7 @@ const notificationsData: Notification[] = [
     {
         id: 83,
         type: 'liked',
-        user: { name: 'shirt_shack' },
+        user: { name: 'shirt_shack', avatar: 'https://media-photos.depop.com/b1/9574717/1484554133_538fb1c9a51a49f387a82f47cfb522e4/U1.jpg', avatarHint: 'woman selfie' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg', hint: 'checkered shirt' },
         text: <><span className="font-bold">shirt_shack</span> likes your item.</>,
         time: '29 MINUTES AGO',
@@ -421,7 +421,7 @@ const notificationsData: Notification[] = [
     {
         id: 6,
         type: 'discounted',
-        user: { name: 'babyguava' },
+        user: { name: 'babyguava', avatar: 'https://media-photos.depop.com/b1/447954665/2538606260_e6fe48ec256d4e3b8b14e49ea3fb71cd/U1.jpg', avatarHint: 'woman portrait' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg', hint: 'black t-shirt' },
         text: <><span className="font-bold">babyguava</span> discounted an item you liked to <b>£30</b></>,
         time: '5 MINUTES AGO',
@@ -431,7 +431,7 @@ const notificationsData: Notification[] = [
     {
         id: 60,
         type: 'discounted',
-        user: { name: 'retro_chic' },
+        user: { name: 'retro_chic', avatar: 'https://media-photos.depop.com/b1/208926776/2882744348_0fefc068fb1043158cffd66a820426ed/U1.jpg', avatarHint: 'man posing' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'colorful sneakers' },
         text: <><span className="font-bold">retro_chic</span> discounted an item you liked to <b>$55</b></>,
         time: '10 MINUTES AGO',
@@ -441,7 +441,7 @@ const notificationsData: Notification[] = [
     {
         id: 61,
         type: 'discounted',
-        user: { name: 'denim_dreams' },
+        user: { name: 'denim_dreams', avatar: 'https://media-photos.depop.com/b1/300128244/2855041963_bfdf6553950344f9ad33aff2a22552d6/U1.jpg', avatarHint: 'woman smiling' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'denim jeans' },
         text: <><span className="font-bold">denim_dreams</span> discounted an item you liked to <b>$40</b></>,
         time: '15 MINUTES AGO',
@@ -451,7 +451,7 @@ const notificationsData: Notification[] = [
     {
         id: 62,
         type: 'discounted',
-        user: { name: 'style_savvy' },
+        user: { name: 'style_savvy', avatar: 'https://media-photos.depop.com/b0/4005007/567571312_Owhz3f62px/U1.jpg', avatarHint: 'woman in dress' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'blue jeans' },
         text: <><span className="font-bold">style_savvy</span> discounted an item you liked to <b>$25</b></>,
         time: '20 MINUTES AGO',
@@ -461,7 +461,7 @@ const notificationsData: Notification[] = [
     {
         id: 63,
         type: 'discounted',
-        user: { name: 'vintage_finds' },
+        user: { name: 'vintage_finds', avatar: 'https://media-photos.depop.com/b1/16185512/1435558689_d8d25e36adb4408eb7dc813dc20ae6e5/U1.jpg', avatarHint: 'man with glasses' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg', hint: 'leather jacket' },
         text: <><span className="font-bold">vintage_finds</span> discounted an item you liked to <b>$65</b></>,
         time: '25 MINUTES AGO',
@@ -471,7 +471,7 @@ const notificationsData: Notification[] = [
     {
         id: 7,
         type: 'bagged',
-        user: { name: 'Someone' },
+        user: { name: 'Someone', avatar: 'https://media-photos.depop.com/b1/9574717/1484554133_538fb1c9a51a49f387a82f47cfb522e4/U1.jpg', avatarHint: 'woman selfie' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg', hint: 'black t-shirt' },
         text: "Someone bagged your item but didn't check out",
         time: '5 MINUTES AGO',
@@ -488,61 +488,11 @@ const notificationsData: Notification[] = [
 ];
 
 const NotificationItem = ({ notification }: { notification: Notification }) => {
-    const renderIconOrAvatar = () => {
-        const imageSrc = notification.itemImage?.src || notification.user.avatar;
-        const imageHint = notification.itemImage?.hint || notification.user.avatarHint || 'notification icon';
-        const isItem = !!notification.itemImage;
-
-        let overlayIcon: React.ReactNode = null;
-        if (isItem) {
-            const iconProps = { className: "w-3 h-3" };
-            switch(notification.type) {
-                case 'sold': overlayIcon = <DollarSign {...iconProps} />; break;
-                case 'liked': overlayIcon = <Heart {...iconProps} className="text-red-500 fill-current" />; break;
-                case 'discounted': overlayIcon = <Percent {...iconProps} />; break;
-                case 'bagged': overlayIcon = <ShoppingBag {...iconProps} />; break;
-            }
-        }
-        
-        let verificationIcon: React.ReactNode = null;
-        if (!isItem && notification.user.verified) {
-            verificationIcon = (
-                <div className="absolute -bottom-1 -right-1 bg-blue-500 rounded-full flex items-center justify-center border-2 border-background">
-                    <Check className="w-2 h-2 text-white" />
-                </div>
-            );
-        }
-
-        return (
-            <div className="relative w-12 h-12 flex-shrink-0">
-                {imageSrc ? (
-                    isItem ? (
-                        <Image src={imageSrc} alt={imageHint} data-ai-hint={imageHint} width={48} height={48} className="rounded-md object-cover w-full h-full" />
-                    ) : (
-                        <Avatar className="h-12 w-12">
-                            <AvatarImage src={imageSrc} data-ai-hint={imageHint} />
-                            <AvatarFallback>{notification.user.name.substring(0,1).toUpperCase()}</AvatarFallback>
-                        </Avatar>
-                    )
-                ) : <div className="w-12 h-12 bg-muted rounded-md" />}
-                {overlayIcon && (
-                    <div className="absolute -bottom-1 -right-1 bg-background rounded-full p-0.5 shadow-md flex items-center justify-center">
-                        {overlayIcon}
-                    </div>
-                )}
-                {verificationIcon}
-            </div>
-        );
-    }
+    const isUserAndItem = notification.user.avatar && notification.itemImage;
+    const isUserOnly = notification.user.avatar && !notification.itemImage;
+    const isItemOnly = !notification.user.avatar && notification.itemImage;
 
     const renderAction = () => {
-        if (notification.type === 'offer_sent' && notification.itemImage) {
-            return (
-                <div className="w-12 h-12 rounded-md overflow-hidden flex-shrink-0 bg-muted">
-                    <Image src={notification.itemImage.src} alt={notification.itemImage.hint} data-ai-hint={notification.itemImage.hint} width={48} height={48} className="object-cover w-full h-full" />
-                </div>
-            )
-        }
         if (notification.cta) {
             const button = <Button size="sm" className="h-8 px-4 font-semibold bg-foreground text-background hover:bg-foreground/90 rounded-md">{notification.cta.text}</Button>;
             if (notification.cta.text === 'Ship it') {
@@ -571,12 +521,32 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
             }
             return button;
         }
-        return <div className="w-12"></div>; // Keep alignment
+
+        if (isUserAndItem || notification.type === 'offer_sent') {
+            return (
+                <div className="w-12 h-12 rounded-md overflow-hidden flex-shrink-0 bg-muted">
+                    <Image src={notification.itemImage!.src} alt={notification.itemImage!.hint} data-ai-hint={notification.itemImage!.hint} width={48} height={48} className="object-cover w-full h-full" />
+                </div>
+            )
+        }
+        
+        return <div className="w-12"></div>; // Keep alignment for other types
     }
 
     return (
-        <div className={cn("flex items-center gap-3 py-3 px-4 border-b font-body text-xs", notification.unread && "bg-accent")}>
-            {renderIconOrAvatar()}
+        <div className={cn("flex items-center gap-3 py-3 px-4 border-b font-body text-[12px]", notification.unread && "bg-accent")}>
+            <div className="relative w-12 h-12 flex-shrink-0">
+                <Avatar className="h-12 w-12">
+                    <AvatarImage src={notification.user.avatar} data-ai-hint={notification.user.avatarHint} />
+                    <AvatarFallback>{notification.user.name.substring(0,1).toUpperCase()}</AvatarFallback>
+                </Avatar>
+                {notification.user.verified && (
+                    <div className="absolute -bottom-1 -right-1 bg-blue-500 rounded-full flex items-center justify-center border-2 border-background">
+                        <Check className="w-2 h-2 text-white" />
+                    </div>
+                )}
+            </div>
+
             <div className="flex-grow min-w-0">
                 <p className="text-foreground font-normal text-[12px]">{notification.text}</p>
                 <p className="text-muted-foreground uppercase mt-0.5 text-[10px]">{notification.time}</p>
@@ -626,6 +596,13 @@ export default function NotificationsPage() {
             return index < likeCount;
         }
 
+        // This covers other unread types like discounted, bagged, etc.
+        // For now, let's show them if they are unread and client is mounted.
+        // You might want to tie these to other simulation counts later.
+        if (['discounted', 'bagged'].includes(notification.type)) {
+            return true;
+        }
+        
         // Hide any other unread notifications
         return false;
     });
@@ -651,6 +628,3 @@ export default function NotificationsPage() {
         </div>
     );
 }
-
-    
-    

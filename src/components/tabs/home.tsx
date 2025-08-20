@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search, Heart, ShoppingBag, Tag, Copy, AlertTriangle, ChevronRight } from 'lucide-react';
+import { Search, Heart, ShoppingBag, Tag, Copy, AlertTriangle, ChevronRight, ArrowUpDown } from 'lucide-react';
 import { useSimulation } from '@/contexts/simulation-context';
 
 const suggestedItems = [
@@ -92,6 +92,13 @@ const suggestedItems = [
     size: '11',
     price: '$110',
   },
+  {
+    id: 13,
+    src: 'https://media-photos.depop.com/r1/3866625/2885223222_cc36eb3552174de08b20510be9781c14/P0.jpg',
+    hint: 'fashion item',
+    size: '12',
+    price: '$95',
+  },
 ];
 
 
@@ -134,21 +141,31 @@ const TasksOverview = () => {
             <div className="flex justify-between items-center mb-3">
               <h2 className="font-bold text-[12px]">Things to do</h2>
             </div>
-            <div className="flex overflow-x-auto gap-3 pb-2 scrollbar-hide -mx-4 px-4">
-                {tasks.map(task => (
-                    <Link key={task.id} href={task.href || '#'} className="block w-44 flex-shrink-0">
-                        <Card className="h-full hover:bg-accent/80 shadow-none border rounded-xl">
-                            <CardContent className="p-3">
-                                <div className="bg-primary/10 text-primary rounded-lg p-2 w-fit mb-3">
-                                    <task.icon className="w-5 h-5" />
-                                </div>
-                                <p className="font-bold text-[12px] leading-tight">{task.title}</p>
-                                <p className="text-[12px] text-muted-foreground mt-1">{task.description}</p>
-                            </CardContent>
-                        </Card>
-                    </Link>
-                ))}
-            </div>
+            <Card className="shadow-none border rounded-xl overflow-hidden">
+                <CardContent className="p-4">
+                    <div className="flex justify-between">
+                        <div className="space-y-2">
+                            <div className="flex items-center gap-2 border-b pb-2">
+                                <ArrowUpDown className="h-5 w-5"/>
+                                <h3 className="font-bold text-base">Title</h3>
+                            </div>
+                            <p className="text-sm">From Vintageheart</p>
+                            <p className="text-sm text-green-600">Expires in 12hrs 10mins</p>
+                            <div className="flex items-baseline gap-2 pt-2">
+                                <p className="font-bold text-xl">£46.00</p>
+                                <p className="text-base text-muted-foreground line-through">£50.00</p>
+                            </div>
+                        </div>
+                        <div className="w-24 h-32 rounded-lg overflow-hidden">
+                            <Image src="https://media-photos.depop.com/b1/49226006/2752820299_17f7fb3b30064950aca5492d30641cd8/P0.jpg" alt="jeans" data-ai-hint="jeans" width={96} height={128} className="object-cover w-full h-full"/>
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 mt-4">
+                        <Button variant="outline" size="lg">Counter</Button>
+                        <Button variant="default" size="lg" className="bg-foreground text-background hover:bg-foreground/90">Buy</Button>
+                    </div>
+                </CardContent>
+            </Card>
         </div>
     );
 };

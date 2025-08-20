@@ -106,11 +106,126 @@ const messages: Message[] = [
         itemImageHint: 'colorful sneakers'
     },
     {
+        id: 102,
+        type: 'seller_offer',
+        user: { name: 'denim_dreams', avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg', avatarHint: 'man with tattoos' },
+        text: 'You received an offer',
+        price: '$38.00',
+        time: '2m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
+        itemImageHint: 'graphic t-shirt'
+    },
+    {
+        id: 103,
+        type: 'seller_offer',
+        user: { name: 'style_savvy', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'woman looking away' },
+        text: 'You received an offer',
+        price: '$22.00',
+        time: '5m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
+        itemImageHint: 'blue jeans'
+    },
+    {
+        id: 104,
+        type: 'seller_offer',
+        user: { name: 'retro_gems', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'woman portrait' },
+        text: 'You received an offer',
+        price: '$8.00',
+        time: '10m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
+        itemImageHint: 'plain t-shirt'
+    },
+    {
+        id: 105,
+        type: 'seller_offer',
+        user: { name: 'denim_dude', avatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg', avatarHint: 'man profile' },
+        text: 'You received an offer',
+        price: '$35.00',
+        time: '12m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
+        itemImageHint: 'denim jeans'
+    },
+    {
+        id: 106,
+        type: 'seller_offer',
+        user: { name: 'molly_mae', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman model' },
+        text: 'You received an offer',
+        price: '$20.00',
+        time: '15m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
+        itemImageHint: 'white dress'
+    },
+    {
+        id: 107,
+        type: 'seller_offer',
+        user: { name: 'vintage_finds', avatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg', avatarHint: 'woman posing' },
+        text: 'You received an offer',
+        price: '$70.00',
+        time: '20m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
+        itemImageHint: 'leather jacket'
+    },
+    {
+        id: 108,
+        type: 'seller_offer',
+        user: { name: '5evak', avatar: 'https://media-photos.depop.com/b0/32924431/1220363660_533d842ddc6d4866ae0956361d9de63e/U1.jpg', avatarHint: 'man profile picture' },
+        text: 'You received an offer',
+        price: '$900.00',
+        time: '22m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
+        itemImageHint: 'plain t-shirt'
+    },
+    {
+        id: 109,
+        type: 'seller_offer',
+        user: { name: 'payne_ella136', avatar: 'https://media-photos.depop.com/b1/280524958/2344797374_64b08a8e14a2414d8d565ac9ab600a13/U1.jpg', avatarHint: 'woman smiling' },
+        text: 'You received an offer',
+        price: '$950.00',
+        time: '25m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
+        itemImageHint: 'red sneaker'
+    },
+    {
+        id: 110,
+        type: 'seller_offer',
+        user: { name: 'usretro', avatar: 'https://media-photos.depop.com/b1/5460631/2665916369_b9116adf1a1e49678ea5b99b7c7d2c2e/U1.jpg', avatarHint: 'woman portrait' },
+        text: 'You received an offer',
+        price: '$920.00',
+        time: '30m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
+        itemImageHint: 'denim jeans'
+    },
+    {
         id: 46,
         type: 'depop_message',
         user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo', verified: true },
         text: 'Your payout is on the way!',
         time: '1m',
+        unread: true,
+    },
+    {
+        id: 47,
+        type: 'depop_message',
+        user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo', verified: true },
+        text: 'Action required: Please verify your identity.',
+        time: '2m',
+        unread: true,
+    },
+    {
+        id: 48,
+        type: 'depop_message',
+        user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo', verified: true },
+        text: 'Fee-free selling starts this weekend!',
+        time: '3m',
         unread: true,
     },
     {
@@ -125,6 +240,50 @@ const messages: Message[] = [
         itemImageHint: 'graphic t-shirt'
     },
     {
+        id: 28,
+        type: 'bought',
+        user: { name: 'urbanthreads', avatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg', avatarHint: 'woman model' },
+        text: 'You bought this item for $65',
+        price: '$65',
+        time: '2m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
+        itemImageHint: 'colorful sneakers'
+    },
+    {
+        id: 29,
+        type: 'bought',
+        user: { name: 'stylesource', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman smiling' },
+        text: 'You bought this item for $45',
+        price: '$45',
+        time: '3m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24488266/2751195471_5e55028ca57f49c48cf18a1ed9db97ee/P0.jpg',
+        itemImageHint: 'denim shorts'
+    },
+    {
+        id: 30,
+        type: 'bought',
+        user: { name: 'chicfinds', avatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg', avatarHint: 'woman portrait' },
+        text: 'You bought this item for $120',
+        price: '$120',
+        time: '4m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/r1/24152143/2433528881_3c3508a068194745a518c88110fc7408/P0.jpg',
+        itemImageHint: 'leather handbag'
+    },
+    {
+        id: 31,
+        type: 'bought',
+        user: { name: 'nextup', avatar: 'https://media-photos.depop.com/b0/32924431/1220363660_533d842ddc6d4866ae0956361d9de63e/U1.jpg', avatarHint: 'man smiling' },
+        text: 'You bought this item for $32',
+        price: '$32',
+        time: '5m',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg',
+        itemImageHint: 'grey tracksuit'
+    },
+    {
         id: 18,
         type: 'sold',
         user: { name: 'fashionista', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman posing' },
@@ -134,6 +293,39 @@ const messages: Message[] = [
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
         itemImageHint: 'plain t-shirt',
+    },
+    {
+        id: 19,
+        type: 'sold',
+        user: { name: 'sneakerhead', avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg', avatarHint: 'woman portrait' },
+        text: 'You sold this item for $85',
+        price: '$85',
+        time: '2h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
+        itemImageHint: 'red sneaker'
+    },
+    {
+        id: 20,
+        type: 'sold',
+        user: { name: 'vintagevibes', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'dog glasses' },
+        text: 'You sold this item for $45',
+        price: '$45',
+        time: '3h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
+        itemImageHint: 'denim jacket'
+    },
+    {
+        id: 21,
+        type: 'sold',
+        user: { name: 'dresslover', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'woman fashion model' },
+        text: 'You sold this item for $30',
+        price: '$30',
+        time: '4h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
+        itemImageHint: 'summer dress'
     },
     {
         id: 1,
@@ -201,153 +393,6 @@ const messages: Message[] = [
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'blue jeans'
     },
-    {
-        id: 19,
-        type: 'buyer_offer',
-        user: { name: 'buyer1', avatar: 'https://media-photos.depop.com/b1/17534857/2411345722_a051d45695fa40cea80a77579dade3ce/U1.jpg', avatarHint: 'man profile picture', verified: true },
-        text: "Offer Received: $100.00",
-        time: '1h',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
-        itemImageHint: 'white dress',
-        price: "$100.00"
-    },
-    {
-        id: 20,
-        type: 'buyer_offer',
-        user: { name: 'buyer2', avatar: 'https://media-photos.depop.com/b1/10967746/1527070493_7e17c00e47854b7c86f3b3cc675f41d5/U1.jpg', avatarHint: 'woman smiling' },
-        text: "Offer Received: $20.00",
-        time: '2h',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg',
-        itemImageHint: 'leather boots',
-        price: "$20.00"
-    },
-    {
-        id: 21,
-        type: 'seller_offer',
-        user: { name: 'seller1', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman in blazer' },
-        text: 'You received an offer',
-        price: '$50.00',
-        time: '1m',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517825966_25f10079228047efab9d121a500acbe8/P0.jpg',
-        itemImageHint: 'plaid skirt'
-    },
-    {
-        id: 22,
-        type: 'seller_offer',
-        user: { name: 'seller2', avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg', avatarHint: 'man with tattoos' },
-        text: 'You received an offer',
-        price: '$30.00',
-        time: '2m',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
-        itemImageHint: 'black hoodie'
-    },
-    {
-        id: 23,
-        type: 'message',
-        user: { name: 'user1', avatar: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg', avatarHint: 'checked pattern', verified: true },
-        text: "Is this available?",
-        time: '1h',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517825966_25f10079228047efab9d121a500acbe8/P0.jpg',
-        itemImageHint: 'plaid skirt'
-    },
-    {
-        id: 24,
-        type: 'message',
-        user: { name: 'user2', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'man in hoodie', verified: true },
-        text: "What's the condition?",
-        time: '2h',
-        unread: true,
-    },
-    {
-        id: 25,
-        type: 'depop_message',
-        user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo', verified: true },
-        text: 'New feature alert!',
-        time: '3h',
-        unread: true,
-    },
-    {
-        id: 26,
-        type: 'bought',
-        user: { name: 'buyer3', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'man smiling' },
-        text: 'You bought this item for $50',
-        price: '$50',
-        time: '4h',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2471709983_6fbcb1f4e61a4d0088c7c411f55652bc/P0.jpg',
-        itemImageHint: 'checkered jacket'
-    },
-    {
-        id: 28,
-        type: 'sold',
-        user: { name: 'buyer4', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman posing' },
-        text: 'You sold this item for $25',
-        price: '$25',
-        time: '5h',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg',
-        itemImageHint: 'blue t-shirt',
-    },
-    {
-        id: 112,
-        type: 'seller_offer',
-        user: { name: 'seller3', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'woman looking away' },
-        text: 'You received an offer',
-        price: '$22.00',
-        time: '5m',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
-        itemImageHint: 'blue jeans'
-    },
-    {
-        id: 113,
-        type: 'seller_offer',
-        user: { name: 'seller4', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'woman portrait' },
-        text: 'You received an offer',
-        price: '$8.00',
-        time: '10m',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
-        itemImageHint: 'plain t-shirt'
-    },
-    {
-        id: 114,
-        type: 'seller_offer',
-        user: { name: 'seller5', avatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg', avatarHint: 'man profile' },
-        text: 'You received an offer',
-        price: '$35.00',
-        time: '12m',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
-        itemImageHint: 'denim jeans'
-    },
-    {
-        id: 115,
-        type: 'seller_offer',
-        user: { name: 'seller6', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman model' },
-        text: 'You received an offer',
-        price: '$20.00',
-        time: '15m',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
-        itemImageHint: 'white dress'
-    },
-    {
-        id: 116,
-        type: 'seller_offer',
-        user: { name: 'seller7', avatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg', avatarHint: 'woman posing' },
-        text: 'You received an offer',
-        price: '$70.00',
-        time: '20m',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
-        itemImageHint: 'leather jacket'
-    }
 ];
 
 
@@ -529,7 +574,7 @@ export default function TestingTab() {
                         key={filter} 
                         variant={activeFilter === filter ? 'default' : 'outline'}
                         size="sm"
-                        className={cn("rounded-full capitalize", activeFilter === filter && "bg-black text-white hover:bg-black/80")}
+                        className={cn("rounded-full capitalize text-xs", activeFilter === filter && "bg-black text-white hover:bg-black/80")}
                         onClick={() => setActiveFilter(filter)}
                     >
                         {filter}

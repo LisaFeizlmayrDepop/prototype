@@ -578,8 +578,8 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
         <div className={cn("flex items-center gap-3 py-3 px-4 border-b font-body text-xs", notification.unread && "bg-accent")}>
             {renderIconOrAvatar()}
             <div className="flex-grow min-w-0">
-                <p className="text-foreground font-normal">{notification.text}</p>
-                <p className="text-muted-foreground uppercase mt-0.5">{notification.time}</p>
+                <p className="text-foreground font-normal text-[12px]">{notification.text}</p>
+                <p className="text-muted-foreground uppercase mt-0.5 text-[12px]">{notification.time}</p>
             </div>
             <div className="flex-shrink-0">
                 {renderAction()}
@@ -637,7 +637,7 @@ export default function NotificationsPage() {
                     <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={() => router.push('/?tab=inbox')}>
                         <ChevronLeft className="w-6 h-6" />
                     </Button>
-                    <h1 className="text-lg font-bold">Notifications</h1>
+                    <h1 className="text-base font-bold">Notifications</h1>
                 </header>
                 
                 <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">
@@ -652,4 +652,5 @@ export default function NotificationsPage() {
     );
 }
 
+    
     

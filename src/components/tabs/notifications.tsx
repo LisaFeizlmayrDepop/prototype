@@ -52,7 +52,7 @@ const notificationsData: Notification[] = [
         type: 'sold',
         user: { name: 'babyguava' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg', hint: 'black t-shirt' },
-        text: <>Congrats! You sold an item to <b>babyguava</b>.</>,
+        text: <>Congrats! You sold an item to <span className="font-bold">babyguava</span>.</>,
         time: '5 MINUTES AGO',
         cta: { text: 'Ship it' },
         unread: true,
@@ -62,7 +62,7 @@ const notificationsData: Notification[] = [
         type: 'sold',
         user: { name: 'sneakerfan' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg', hint: 'red sneaker' },
-        text: <>Congrats! You sold an item to <b>sneakerfan</b>.</>,
+        text: <>Congrats! You sold an item to <span className="font-bold">sneakerfan</span>.</>,
         time: '10 MINUTES AGO',
         cta: { text: 'Ship it' },
         unread: true,
@@ -72,7 +72,7 @@ const notificationsData: Notification[] = [
         type: 'sold',
         user: { name: 'vintagevibes' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'denim jacket' },
-        text: <>Congrats! You sold an item to <b>vintagevibes</b>.</>,
+        text: <>Congrats! You sold an item to <span className="font-bold">vintagevibes</span>.</>,
         time: '12 MINUTES AGO',
         cta: { text: 'Ship it' },
         unread: true,
@@ -82,7 +82,7 @@ const notificationsData: Notification[] = [
         type: 'sold',
         user: { name: 'dresslover' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg', hint: 'summer dress' },
-        text: <>Congrats! You sold an item to <b>dresslover</b>.</>,
+        text: <>Congrats! You sold an item to <span className="font-bold">dresslover</span>.</>,
         time: '15 MINUTES AGO',
         cta: { text: 'Ship it' },
         unread: true,
@@ -92,7 +92,7 @@ const notificationsData: Notification[] = [
         type: 'sold',
         user: { name: 'bootcollector' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg', hint: 'leather boots' },
-        text: <>Congrats! You sold an item to <b>bootcollector</b>.</>,
+        text: <>Congrats! You sold an item to <span className="font-bold">bootcollector</span>.</>,
         time: '20 MINUTES AGO',
         cta: { text: 'Ship it' },
         unread: true,
@@ -101,7 +101,7 @@ const notificationsData: Notification[] = [
         id: 3,
         type: 'followed',
         user: { name: 'chinaza', avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg', avatarHint: 'woman face', verified: true },
-        text: <><b>chinaza</b> started following you.</>,
+        text: <><span className="font-bold">chinaza</span> started following you.</>,
         time: '5 MINUTES AGO',
     },
     {
@@ -109,7 +109,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'liviaevans' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg', hint: 'black t-shirt' },
-        text: <><b>liviaevans</b> likes your item.</>,
+        text: <><span className="font-bold">liviaevans</span> likes your item.</>,
         time: '5 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -119,7 +119,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'retro_chic', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'woman in blazer' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'colorful sneakers' },
-        text: <><b>retro_chic</b> likes your item.</>,
+        text: <><span className="font-bold">retro_chic</span> likes your item.</>,
         time: '6 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -129,7 +129,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'denim_dreams', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'man with tattoos' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'denim jeans' },
-        text: <><b>denim_dreams</b> likes your item.</>,
+        text: <><span className="font-bold">denim_dreams</span> likes your item.</>,
         time: '7 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -139,7 +139,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'style_savvy', avatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg', avatarHint: 'woman looking away' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'blue jeans' },
-        text: <><b>style_savvy</b> likes your item.</>,
+        text: <><span className="font-bold">style_savvy</span> likes your item.</>,
         time: '8 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -149,7 +149,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'vintage_finds', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman posing' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg', hint: 'leather jacket' },
-        text: <><b>vintage_finds</b> likes your item.</>,
+        text: <><span className="font-bold">vintage_finds</span> likes your item.</>,
         time: '9 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -159,7 +159,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'modern_muse' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517825966_25f10079228047efab9d121a500acbe8/P0.jpg', hint: 'plaid skirt' },
-        text: <><b>modern_muse</b> likes your item.</>,
+        text: <><span className="font-bold">modern_muse</span> likes your item.</>,
         time: '10 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -169,7 +169,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'archive_au' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'yellow sneakers' },
-        text: <><b>archive_au</b> likes your item.</>,
+        text: <><span className="font-bold">archive_au</span> likes your item.</>,
         time: '11 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -179,7 +179,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'threads_n_trends' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg', hint: 'checkered shirt' },
-        text: <><b>threads_n_trends</b> likes your item.</>,
+        text: <><span className="font-bold">threads_n_trends</span> likes your item.</>,
         time: '12 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -189,7 +189,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'cozy_corner' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2333051779_62165bd3e6354363baeac7479edd55d7/P0.jpg', hint: 'knitted sweater' },
-        text: <><b>cozy_corner</b> likes your item.</>,
+        text: <><span className="font-bold">cozy_corner</span> likes your item.</>,
         time: '13 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -199,7 +199,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'sunny_styles' },
         itemImage: { src: 'https://media-photos.depop.com/r1/24152143/2433528881_3c3508a068194745a518c88110fc7408/P0.jpg', hint: 'leather handbag' },
-        text: <><b>sunny_styles</b> likes your item.</>,
+        text: <><span className="font-bold">sunny_styles</span> likes your item.</>,
         time: '14 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -209,7 +209,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'thrift_threads' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', hint: 'woman t-shirt' },
-        text: <><b>thrift_threads</b> likes your item.</>,
+        text: <><span className="font-bold">thrift_threads</span> likes your item.</>,
         time: '15 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -219,7 +219,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'grailed_gemz' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'orange sneakers' },
-        text: <><b>grailed_gemz</b> likes your item.</>,
+        text: <><span className="font-bold">grailed_gemz</span> likes your item.</>,
         time: '16 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -229,7 +229,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'vintage_vogue' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'bomber jacket' },
-        text: <><b>vintage_vogue</b> likes your item.</>,
+        text: <><span className="font-bold">vintage_vogue</span> likes your item.</>,
         time: '17 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -239,7 +239,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: '90s_nostalgia' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg', hint: 'fashionable woman' },
-        text: <><b>90s_nostalgia</b> likes your item.</>,
+        text: <><span className="font-bold">90s_nostalgia</span> likes your item.</>,
         time: '18 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -249,7 +249,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'style_hunter' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'leather shoes' },
-        text: <><b>style_hunter</b> likes your item.</>,
+        text: <><span className="font-bold">style_hunter</span> likes your item.</>,
         time: '19 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -259,7 +259,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'streetwear_staples' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg', hint: 'winter coat' },
-        text: <><b>streetwear_staples</b> likes your item.</>,
+        text: <><span className="font-bold">streetwear_staples</span> likes your item.</>,
         time: '20 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -269,7 +269,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'designer_deals' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', hint: 'nature t-shirt' },
-        text: <><b>designer_deals</b> likes your item.</>,
+        text: <><span className="font-bold">designer_deals</span> likes your item.</>,
         time: '21 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -279,7 +279,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'hat_hoarder' },
         itemImage: { src: 'https://media-photos.depop.com/r1/24152143/2433415968_9a75e370671e4428b6d15ba8f1b0c49f/P0.jpg', hint: 'fedora hat' },
-        text: <><b>hat_hoarder</b> likes your item.</>,
+        text: <><span className="font-bold">hat_hoarder</span> likes your item.</>,
         time: '22 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -289,7 +289,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'denim_days' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24488266/2751195471_5e55028ca57f49c48cf18a1ed9db97ee/P0.jpg', hint: 'denim shorts' },
-        text: <><b>denim_days</b> likes your item.</>,
+        text: <><span className="font-bold">denim_days</span> likes your item.</>,
         time: '23 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -299,7 +299,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'blouse_babe' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2333051779_62165bd3e6354363baeac7479edd55d7/P0.jpg', hint: 'flowy blouse' },
-        text: <><b>blouse_babe</b> likes your item.</>,
+        text: <><span className="font-bold">blouse_babe</span> likes your item.</>,
         time: '24 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -309,7 +309,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'boot_barn' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg', hint: 'ankle boots' },
-        text: <><b>boot_barn</b> likes your item.</>,
+        text: <><span className="font-bold">boot_barn</span> likes your item.</>,
         time: '25 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -319,7 +319,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'hoodie_heaven' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg', hint: 'hoodie' },
-        text: <><b>hoodie_heaven</b> likes your item.</>,
+        text: <><span className="font-bold">hoodie_heaven</span> likes your item.</>,
         time: '26 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -329,7 +329,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'plaid_princess' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517825966_25f10079228047efab9d121a500acbe8/P0.jpg', hint: 'plaid skirt' },
-        text: <><b>plaid_princess</b> likes your item.</>,
+        text: <><span className="font-bold">plaid_princess</span> likes your item.</>,
         time: '27 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -339,7 +339,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'sneaker_supreme' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'yellow sneakers' },
-        text: <><b>sneaker_supreme</b> likes your item.</>,
+        text: <><span className="font-bold">sneaker_supreme</span> likes your item.</>,
         time: '28 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -349,7 +349,7 @@ const notificationsData: Notification[] = [
         type: 'liked',
         user: { name: 'shirt_shack' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg', hint: 'checkered shirt' },
-        text: <><b>shirt_shack</b> likes your item.</>,
+        text: <><span className="font-bold">shirt_shack</span> likes your item.</>,
         time: '29 MINUTES AGO',
         cta: { text: 'Send offer' },
         unread: true,
@@ -359,7 +359,7 @@ const notificationsData: Notification[] = [
         type: 'offer_sent',
         user: { name: 'jrodgers', avatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg', avatarHint: 'woman face' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg', hint: 'black t-shirt' },
-        text: <><b>jrodgers</b> liked your item. Offer sent.</>,
+        text: <><span className="font-bold">jrodgers</span> liked your item. Offer sent.</>,
         time: '5 MINUTES AGO',
     },
     {
@@ -367,7 +367,7 @@ const notificationsData: Notification[] = [
         type: 'offer_sent',
         user: { name: 'style_savvy', avatar: 'https://media-photos.depop.com/b1/280524958/2344797374_64b08a8e14a2414d8d565ac9ab600a13/U1.jpg', avatarHint: 'woman looking away' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'blue jeans' },
-        text: <><b>style_savvy</b> liked your item. Offer sent.</>,
+        text: <><span className="font-bold">style_savvy</span> liked your item. Offer sent.</>,
         time: '15 MINUTES AGO',
     },
     {
@@ -375,7 +375,7 @@ const notificationsData: Notification[] = [
         type: 'offer_sent',
         user: { name: 'retro_gems', avatar: 'https://media-photos.depop.com/b1/5460631/2665916369_b9116adf1a1e49678ea5b99b7c7d2c2e/U1.jpg', avatarHint: 'woman portrait' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg', hint: 'plain t-shirt' },
-        text: <><b>retro_gems</b> liked your item. Offer sent.</>,
+        text: <><span className="font-bold">retro_gems</span> liked your item. Offer sent.</>,
         time: '20 MINUTES AGO',
     },
     {
@@ -383,7 +383,7 @@ const notificationsData: Notification[] = [
         type: 'offer_sent',
         user: { name: 'denim_dude', avatar: 'https://media-photos.depop.com/b1/7925445/2336334378_9728740e32b644a9b4cdaae62f29a69c/U1.jpg', avatarHint: 'man profile' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'denim jeans' },
-        text: <><b>denim_dude</b> liked your item. Offer sent.</>,
+        text: <><span className="font-bold">denim_dude</span> liked your item. Offer sent.</>,
         time: '22 MINUTES AGO',
     },
     {
@@ -391,7 +391,7 @@ const notificationsData: Notification[] = [
         type: 'offer_sent',
         user: { name: 'molly_mae', avatar: 'https://media-photos.depop.com/b1/17534857/2411345722_a051d45695fa40cea80a77579dade3ce/U1.jpg', avatarHint: 'woman model' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg', hint: 'white dress' },
-        text: <><b>molly_mae</b> liked your item. Offer sent.</>,
+        text: <><span className="font-bold">molly_mae</span> liked your item. Offer sent.</>,
         time: '30 MINUTES AGO',
     },
     {
@@ -399,7 +399,7 @@ const notificationsData: Notification[] = [
         type: 'offer_sent',
         user: { name: 'vintage_finds', avatar: 'https://media-photos.depop.com/b1/10967746/1527070493_7e17c00e47854b7c86f3b3cc675f41d5/U1.jpg', avatarHint: 'woman posing' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg', hint: 'leather jacket' },
-        text: <><b>vintage_finds</b> liked your item. Offer sent.</>,
+        text: <><span className="font-bold">vintage_finds</span> liked your item. Offer sent.</>,
         time: '35 MINUTES AGO',
     },
     {
@@ -407,7 +407,7 @@ const notificationsData: Notification[] = [
         type: 'offer_sent',
         user: { name: '5evak', avatar: 'https://media-photos.depop.com/b0/24488266/873811200_d7f7e631796f49908aba5ca93d202d1c/U1.jpg', avatarHint: 'man profile picture' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg', hint: 'plain t-shirt' },
-        text: <><b>5evak</b> liked your item. Offer sent.</>,
+        text: <><span className="font-bold">5evak</span> liked your item. Offer sent.</>,
         time: '40 MINUTES AGO',
     },
     {
@@ -415,7 +415,7 @@ const notificationsData: Notification[] = [
         type: 'offer_sent',
         user: { name: 'payne_ella136', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman smiling' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg', hint: 'red sneaker' },
-        text: <><b>payne_ella136</b> liked your item. Offer sent.</>,
+        text: <><span className="font-bold">payne_ella136</span> liked your item. Offer sent.</>,
         time: '45 MINUTES AGO',
     },
     {
@@ -423,7 +423,7 @@ const notificationsData: Notification[] = [
         type: 'discounted',
         user: { name: 'babyguava' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg', hint: 'black t-shirt' },
-        text: <><b>babyguava</b> discounted an item you liked to <b>£30</b></>,
+        text: <><span className="font-bold">babyguava</span> discounted an item you liked to <b>£30</b></>,
         time: '5 MINUTES AGO',
         cta: { text: 'Buy now' },
         unread: true,
@@ -433,7 +433,7 @@ const notificationsData: Notification[] = [
         type: 'discounted',
         user: { name: 'retro_chic' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', hint: 'colorful sneakers' },
-        text: <><b>retro_chic</b> discounted an item you liked to <b>$55</b></>,
+        text: <><span className="font-bold">retro_chic</span> discounted an item you liked to <b>$55</b></>,
         time: '10 MINUTES AGO',
         cta: { text: 'Buy now' },
         unread: true,
@@ -443,7 +443,7 @@ const notificationsData: Notification[] = [
         type: 'discounted',
         user: { name: 'denim_dreams' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'denim jeans' },
-        text: <><b>denim_dreams</b> discounted an item you liked to <b>$40</b></>,
+        text: <><span className="font-bold">denim_dreams</span> discounted an item you liked to <b>$40</b></>,
         time: '15 MINUTES AGO',
         cta: { text: 'Buy now' },
         unread: true,
@@ -453,7 +453,7 @@ const notificationsData: Notification[] = [
         type: 'discounted',
         user: { name: 'style_savvy' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', hint: 'blue jeans' },
-        text: <><b>style_savvy</b> discounted an item you liked to <b>$25</b></>,
+        text: <><span className="font-bold">style_savvy</span> discounted an item you liked to <b>$25</b></>,
         time: '20 MINUTES AGO',
         cta: { text: 'Buy now' },
         unread: true,
@@ -463,7 +463,7 @@ const notificationsData: Notification[] = [
         type: 'discounted',
         user: { name: 'vintage_finds' },
         itemImage: { src: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg', hint: 'leather jacket' },
-        text: <><b>vintage_finds</b> discounted an item you liked to <b>$65</b></>,
+        text: <><span className="font-bold">vintage_finds</span> discounted an item you liked to <b>$65</b></>,
         time: '25 MINUTES AGO',
         cta: { text: 'Buy now' },
         unread: true,
@@ -507,8 +507,8 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
         let verificationIcon: React.ReactNode = null;
         if (!isItem && notification.user.verified) {
             verificationIcon = (
-                <div className="absolute -bottom-1 -right-1">
-                    <Image src="https://contentful.depop.com/ctful/images/brands/verified-badge.svg" alt="Verified" width={16} height={16} />
+                <div className="absolute -bottom-1 -right-1 bg-blue-500 rounded-full flex items-center justify-center border-2 border-background">
+                    <Check className="w-2 h-2 text-white" />
                 </div>
             );
         }
@@ -575,11 +575,11 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
     }
 
     return (
-        <div className={cn("flex items-center gap-3 py-3 px-4 border-b", notification.unread && "bg-accent")}>
+        <div className={cn("flex items-center gap-3 py-3 px-4 border-b font-body text-[12px]", notification.unread && "bg-accent")}>
             {renderIconOrAvatar()}
             <div className="flex-grow min-w-0">
-                <p className="text-sm text-foreground">{notification.text}</p>
-                <p className="text-xs text-muted-foreground uppercase mt-0.5">{notification.time}</p>
+                <p className="text-foreground font-normal text-[12px]">{notification.text}</p>
+                <p className="text-muted-foreground uppercase mt-0.5 text-[12px]">{notification.time}</p>
             </div>
             <div className="flex-shrink-0">
                 {renderAction()}
@@ -637,7 +637,7 @@ export default function NotificationsPage() {
                     <Button variant="ghost" size="icon" className="h-9 w-9 absolute left-2" onClick={() => router.push('/?tab=inbox')}>
                         <ChevronLeft className="w-6 h-6" />
                     </Button>
-                    <h1 className="text-lg font-bold">Notifications</h1>
+                    <h1 className="text-base font-bold">Notifications</h1>
                 </header>
                 
                 <div className="flex-grow overflow-y-auto pb-20 scrollbar-hide">

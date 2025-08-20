@@ -322,24 +322,6 @@ export default function MyDepopTab() {
                   <span className="font-normal">33 sold</span>
               </div>
           </div>
-           <div className="px-4">
-              <Card className="overflow-hidden shadow-none border rounded-lg">
-                  <CardContent className="p-3 flex items-center justify-between cursor-pointer hover:bg-accent">
-                     <div className="flex items-center gap-4">
-                          <div>
-                              <p className="font-bold text-xs">£0 <span className="text-xs font-normal text-muted-foreground">earned</span></p>
-                              <p className="text-xs text-muted-foreground">Last 30 days</p>
-                          </div>
-                          <div className="w-px h-8 bg-border"></div>
-                          <div>
-                              <p className="font-bold text-xs">£21 <span className="text-xs font-normal text-muted-foreground">potential revenue</span></p>
-                              <p className="text-xs text-muted-foreground">From 2 active listings</p>
-                          </div>
-                     </div>
-                     <ChevronRight className="w-5 h-5 text-muted-foreground" />
-                  </CardContent>
-              </Card>
-          </div>
           <ShopTab />
         </TabsContent>
         <TabsContent value="sold">

@@ -264,7 +264,7 @@ export default function MyDepopTab() {
           <div className="w-1/3"></div>
           <div className="flex items-center gap-2 w-1/3 justify-center">
               <h1 className="text-[16px] font-bold">lisa_ef</h1>
-              <CheckCircle className="w-5 h-5 flex-shrink-0"/>
+              <CheckCircle className="w-4 h-4 flex-shrink-0"/>
           </div>
           <div className="w-1/3 flex justify-end items-center gap-2">
               <Button variant="ghost" size="icon" className="h-9 w-9">

@@ -259,69 +259,69 @@ export default function MyDepopTab() {
   
   return (
     <div className="animate-fade-in bg-background pb-24">
-       <header className="px-4 flex justify-between items-center h-[45px] bg-white">
-        <div className="w-1/3"></div>
-        <div className="flex items-center gap-2 w-1/3 justify-center">
-            <h1 className="text-lg font-bold font-headline">lisa_ef</h1>
-            <CheckCircle className="w-5 h-5 flex-shrink-0"/>
-        </div>
-        <div className="w-1/3 flex justify-end items-center gap-2">
-            <Button variant="ghost" size="icon" className="h-9 w-9">
-                <Plus className="w-6 h-6" />
-            </Button>
-            <Button variant="ghost" size="icon" className="h-9 w-9" asChild>
-                <Link href="/settings">
-                    <Menu className="w-6 h-6" />
-                </Link>
-            </Button>
-        </div>
-      </header>
-
-      <div className="p-4 border-b">
-          <div className="flex items-center gap-4">
-              <div className="relative">
-                  <Avatar className="h-16 w-16">
-                      <AvatarImage src="https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg" data-ai-hint="profile avatar" alt="ayla_vintage" />
-                      <AvatarFallback>AV</AvatarFallback>
-                  </Avatar>
-                  <div className="absolute -bottom-1 -right-1">
-                     <CheckCircle className="w-5 h-5" />
-                  </div>
-              </div>
-              <div className="flex-grow flex justify-around items-center text-center">
-                  <div>
-                      <p className="font-bold text-lg">138</p>
-                      <p className="text-sm text-muted-foreground">followers</p>
-                  </div>
-                  <div>
-                      <p className="font-bold text-lg">86</p>
-                      <p className="text-sm text-muted-foreground">following</p>
-                  </div>
-                  <div>
-                      <div className="flex items-center gap-1 justify-center">
-                          <p className="font-bold text-lg">4.89</p>
-                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M6 0L7.854 3.756L12 4.362L9 7.242L9.708 11.4L6 9.492L2.292 11.4L3 7.242L0 4.362L4.146 3.756L6 0Z" fill="currentColor"/>
-                          </svg>
-                      </div>
-                      <p className="text-sm text-muted-foreground">20 reviews</p>
-                  </div>
-              </div>
+       <Tabs defaultValue="shop" className="w-full">
+         <header className="px-4 flex justify-between items-center h-[45px] bg-white">
+          <div className="w-1/3"></div>
+          <div className="flex items-center gap-2 w-1/3 justify-center">
+              <h1 className="text-lg font-bold font-headline">lisa_ef</h1>
+              <CheckCircle className="w-5 h-5 flex-shrink-0"/>
           </div>
-          <div className="mt-4 flex items-center gap-2 text-xs bg-muted px-3 py-1.5 rounded-full w-fit">
-              <Tag className="w-4 h-4 text-muted-foreground" />
-              <span className="font-semibold">33 sold</span>
+          <div className="w-1/3 flex justify-end items-center gap-2">
+              <Button variant="ghost" size="icon" className="h-9 w-9">
+                  <Plus className="w-6 h-6" />
+              </Button>
+              <Button variant="ghost" size="icon" className="h-9 w-9" asChild>
+                  <Link href="/settings">
+                      <Menu className="w-6 h-6" />
+                  </Link>
+              </Button>
           </div>
-      </div>
+        </header>
 
-      <Tabs defaultValue="shop" className="w-full">
         <TabsList className="grid w-full grid-cols-4 rounded-none border-b h-12 bg-transparent p-0">
           <TabsTrigger value="shop" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Shop</TabsTrigger>
           <TabsTrigger value="sold" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Sold</TabsTrigger>
           <TabsTrigger value="purchases" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Purchases</TabsTrigger>
           <TabsTrigger value="likes" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Likes</TabsTrigger>
         </TabsList>
+        
         <TabsContent value="shop">
+          <div className="p-4 border-b">
+              <div className="flex items-center gap-4">
+                  <div className="relative">
+                      <Avatar className="h-16 w-16">
+                          <AvatarImage src="https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg" data-ai-hint="profile avatar" alt="ayla_vintage" />
+                          <AvatarFallback>AV</AvatarFallback>
+                      </Avatar>
+                      <div className="absolute -bottom-1 -right-1">
+                         <CheckCircle className="w-5 h-5" />
+                      </div>
+                  </div>
+                  <div className="flex-grow flex justify-around items-center text-center">
+                      <div>
+                          <p className="font-bold text-lg">138</p>
+                          <p className="text-sm text-muted-foreground">followers</p>
+                      </div>
+                      <div>
+                          <p className="font-bold text-lg">86</p>
+                          <p className="text-sm text-muted-foreground">following</p>
+                      </div>
+                      <div>
+                          <div className="flex items-center gap-1 justify-center">
+                              <p className="font-bold text-lg">4.89</p>
+                              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M6 0L7.854 3.756L12 4.362L9 7.242L9.708 11.4L6 9.492L2.292 11.4L3 7.242L0 4.362L4.146 3.756L6 0Z" fill="currentColor"/>
+                              </svg>
+                          </div>
+                          <p className="text-sm text-muted-foreground">20 reviews</p>
+                      </div>
+                  </div>
+              </div>
+              <div className="mt-4 flex items-center gap-2 text-xs bg-muted px-3 py-1.5 rounded-full w-fit">
+                  <Tag className="w-4 h-4 text-muted-foreground" />
+                  <span className="font-semibold">33 sold</span>
+              </div>
+          </div>
           <ShopTab />
         </TabsContent>
         <TabsContent value="sold">
@@ -338,3 +338,4 @@ export default function MyDepopTab() {
   );
 }
 
+    

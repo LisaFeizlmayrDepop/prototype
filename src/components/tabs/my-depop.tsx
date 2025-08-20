@@ -279,10 +279,10 @@ export default function MyDepopTab() {
         </header>
 
         <TabsList className="grid w-full grid-cols-4 rounded-none border-b h-12 bg-transparent p-0">
-          <TabsTrigger value="shop" className="text-[12px] font-normal rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground data-[state=active]:font-bold">Shop</TabsTrigger>
-          <TabsTrigger value="sold" className="text-[12px] font-normal rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground data-[state=active]:font-bold">Sold</TabsTrigger>
-          <TabsTrigger value="purchases" className="text-[12px] font-normal rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground data-[state=active]:font-bold">Purchases</TabsTrigger>
-          <TabsTrigger value="likes" className="text-[12px] font-normal rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground data-[state=active]:font-bold">Likes</TabsTrigger>
+          <TabsTrigger value="shop" className="text-[12px] rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground font-bold">Shop</TabsTrigger>
+          <TabsTrigger value="sold" className="text-[12px] rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground font-bold">Sold</TabsTrigger>
+          <TabsTrigger value="purchases" className="text-[12px] rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground font-bold">Purchases</TabsTrigger>
+          <TabsTrigger value="likes" className="text-[12px] rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground font-bold">Likes</TabsTrigger>
         </TabsList>
         
         <TabsContent value="shop">

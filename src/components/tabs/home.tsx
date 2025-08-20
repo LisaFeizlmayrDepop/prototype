@@ -106,35 +106,38 @@ const TasksOverview = () => {
     const { saleCount, offerCount, sellerOfferCount, disputeCount } = useSimulation();
 
     const tasks = [
-        { 
-            count: saleCount, 
-            title: `${saleCount} item${saleCount !== 1 ? 's' : ''} to ship`, 
+        ...Array(offerCount).fill(0).map((_, i) => ({ 
+            type: 'offer',
+            title: `From Vintageheart`, 
+            description: "Expires in 12hrs 10mins", 
+            image: "https://media-photos.depop.com/b1/24152143/2471709983_6fbcb1f4e61a4d0088c7c411f55652bc/P0.jpg",
+            imageHint: "baseball bandana",
+            price: "£46.00",
+            oldPrice: "£50.00",
+            href: '/offers'
+        })),
+        ...Array(saleCount).fill(0).map((_, i) => ({ 
+            type: 'sale',
+            title: `1 item to ship`, 
             description: "Ship soon to get paid", 
             icon: Tag, 
             href: '/shipping'
-        },
-        { 
-            count: offerCount, 
-            title: `${offerCount} offer${offerCount !== 1 ? 's' : ''} to review`, 
-            description: "Respond before they expire", 
-            icon: Copy, 
-            href: '/offers'
-        },
-        { 
-            count: sellerOfferCount, 
-            title: `You have ${sellerOfferCount} new offer${sellerOfferCount !== 1 ? 's' : ''}`,
-            description: "Check them out before they expire", 
+        })),
+        ...Array(sellerOfferCount).fill(0).map((_, i) => ({ 
+            type: 'seller_offer',
+            title: `You have 1 new offer`,
+            description: "Check it out before it expires", 
             icon: Tag, 
             href: '/inbox'
-        },
-        { 
-            count: disputeCount, 
-            title: `${disputeCount} order issue${disputeCount !== 1 ? 's' : ''}`, 
+        })),
+        ...Array(disputeCount).fill(0).map((_, i) => ({
+            type: 'dispute',
+            title: `1 order issue`, 
             description: "Resolve to get paid", 
             icon: AlertTriangle, 
             href: '/issues'
-        }
-    ].filter(task => task.count > 0);
+        }))
+    ];
 
     if (tasks.length === 0) {
         return null;
@@ -145,14 +148,48 @@ const TasksOverview = () => {
             <div className="flex justify-between items-center mb-3">
               <h2 className="font-bold text-[12px]">Things to do</h2>
             </div>
-            {tasks.map((task, index) => (
-                <Link href={task.href} key={index}>
-                    <Card className="shadow-none border rounded-xl overflow-hidden mb-3">
-                        <CardContent className="p-4 flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                                <div className="bg-muted rounded-full p-2">
-                                    <task.icon className="h-5 w-5 text-foreground"/>
+            <div className="flex overflow-x-auto gap-3 pb-2 -mx-4 px-4 scrollbar-hide">
+            {tasks.map((task, index) => {
+              if (task.type === 'offer') {
+                return (
+                  <Link href={task.href} key={index} className="w-64 flex-shrink-0">
+                      <Card className="shadow-none border rounded-xl overflow-hidden">
+                          <CardContent className="p-3">
+                              <div className="flex items-center gap-3">
+                                  <div className="w-12 h-12 bg-muted rounded-md flex-shrink-0 overflow-hidden">
+                                      <Image src={task.image} alt={task.title} data-ai-hint={task.imageHint} width={48} height={48} className="object-cover w-full h-full" />
+                                  </div>
+                                  <div>
+                                      <h3 className="font-bold text-sm">{task.title}</h3>
+                                      <p className="text-xs text-muted-foreground">{task.description}</p>
+                                  </div>
+                              </div>
+                              <div className="flex justify-between items-center mt-3">
+                                <div>
+                                  <p className="font-bold text-lg">{task.price}</p>
+                                  <p className="text-sm text-muted-foreground line-through">{task.oldPrice}</p>
                                 </div>
+                                <div className="flex gap-2">
+                                  <Button variant="outline" className="font-bold">Counter</Button>
+                                  <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">Buy</Button>
+                                </div>
+                              </div>
+                          </CardContent>
+                      </Card>
+                  </Link>
+                )
+              }
+              const Icon = task.icon;
+              return (
+                <Link href={task.href} key={index} className="w-64 flex-shrink-0">
+                    <Card className="shadow-none border rounded-xl overflow-hidden h-full">
+                        <CardContent className="p-4 flex items-center justify-between h-full">
+                            <div className="flex items-center gap-3">
+                                {Icon &&
+                                <div className="bg-muted rounded-full p-2">
+                                    <Icon className="h-5 w-5 text-foreground"/>
+                                </div>
+                                }
                                 <div>
                                     <h3 className="font-bold text-sm">{task.title}</h3>
                                     <p className="text-xs text-muted-foreground">{task.description}</p>
@@ -162,7 +199,9 @@ const TasksOverview = () => {
                         </CardContent>
                     </Card>
                 </Link>
-            ))}
+              )
+            })}
+            </div>
         </div>
     );
 };

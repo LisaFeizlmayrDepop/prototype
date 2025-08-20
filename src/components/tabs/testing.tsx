@@ -416,6 +416,7 @@ export default function TestingTab() {
   const { messageCount, depopMessageCount, offerCount, sellerOfferCount, purchaseCount, saleCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   const [activeFilter, setActiveFilter] = React.useState('all');
+  const [showUnreadOnly, setShowUnreadOnly] = React.useState(false);
 
   React.useEffect(() => {
     setIsMounted(true);
@@ -433,7 +434,7 @@ export default function TestingTab() {
           <h1 className="text-base font-bold">Inbox</h1>
         </div>
         <div className="w-1/3 flex items-center gap-0 justify-end">
-            <Button variant="ghost" size="icon" className="h-9 w-9">
+            <Button variant={showUnreadOnly ? "secondary" : "ghost"} size="icon" className="h-9 w-9" onClick={() => setShowUnreadOnly(!showUnreadOnly)}>
                 <SlidersHorizontal className="w-6 h-6" />
             </Button>
             <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
@@ -509,6 +510,10 @@ export default function TestingTab() {
     });
   }
 
+  if (showUnreadOnly) {
+    displayedMessages = displayedMessages.filter(msg => msg.unread);
+  }
+
   return (
     <div className="animate-fade-in bg-background">
         {header}
@@ -529,7 +534,7 @@ export default function TestingTab() {
             </div>
         </div>
         
-        {isMounted && offerCount > 0 && (
+        {isMounted && offerCount > 0 && !showUnreadOnly && (
             <div className="px-4 py-3">
                 <Link href="/offers" className="block cursor-pointer">
                     <div className="bg-white rounded-lg p-3 flex items-center gap-3">
@@ -553,3 +558,4 @@ export default function TestingTab() {
     </div>
   );
 }
+

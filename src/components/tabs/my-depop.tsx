@@ -182,7 +182,7 @@ export default function MyDepopTab() {
         {
             id: 1,
             shipBy: 'Ship in 3 days',
-            item: { name: 'Branded T-shirt', details: '$10 • L', image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', imageHint: 'patterned t-shirt' },
+            item: { name: 'Branded T-shirt', details: '$10 • L', image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e4eba8c748eaa8355ac1f/P0.jpg', imageHint: 'patterned t-shirt' },
         },
         {
             id: 2,
@@ -286,7 +286,7 @@ export default function MyDepopTab() {
         </TabsList>
         
         <TabsContent value="shop">
-          <div className="p-4 border-b">
+          <div className="p-4">
               <div className="flex items-center gap-4">
                   <div className="relative">
                       <Avatar className="h-16 w-16">
@@ -317,7 +317,7 @@ export default function MyDepopTab() {
                       </div>
                   </div>
               </div>
-              <div className="mt-4 flex items-center gap-2 text-[12px] bg-accent px-3 py-1.5 rounded-full w-fit">
+              <div className="mt-4 flex items-center gap-2 text-[12px] bg-muted px-3 py-1.5 rounded-full w-fit">
                   <Tag className="w-4 h-4 text-muted-foreground" />
                   <span className="font-normal">33 sold</span>
               </div>

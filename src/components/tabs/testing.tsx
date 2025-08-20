@@ -19,7 +19,7 @@ const CheckCircle = ({ className }: { className?: string }) => (
 );
 
 
-type MessageType = 'message' | 'bought' | 'depop_message' | 'offer_expired' | 'buyer_offer';
+type MessageType = 'message' | 'bought' | 'sold' | 'depop_message' | 'offer_expired' | 'buyer_offer' | 'seller_offer';
 
 interface Message {
   id: number;
@@ -70,6 +70,47 @@ const messages: Message[] = [
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg',
         itemImageHint: 'blue polo shirt'
+    },
+    {
+        id: 101,
+        type: 'seller_offer',
+        user: { name: 'retro_chic', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman in blazer' },
+        text: 'You received an offer',
+        price: '$45.00',
+        time: '1m ago',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
+        itemImageHint: 'colorful sneakers'
+    },
+    {
+        id: 46,
+        type: 'depop_message',
+        user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo', verified: true },
+        text: 'Your payout is on the way!',
+        time: '1m ago',
+        unread: true,
+    },
+    {
+        id: 27,
+        type: 'bought',
+        user: { name: 'retrorevival', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'man smiling' },
+        text: 'You bought this item for $28',
+        price: '$28',
+        time: '1m ago',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
+        itemImageHint: 'graphic t-shirt'
+    },
+    {
+        id: 18,
+        type: 'sold',
+        user: { name: 'fashionista', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman posing' },
+        text: 'You sold this item for $10',
+        price: '$10',
+        time: '1h ago',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
+        itemImageHint: 'plain t-shirt',
     },
     {
         id: 2,
@@ -137,8 +178,12 @@ const MessageItem = ({ msg }: { msg: Message }) => {
         switch (msg.type) {
             case 'bought':
                 return <p className={cn("truncate text-[12px]", msg.unread ? "font-bold" : "font-[400]", "text-[#262626]")}><span>🎉</span> Bought your item</p>;
+            case 'sold':
+                return <p className={cn("truncate text-[12px]", msg.unread ? "font-bold" : "font-[400]", "text-[#262626]")}><span>🎉</span> {msg.text}</p>;
             case 'buyer_offer':
                 return <p className={cn("truncate text-[12px]", msg.unread ? "font-bold" : "font-[400]", "text-[#262626]")}><span>💰</span> Offer received: {msg.price}</p>;
+            case 'seller_offer':
+                 return <p className={cn("truncate text-[12px]", msg.unread ? "font-bold" : "font-[400]", "text-[#262626]")}><span>💰</span> {msg.text}: {msg.price}</p>;
             case 'offer_expired':
             case 'depop_message':
                 return <p className={cn("truncate text-[12px]", msg.unread ? "font-bold" : "font-[400]", "text-[#262626]")}>{msg.text}</p>;
@@ -188,7 +233,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function TestingTab() {
   const router = useRouter();
-  const { messageCount, depopMessageCount, offerCount } = useSimulation();
+  const { messageCount, depopMessageCount, offerCount, sellerOfferCount, purchaseCount, saleCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   const [activeFilter, setActiveFilter] = React.useState('all');
 
@@ -221,6 +266,9 @@ export default function TestingTab() {
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
   const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
   const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer' && msg.unread);
+  const allSellerOffers = messages.filter(msg => msg.type === 'seller_offer' && msg.unread);
+  const allPurchases = messages.filter(msg => msg.type === 'bought' && msg.unread);
+  const allSales = messages.filter(msg => msg.type === 'sold' && msg.unread);
 
   let displayedMessages = messages.filter(msg => {
     if (!msg.unread) {
@@ -244,6 +292,21 @@ export default function TestingTab() {
     if (msg.type === 'buyer_offer') {
         const index = allBuyerOffers.findIndex(m => m.id === msg.id);
         return index < offerCount;
+    }
+    
+    if (msg.type === 'seller_offer') {
+        const index = allSellerOffers.findIndex(m => m.id === msg.id);
+        return index < sellerOfferCount;
+    }
+
+    if (msg.type === 'bought') {
+        const index = allPurchases.findIndex(m => m.id === msg.id);
+        return index < purchaseCount;
+    }
+
+    if (msg.type === 'sold') {
+        const index = allSales.findIndex(s => s.id === msg.id);
+        return index < saleCount;
     }
 
     return true;

@@ -314,6 +314,21 @@ export default function TestingTab() {
 
   const filters = ['all', 'messages', 'buying', 'selling'];
 
+  if (activeFilter !== 'all') {
+    displayedMessages = displayedMessages.filter(msg => {
+      if (activeFilter === 'messages') {
+        return msg.type === 'message' || msg.type === 'depop_message';
+      }
+      if (activeFilter === 'buying') {
+        return msg.type === 'bought' || msg.type === 'seller_offer';
+      }
+      if (activeFilter === 'selling') {
+        return msg.type === 'sold' || msg.type === 'buyer_offer';
+      }
+      return true;
+    });
+  }
+
   return (
     <div className="animate-fade-in bg-background">
         {header}

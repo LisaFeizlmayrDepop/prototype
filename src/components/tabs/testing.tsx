@@ -95,16 +95,6 @@ const messages: Message[] = [
         price: "$95.00"
     },
     {
-        id: 1,
-        type: 'message',
-        user: { name: 'John C', avatar: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg', avatarHint: 'checked pattern', verified: true },
-        text: "Hey, do you think this could fit a UK10?",
-        time: '4h',
-        unread: true,
-        itemImage: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg',
-        itemImageHint: 'blue polo shirt'
-    },
-    {
         id: 101,
         type: 'seller_offer',
         user: { name: 'retro_chic', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman in blazer' },
@@ -144,6 +134,16 @@ const messages: Message[] = [
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
         itemImageHint: 'plain t-shirt',
+    },
+    {
+        id: 1,
+        type: 'message',
+        user: { name: 'John C', avatar: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg', avatarHint: 'checked pattern', verified: true },
+        text: "Hey, do you think this could fit a UK10?",
+        time: '4h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg',
+        itemImageHint: 'blue polo shirt'
     },
     {
         id: 2,
@@ -201,6 +201,98 @@ const messages: Message[] = [
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'blue jeans'
     },
+    {
+        id: 19,
+        type: 'buyer_offer',
+        user: { name: 'buyer1', avatar: 'https://media-photos.depop.com/b1/17534857/2411345722_a051d45695fa40cea80a77579dade3ce/U1.jpg', avatarHint: 'man profile picture', verified: true },
+        text: "Offer Received: $100.00",
+        time: '1h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
+        itemImageHint: 'white dress',
+        price: "$100.00"
+    },
+    {
+        id: 20,
+        type: 'buyer_offer',
+        user: { name: 'buyer2', avatar: 'https://media-photos.depop.com/b1/10967746/1527070493_7e17c00e47854b7c86f3b3cc675f41d5/U1.jpg', avatarHint: 'woman smiling' },
+        text: "Offer Received: $20.00",
+        time: '2h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg',
+        itemImageHint: 'leather boots',
+        price: "$20.00"
+    },
+    {
+        id: 21,
+        type: 'seller_offer',
+        user: { name: 'seller1', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman in blazer' },
+        text: 'You received an offer',
+        price: '$50.00',
+        time: '1m ago',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517825966_25f10079228047efab9d121a500acbe8/P0.jpg',
+        itemImageHint: 'plaid skirt'
+    },
+    {
+        id: 22,
+        type: 'seller_offer',
+        user: { name: 'seller2', avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg', avatarHint: 'man with tattoos' },
+        text: 'You received an offer',
+        price: '$30.00',
+        time: '2m ago',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
+        itemImageHint: 'black hoodie'
+    },
+    {
+        id: 23,
+        type: 'message',
+        user: { name: 'user1', avatar: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg', avatarHint: 'checked pattern', verified: true },
+        text: "Is this available?",
+        time: '1h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517825966_25f10079228047efab9d121a500acbe8/P0.jpg',
+        itemImageHint: 'plaid skirt'
+    },
+    {
+        id: 24,
+        type: 'message',
+        user: { name: 'user2', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'man in hoodie', verified: true },
+        text: "What's the condition?",
+        time: '2h',
+        unread: true,
+    },
+    {
+        id: 25,
+        type: 'depop_message',
+        user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo', verified: true },
+        text: 'New feature alert!',
+        time: '3h',
+        unread: true,
+    },
+    {
+        id: 26,
+        type: 'bought',
+        user: { name: 'buyer3', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'man smiling' },
+        text: 'You bought this item for $50',
+        price: '$50',
+        time: '4h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2471709983_6fbcb1f4e61a4d0088c7c411f55652bc/P0.jpg',
+        itemImageHint: 'checkered jacket'
+    },
+    {
+        id: 28,
+        type: 'sold',
+        user: { name: 'buyer4', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman posing' },
+        text: 'You sold this item for $25',
+        price: '$25',
+        time: '5h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg',
+        itemImageHint: 'blue t-shirt',
+    }
 ];
 
 
@@ -406,5 +498,3 @@ export default function TestingTab() {
     </div>
   );
 }
-
-    

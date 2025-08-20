@@ -19,7 +19,7 @@ const CheckCircle = ({ className }: { className?: string }) => (
 );
 
 
-type MessageType = 'message' | 'bought' | 'depop_message' | 'offer_expired';
+type MessageType = 'message' | 'bought' | 'depop_message' | 'offer_expired' | 'buyer_offer';
 
 interface Message {
   id: number;
@@ -35,9 +35,32 @@ interface Message {
   unread: boolean;
   itemImage?: string;
   itemImageHint?: string;
+  price?: string;
 }
 
 const messages: Message[] = [
+    {
+        id: 13,
+        type: 'buyer_offer',
+        user: { name: '5evak', avatar: 'https://media-photos.depop.com/b1/17534857/2411345722_a051d45695fa40cea80a77579dade3ce/U1.jpg', avatarHint: 'man profile picture', verified: true },
+        text: "Offer Received: $820.00",
+        time: '1h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
+        itemImageHint: 'white t-shirt',
+        price: "$820.00"
+    },
+    {
+        id: 14,
+        type: 'buyer_offer',
+        user: { name: 'payne_ella136', avatar: 'https://media-photos.depop.com/b1/10967746/1527070493_7e17c00e47854b7c86f3b3cc675f41d5/U1.jpg', avatarHint: 'woman smiling' },
+        text: "Offer Received: $820.00",
+        time: '2h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
+        itemImageHint: 'red sneaker',
+        price: "$820.00"
+    },
     {
         id: 1,
         type: 'message',
@@ -114,6 +137,8 @@ const MessageItem = ({ msg }: { msg: Message }) => {
         switch (msg.type) {
             case 'bought':
                 return <p className={cn("truncate text-[12px]", msg.unread ? "font-bold" : "font-[400]", "text-[#262626]")}><span>🎉</span> Bought your item</p>;
+            case 'buyer_offer':
+                return <p className={cn("truncate text-[12px]", msg.unread ? "font-bold" : "font-[400]", "text-[#262626]")}><span>💰</span> Offer received: {msg.price}</p>;
             case 'offer_expired':
             case 'depop_message':
                 return <p className={cn("truncate text-[12px]", msg.unread ? "font-bold" : "font-[400]", "text-[#262626]")}>{msg.text}</p>;
@@ -195,6 +220,7 @@ export default function TestingTab() {
 
   const allSimulatedMessages = messages.filter(msg => msg.type === 'message' && msg.unread);
   const allDepopMessages = messages.filter(msg => msg.type === 'depop_message' && msg.unread);
+  const allBuyerOffers = messages.filter(msg => msg.type === 'buyer_offer' && msg.unread);
 
   let displayedMessages = messages.filter(msg => {
     if (!msg.unread) {
@@ -215,6 +241,11 @@ export default function TestingTab() {
         return index < depopMessageCount;
     }
     
+    if (msg.type === 'buyer_offer') {
+        const index = allBuyerOffers.findIndex(m => m.id === msg.id);
+        return index < offerCount;
+    }
+
     return true;
   });
 

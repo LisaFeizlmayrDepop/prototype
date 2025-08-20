@@ -534,7 +534,7 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
     }
 
     return (
-        <div className={cn("flex items-center gap-3 py-3 px-4 border-b font-body text-[12px]", notification.unread && "bg-accent")}>
+        <div className={cn("flex items-center gap-3 py-3 px-4 font-body text-[12px]", notification.unread && "bg-accent")}>
             <div className="relative w-12 h-12 flex-shrink-0">
                 <Avatar className="h-12 w-12">
                     <AvatarImage src={notification.user.avatar} data-ai-hint={notification.user.avatarHint} />

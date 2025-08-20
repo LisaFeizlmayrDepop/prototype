@@ -413,7 +413,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
 
 export default function TestingTab() {
   const router = useRouter();
-  const { messageCount, depopMessageCount, offerCount, sellerOfferCount, purchaseCount, saleCount } = useSimulation();
+  const { messageCount, depopMessageCount, offerCount, sellerOfferCount, purchaseCount, saleCount, likeCount } = useSimulation();
   const [isMounted, setIsMounted] = React.useState(false);
   const [activeFilter, setActiveFilter] = React.useState('all');
   const [showUnreadOnly, setShowUnreadOnly] = React.useState(false);
@@ -422,6 +422,7 @@ export default function TestingTab() {
     setIsMounted(true);
   }, []);
 
+  const hasUnreadNotifications = isMounted && (likeCount > 0 || saleCount > 0);
   
   const header = (
     <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 p-2.5 flex items-center justify-between">
@@ -439,6 +440,9 @@ export default function TestingTab() {
             </Button>
             <Button variant="ghost" size="icon" className="relative h-9 w-9" onClick={() => router.push('/notifications')}>
                 <Bell className="w-6 h-6" />
+                {hasUnreadNotifications && (
+                    <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-red-500 ring-1 ring-background"></div>
+                )}
             </Button>
         </div>
     </header>
@@ -558,4 +562,3 @@ export default function TestingTab() {
     </div>
   );
 }
-

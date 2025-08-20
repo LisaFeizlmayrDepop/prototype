@@ -100,7 +100,7 @@ const messages: Message[] = [
         user: { name: 'retro_chic', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman in blazer' },
         text: 'You received an offer',
         price: '$45.00',
-        time: '1m ago',
+        time: '1m',
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
         itemImageHint: 'colorful sneakers'
@@ -110,7 +110,7 @@ const messages: Message[] = [
         type: 'depop_message',
         user: { name: 'Depop', avatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg', avatarHint: 'Depop logo', verified: true },
         text: 'Your payout is on the way!',
-        time: '1m ago',
+        time: '1m',
         unread: true,
     },
     {
@@ -119,7 +119,7 @@ const messages: Message[] = [
         user: { name: 'retrorevival', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'man smiling' },
         text: 'You bought this item for $28',
         price: '$28',
-        time: '1m ago',
+        time: '1m',
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
         itemImageHint: 'graphic t-shirt'
@@ -130,7 +130,7 @@ const messages: Message[] = [
         user: { name: 'fashionista', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman posing' },
         text: 'You sold this item for $10',
         price: '$10',
-        time: '1h ago',
+        time: '1h',
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
         itemImageHint: 'plain t-shirt',
@@ -229,7 +229,7 @@ const messages: Message[] = [
         user: { name: 'seller1', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'woman in blazer' },
         text: 'You received an offer',
         price: '$50.00',
-        time: '1m ago',
+        time: '1m',
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517825966_25f10079228047efab9d121a500acbe8/P0.jpg',
         itemImageHint: 'plaid skirt'
@@ -240,7 +240,7 @@ const messages: Message[] = [
         user: { name: 'seller2', avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg', avatarHint: 'man with tattoos' },
         text: 'You received an offer',
         price: '$30.00',
-        time: '2m ago',
+        time: '2m',
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
         itemImageHint: 'black hoodie'
@@ -299,7 +299,7 @@ const messages: Message[] = [
         user: { name: 'seller3', avatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg', avatarHint: 'woman looking away' },
         text: 'You received an offer',
         price: '$22.00',
-        time: '5m ago',
+        time: '5m',
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'blue jeans'
@@ -310,7 +310,7 @@ const messages: Message[] = [
         user: { name: 'seller4', avatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg', avatarHint: 'woman portrait' },
         text: 'You received an offer',
         price: '$8.00',
-        time: '10m ago',
+        time: '10m',
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
         itemImageHint: 'plain t-shirt'
@@ -321,7 +321,7 @@ const messages: Message[] = [
         user: { name: 'seller5', avatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg', avatarHint: 'man profile' },
         text: 'You received an offer',
         price: '$35.00',
-        time: '12m ago',
+        time: '12m',
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
         itemImageHint: 'denim jeans'
@@ -332,7 +332,7 @@ const messages: Message[] = [
         user: { name: 'seller6', avatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg', avatarHint: 'woman model' },
         text: 'You received an offer',
         price: '$20.00',
-        time: '15m ago',
+        time: '15m',
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
         itemImageHint: 'white dress'
@@ -343,7 +343,7 @@ const messages: Message[] = [
         user: { name: 'seller7', avatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg', avatarHint: 'woman posing' },
         text: 'You received an offer',
         price: '$70.00',
-        time: '20m ago',
+        time: '20m',
         unread: true,
         itemImage: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
         itemImageHint: 'leather jacket'

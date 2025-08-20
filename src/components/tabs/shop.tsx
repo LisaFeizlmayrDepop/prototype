@@ -41,6 +41,9 @@ const soldListings = [
     { id: 4, src: "https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg", hint: "graphic t-shirt", views: "4.6k", discount: true },
     { id: 5, src: "https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg", hint: 'black t-shirt', views: "2.8k", discount: true },
     { id: 6, src: "https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg", hint: "nature t-shirt", views: "3.9k", discount: true },
+    { id: 7, src: "https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg", hint: "white t-shirt", views: "1.2k", discount: false },
+    { id: 8, src: "https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg", hint: "black hoodie", views: "5.1k", discount: true },
+    { id: 9, src: "https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg", hint: "red sneakers", views: "8.8k", discount: false },
 ];
 
 export default function ShopTab() {
@@ -126,4 +129,3 @@ export default function ShopTab() {
         </div>
     );
 }
-

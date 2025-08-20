@@ -62,6 +62,39 @@ const messages: Message[] = [
         price: "$820.00"
     },
     {
+        id: 15,
+        type: 'buyer_offer',
+        user: { name: 'usretro', avatar: 'https://media-photos.depop.com/b0/24488266/873811200_d7f7e631796f49908aba5ca93d202d1c/U1.jpg', avatarHint: 'woman portrait' },
+        text: "Offer Received: $820.00",
+        time: '3h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
+        itemImageHint: 'blue jeans',
+        price: "$820.00"
+    },
+    {
+        id: 16,
+        type: 'buyer_offer',
+        user: { name: 'thriftgod', avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg', avatarHint: 'dog wearing glasses' },
+        text: "Offer Received: $55.00",
+        time: '4h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
+        itemImageHint: 'patterned t-shirt',
+        price: "$55.00"
+    },
+    {
+        id: 17,
+        type: 'buyer_offer',
+        user: { name: 'stylequeen', avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg', avatarHint: 'woman fashion model' },
+        text: "Offer Received: $95.00",
+        time: '5h',
+        unread: true,
+        itemImage: 'https://media-photos.depop.com/b1/24152143/2517960263_c42bd9a23d26425fba401f50ad3a9d9e/P0.jpg',
+        itemImageHint: 'brown jacket',
+        price: "$95.00"
+    },
+    {
         id: 1,
         type: 'message',
         user: { name: 'John C', avatar: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg', avatarHint: 'checked pattern', verified: true },
@@ -373,3 +406,5 @@ export default function TestingTab() {
     </div>
   );
 }
+
+    

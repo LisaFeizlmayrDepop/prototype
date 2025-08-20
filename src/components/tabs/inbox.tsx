@@ -700,19 +700,10 @@ const MessageItem = ({ msg }: { msg: Message }) => {
         }
     };
     
-    const renderLeftImage = () => {
-        if (msg.itemImage) {
-            return (
-                <div className="relative w-16 h-16 flex-shrink-0">
-                    <div className="w-16 h-16 rounded-md overflow-hidden bg-muted border">
-                        <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={64} height={64} className="object-cover w-full h-full" />
-                    </div>
-                </div>
-            );
-        }
-        return (
+    return (
+        <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors", "bg-white")}>
             <div className="relative">
-                <Avatar className="h-16 w-16 border flex-shrink-0">
+                <Avatar className="h-12 w-12 border flex-shrink-0">
                     <AvatarImage src={msg.user.avatar} alt={msg.user.avatarHint} data-ai-hint={msg.user.avatarHint} />
                     <AvatarFallback>{msg.user.name.substring(0, 1).toUpperCase()}</AvatarFallback>
                 </Avatar>
@@ -722,12 +713,7 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                   </div>
                 )}
             </div>
-        );
-    }
 
-    return (
-        <li onClick={() => router.push(`/chat/${msg.id}`)} className={cn("px-4 py-3 flex items-center gap-4 cursor-pointer transition-colors", "bg-white")}>
-            {renderLeftImage()}
             <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1.5">
                     {isUnread && <div className="w-2 h-2 rounded-full bg-red-500 flex-shrink-0"></div>}
@@ -736,6 +722,11 @@ const MessageItem = ({ msg }: { msg: Message }) => {
                 {renderContent()}
                 <p className="text-xs font-normal text-[#747474] mt-0.5">{msg.time}</p>
             </div>
+             {msg.itemImage && (
+                <div className="w-12 h-12 rounded-md overflow-hidden bg-muted border flex-shrink-0">
+                    <Image src={msg.itemImage} alt={msg.itemImageHint || 'Item'} data-ai-hint={msg.itemImageHint || ''} width={48} height={48} className="object-cover w-full h-full" />
+                </div>
+            )}
         </li>
     );
 };

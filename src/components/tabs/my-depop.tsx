@@ -24,12 +24,16 @@ import {
   Package,
   MapPin,
   Check,
+  Plus,
+  Menu
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSimulation } from "@/contexts/simulation-context";
 import React from "react";
 import { logButtonClick } from "@/lib/logger";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import ShopTab from "@/components/tabs/shop";
 
 const CheckCircle = ({ className }: { className?: string }) => (
     <div className={`relative ${className}`}>
@@ -256,291 +260,81 @@ export default function MyDepopTab() {
   return (
     <div className="animate-fade-in bg-background pb-24">
        <header className="px-4 flex justify-between items-center h-[45px] bg-white">
-        <h1 className="text-lg font-bold font-headline">My Depop</h1>
-        <Button variant="ghost" size="icon" className="h-9 w-9" asChild>
-            <Link href="/settings">
-                <Settings className="w-6 h-6" />
-            </Link>
-        </Button>
-      </header>
-
-      <div className="px-4 pt-4 pb-6">
-        <div className="bg-gradient-to-br from-violet-200 via-rose-200 to-amber-100 rounded-2xl p-6 flex flex-col items-center space-y-4">
-            <Avatar className="h-28 w-28">
-                <AvatarImage src="https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg" data-ai-hint="profile avatar" alt="ayla_vintage" />
-                <AvatarFallback>AV</AvatarFallback>
-            </Avatar>
-            <div className="flex items-center gap-2">
-                <h1 className="text-lg font-bold">ayla_vintage</h1>
-                <CheckCircle className="w-5 h-5" />
-            </div>
-            <div className="flex items-center gap-6 text-muted-foreground">
-                <div className="flex items-center gap-2">
-                    <Tag className="w-4 h-4" />
-                    <p className="text-sm">231 active listings</p>
-                </div>
-                <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4" />
-                    <p className="text-sm">London, UK</p>
-                </div>
-            </div>
-            <Button className="w-full max-w-sm font-bold bg-foreground text-background hover:bg-foreground/90 rounded-full h-12 text-base mt-2" asChild>
-                <Link href="/shop" onClick={handleViewShopClick}>View shop</Link>
-            </Button>
+        <div className="w-1/3"></div>
+        <div className="flex items-center gap-2 w-1/3 justify-center">
+            <h1 className="text-lg font-bold font-headline">lisa_ef</h1>
+            <CheckCircle className="w-5 h-5 flex-shrink-0"/>
         </div>
-      </div>
-
-      {isMounted && showWelcomeChecklist && (
-          <div className="px-4 pb-6">
-              <WelcomeChecklist />
-          </div>
-      )}
-
-      <div className="px-4 pb-6 space-y-3">
-        <div className="grid grid-cols-4 gap-3">
-            <Button variant="outline" className="flex-col h-20" asChild>
-                <Link href="/sold">
-                    <Tag className="w-6 h-6 mb-1"/> Sold
+        <div className="w-1/3 flex justify-end items-center gap-2">
+            <Button variant="ghost" size="icon" className="h-9 w-9">
+                <Plus className="w-6 h-6" />
+            </Button>
+            <Button variant="ghost" size="icon" className="h-9 w-9" asChild>
+                <Link href="/settings">
+                    <Menu className="w-6 h-6" />
                 </Link>
             </Button>
-            <Button variant="outline" className="flex-col h-20" asChild>
-              <Link href="/purchases">
-                <ReceiptText className="w-6 h-6 mb-1"/> Bought
-              </Link>
-            </Button>
-          <Button variant="outline" className="flex-col h-20" asChild>
-            <Link href="/offers">
-                <Percent className="w-6 h-6 mb-1"/> Offers
-            </Link>
-          </Button>
-          <Button variant="outline" className="flex-col h-20" asChild>
-            <Link href="/support">
-              <LifeBuoy className="w-6 h-6 mb-1"/> Support
-            </Link>
-          </Button>
         </div>
-        <Link href="/balance" className="block">
-            <Card className="hover:bg-accent">
-                <CardContent className="p-3 flex justify-between items-center">
-                    <div className="flex items-center gap-3">
-                        <DollarSign className="w-6 h-6"/>
-                        <span className="font-bold">Depop balance</span>
-                    </div>
-                    <span className="font-bold">$230.50</span>
-                </CardContent>
-            </Card>
-        </Link>
-      </div>
-      
-      <div className="space-y-8">
-        {isMounted && purchaseCount > 0 && (
-            <Section title={`Purchased (${purchaseCount} order${purchaseCount > 1 ? 's' : ''})`} actionHref="/purchases">
-               <HorizontalScroller>
-                    {purchasesData.slice(0, purchaseCount).map(purchase => (
-                        <Card key={purchase.id} className="w-72 flex-shrink-0 rounded-2xl shadow-sm">
-                            <CardContent className="p-3 space-y-3">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-16 h-16 bg-muted rounded-md flex-shrink-0 overflow-hidden">
-                                        <Image src={purchase.item.image} alt={purchase.item.name} data-ai-hint={purchase.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
-                                    </div>
-                                    <div>
-                                        <p className="font-bold text-sm">{purchase.item.name}</p>
-                                        <p className="text-xs text-muted-foreground">Depop shipping</p>
-                                    </div>
-                                </div>
-                                
-                                <div className="pt-1">
-                                    <div className="flex justify-between items-center mb-1">
-                                        <p className="font-bold text-lg">{purchase.status}</p>
-                                        <p className="text-sm text-muted-foreground">{purchase.eta}</p>
-                                    </div>
-                                    <div className="relative h-8 flex items-center">
-                                        <div className="w-full h-1.5 bg-muted rounded-full" />
-                                        <div className="absolute h-1.5 bg-primary rounded-full" style={{ width: `${purchase.progress}%` }} />
-                                        
-                                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-background border-2 border-muted rounded-full" />
-                                        <div className="absolute top-1/2 right-0 -translate-y-1/2 w-3 h-3 bg-background border-2 border-muted rounded-full" />
+      </header>
 
-                                        <div
-                                            className="absolute top-1/2 -translate-y-1/2 bg-white text-foreground rounded-full p-1.5 flex items-center justify-center h-9 w-9 shadow-lg border"
-                                            style={{ left: `calc(${purchase.progress}% - 18px)` }}
-                                        >
-                                            <Package className="w-5 h-5" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <Button asChild variant="outline" className="w-full font-bold rounded-full h-11">
-                                  <Link href="https://www.evri.com/track-a-parcel" target="_blank" rel="noopener noreferrer">View tracking</Link>
-                                </Button>
-                            </CardContent>
-                        </Card>
-                    ))}
-               </HorizontalScroller>
-            </Section>
-        )}
-          
-        {isMounted && offerCount > 0 && (
-            <Section title={`Offers to review (${offerCount} offers)`} actionHref="/offers">
-               <HorizontalScroller>
-                    {offers.slice(0, offerCount).map(offer => (
-                        <Card key={offer.id} className="w-64 flex-shrink-0">
-                            <CardContent className="p-3 space-y-2">
-                                <div className="flex justify-between items-start">
-                                    <p className="text-destructive text-xs font-bold">{offer.expiresIn}</p>
-                                    <X className="w-4 h-4 text-muted-foreground cursor-pointer"/>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0 overflow-hidden">
-                                        <Image src={offer.item.image} alt={offer.item.description} data-ai-hint={offer.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
-                                    </div>
-                                    <div>
-                                        <p className="font-bold text-sm">{offer.item.description}</p>
-                                        <p className="text-xs text-muted-foreground">{offer.offerPrice} • {offer.user.name}</p>
-                                    </div>
-                                </div>
-                                <div className="grid grid-cols-2 gap-2">
-                                    <Button variant="outline" disabled={acceptedOffers.has(offer.id)}>Counter offer</Button>
-                                    {acceptedOffers.has(offer.id) ? (
-                                        <Button disabled className="bg-green-600 text-white hover:bg-green-600/90">
-                                            Accepted
-                                        </Button>
-                                    ) : (
-                                        <Button onClick={() => handleAcceptOffer(offer.id)} className="bg-foreground text-background hover:bg-foreground/90">Accept</Button>
-                                    )}
-                                </div>
-                            </CardContent>
-                        </Card>
-                    ))}
-               </HorizontalScroller>
-            </Section>
-        )}
-
-        {isMounted && saleCount > 0 && (
-            <Section title={`Orders to ship (${saleCount} orders)`} actionHref="/shipping">
-               <HorizontalScroller>
-                    {shipping.slice(0, saleCount).map(item => (
-                        <Card key={item.id} className="w-64 flex-shrink-0">
-                            <CardContent className="p-3 space-y-2">
-                                <p className="text-destructive text-xs font-bold">{item.shipBy}</p>
-                                <div className="flex items-center gap-3">
-                                    <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0 overflow-hidden">
-                                        <Image src={item.item.image} alt={item.item.name} data-ai-hint={item.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
-                                    </div>
-                                    <div>
-                                        <p className="font-bold text-sm">{item.item.name}</p>
-                                        <p className="text-xs text-muted-foreground">{item.item.details}</p>
-                                    </div>
-                                </div>
-                                <Dialog>
-                                    <DialogTrigger asChild>
-                                        <Button className="w-full bg-foreground text-background hover:bg-foreground/90">View Shipping label</Button>
-                                    </DialogTrigger>
-                                    <DialogContent className="sm:max-w-[425px]">
-                                        <DialogHeader>
-                                            <DialogTitle>Shipping Label</DialogTitle>
-                                            <DialogDescription>
-                                                Scan this QR code at your shipping provider to print your label.
-                                            </DialogDescription>
-                                        </DialogHeader>
-                                        <div className="flex justify-center p-4">
-                                            <Image
-                                                src="https://placehold.co/256x256.png"
-                                                width={256}
-                                                height={256}
-                                                alt="Shipping QR Code"
-                                                data-ai-hint="qr code"
-                                            />
-                                        </div>
-                                    </DialogContent>
-                                </Dialog>
-                            </CardContent>
-                        </Card>
-                    ))}
-               </HorizontalScroller>
-            </Section>
-        )}
-
-        {isMounted && disputeCount > 0 && (
-            <Section title={`Order issues (${disputeCount})`} actionHref="/issues">
-               <HorizontalScroller>
-                    {issues.slice(0, disputeCount).map(item => (
-                        <Card key={item.id} className="w-64 flex-shrink-0">
-                            <CardContent className="p-3 space-y-2">
-                                <p className="text-destructive text-xs font-bold">{item.respondBy}</p>
-                                <div className="flex items-center gap-3">
-                                    <div className="w-16 h-16 bg-muted rounded-md flex items-center justify-center flex-shrink-0 overflow-hidden">
-                                        <Image src={item.item.image} alt={item.item.name} data-ai-hint={item.item.imageHint} width={64} height={64} className="object-cover w-full h-full" />
-                                    </div>
-                                    <div>
-                                        <p className="font-bold text-sm">{item.item.name}</p>
-                                        <p className="text-xs text-muted-foreground">{item.item.reason}</p>
-                                    </div>
-                                </div>
-                                <Button className="w-full bg-foreground text-background hover:bg-foreground/90" asChild>
-                                    <Link href="/issues">Respond now</Link>
-                                </Button>
-                            </CardContent>
-                        </Card>
-                    ))}
-               </HorizontalScroller>
-            </Section>
-        )}
-
-        <Section title="Your stats" actionText="View all" actionHref="#">
-          <div className="px-4">
-            <Card className="overflow-hidden shadow-sm border rounded-lg">
-                <CardContent className="p-3 flex items-center justify-between cursor-pointer hover:bg-accent">
-                    <div className="flex items-center gap-4">
-                        <div>
-                            <p className="font-bold text-base">$348 <span className="text-xs font-normal text-muted-foreground">earned</span></p>
-                            <p className="text-xs text-muted-foreground">Last 30 days</p>
-                        </div>
-                        <div className="w-px h-10 bg-border"></div>
-                        <div>
-                            <p className="font-bold text-base">$36.6k <span className="text-xs font-normal text-muted-foreground">potential revenue</span></p>
-                            <p className="text-xs text-muted-foreground">From 1527 active listings</p>
-                        </div>
-                    </div>
-                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
-                </CardContent>
-            </Card>
+      <div className="p-4 border-b">
+          <div className="flex items-center gap-4">
+              <div className="relative">
+                  <Avatar className="h-16 w-16">
+                      <AvatarImage src="https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg" data-ai-hint="profile avatar" alt="ayla_vintage" />
+                      <AvatarFallback>AV</AvatarFallback>
+                  </Avatar>
+                  <div className="absolute -bottom-1 -right-1">
+                     <CheckCircle className="w-5 h-5" />
+                  </div>
+              </div>
+              <div className="flex-grow flex justify-around items-center text-center">
+                  <div>
+                      <p className="font-bold text-lg">138</p>
+                      <p className="text-sm text-muted-foreground">followers</p>
+                  </div>
+                  <div>
+                      <p className="font-bold text-lg">86</p>
+                      <p className="text-sm text-muted-foreground">following</p>
+                  </div>
+                  <div>
+                      <div className="flex items-center gap-1 justify-center">
+                          <p className="font-bold text-lg">4.89</p>
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M6 0L7.854 3.756L12 4.362L9 7.242L9.708 11.4L6 9.492L2.292 11.4L3 7.242L0 4.362L4.146 3.756L6 0Z" fill="currentColor"/>
+                          </svg>
+                      </div>
+                      <p className="text-sm text-muted-foreground">20 reviews</p>
+                  </div>
+              </div>
           </div>
-        </Section>
-
-        <Section title="Likes & Boards">
-            <div className="grid grid-cols-2 gap-4 px-4">
-                <Card>
-                    <CardContent className="p-3">
-                        <p className="font-bold mb-2">All likes</p>
-                        <div className="grid grid-cols-2 gap-2">
-                           {likes.slice(0,4).map((like, i) => (
-                                <div key={i} className="w-full aspect-square bg-muted rounded-md flex items-center justify-center overflow-hidden">
-                                    <Image src={like.src} alt={like.hint} data-ai-hint={like.hint} width={100} height={100} className="object-cover w-full h-full" />
-                                </div>
-                           ))}
-                        </div>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardContent className="p-3">
-                         <p className="font-bold mb-2">My boards</p>
-                        <div className="grid grid-cols-2 gap-2">
-                            {boards.slice(0,4).map((board, i) => (
-                                <div key={i} className="w-full aspect-square bg-muted rounded-md flex items-center justify-center overflow-hidden">
-                                    <Image src={board.src} alt={board.hint} data-ai-hint={board.hint} width={100} height={100} className="object-cover w-full h-full" />
-                                </div>
-                            ))}
-                        </div>
-                    </CardContent>
-                </Card>
-            </div>
-        </Section>
+          <div className="mt-4 flex items-center gap-2 text-xs bg-muted px-3 py-1.5 rounded-full w-fit">
+              <Tag className="w-4 h-4 text-muted-foreground" />
+              <span className="font-semibold">33 sold</span>
+          </div>
       </div>
+
+      <Tabs defaultValue="shop" className="w-full">
+        <TabsList className="grid w-full grid-cols-4 rounded-none border-b h-12 bg-transparent p-0">
+          <TabsTrigger value="shop" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Shop</TabsTrigger>
+          <TabsTrigger value="sold" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Sold</TabsTrigger>
+          <TabsTrigger value="purchases" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Purchases</TabsTrigger>
+          <TabsTrigger value="likes" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-black data-[state=active]:text-black text-muted-foreground">Likes</TabsTrigger>
+        </TabsList>
+        <TabsContent value="shop">
+          <ShopTab />
+        </TabsContent>
+        <TabsContent value="sold">
+          <div className="text-center p-8">Sold items would go here.</div>
+        </TabsContent>
+        <TabsContent value="purchases">
+          <div className="text-center p-8">Purchased items would go here.</div>
+        </TabsContent>
+        <TabsContent value="likes">
+          <div className="text-center p-8">Liked items would go here.</div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
 
-    
-
-    

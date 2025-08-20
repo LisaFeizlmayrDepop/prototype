@@ -160,18 +160,18 @@ const TasksOverview = () => {
                                       <Image src={task.image} alt={task.title} data-ai-hint={task.imageHint} width={48} height={48} className="object-cover w-full h-full" />
                                   </div>
                                   <div>
-                                      <h3 className="font-bold text-sm">{task.title}</h3>
+                                      <h3 className="font-bold text-xs">{task.title}</h3>
                                       <p className="text-xs text-muted-foreground">{task.description}</p>
                                   </div>
                               </div>
                               <div className="flex justify-between items-center mt-3">
                                 <div>
-                                  <p className="font-bold text-lg">{task.price}</p>
-                                  <p className="text-sm text-muted-foreground line-through">{task.oldPrice}</p>
+                                  <p className="font-bold text-xs">{task.price}</p>
+                                  <p className="text-xs text-muted-foreground line-through">{task.oldPrice}</p>
                                 </div>
                                 <div className="flex gap-2">
-                                  <Button variant="outline" className="font-bold">Counter</Button>
-                                  <Button className="font-bold bg-foreground text-background hover:bg-foreground/90">Buy</Button>
+                                  <Button variant="outline" className="font-bold text-xs">Counter</Button>
+                                  <Button className="font-bold bg-foreground text-background hover:bg-foreground/90 text-xs">Buy</Button>
                                 </div>
                               </div>
                           </CardContent>
@@ -191,7 +191,7 @@ const TasksOverview = () => {
                                 </div>
                                 }
                                 <div>
-                                    <h3 className="font-bold text-sm">{task.title}</h3>
+                                    <h3 className="font-bold text-xs">{task.title}</h3>
                                     <p className="text-xs text-muted-foreground">{task.description}</p>
                                 </div>
                             </div>

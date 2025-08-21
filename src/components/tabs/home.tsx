@@ -6,20 +6,20 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search, Heart, ShoppingBag, Tag, Copy, AlertTriangle, ChevronRight } from 'lucide-react';
+import { Search, Heart, ShoppingBag, Tag, Copy, AlertTriangle, ChevronRight, ArrowUpDown } from 'lucide-react';
 import { useSimulation } from '@/contexts/simulation-context';
 
 const suggestedItems = [
   {
     id: 1,
-    src: 'https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg',
+    src: 'https://media-photos.depop.com/b1/10725040/2846389878_203a0014a5dd4c6284aefe248e68e5ff/P0.jpg',
     hint: 'fashion item',
     size: 'M',
     price: '$20',
   },
   {
     id: 2,
-    src: 'https://media-photos.depop.com/b1/24152143/2517887356_d38434877c9040dc81d411edfa61b967/P6.jpg',
+    src: 'https://media-photos.depop.com/b1/46232370/repop_24185279_2026911993/2749602909_3857994e4b644d6ba454d9b90c0b7c10/P0.jpg',
     hint: 'fashion item',
     size: 'L',
     price: '$75',
@@ -27,127 +27,155 @@ const suggestedItems = [
   },
   {
     id: 3,
-    src: 'https://media-photos.depop.com/b1/24152143/2609462785_23662cccfff645899930d6be27ba7985/P6.jpg',
+    src: 'https://media-photos.depop.com/b1/38897493/2841972185_36ba570a251e43638589ca0d73cd9358/P0.jpg',
     hint: 'fashion item',
     price: '$40',
   },
   {
     id: 4,
-    src: 'https://media-photos.depop.com/b1/24152143/2494047745_7520334f8d25482a8b6ce9b1c0cac190/P6.jpg',
+    src: 'https://media-photos.depop.com/b1/6030004/2876640477_e5ccfb4c8b134fd0b3ff6a6341332a50/P0.jpg',
     hint: 'fashion item',
     size: '10',
     price: '$90',
   },
    {
     id: 5,
-    src: "https://media-photos.depop.com/b1/24152143/2517881282_3ff3f92f8f154cde9381c2d836a5ec38/P6.jpg",
+    src: "https://media-photos.depop.com/b0/2097671/1114729290_34a07d8dc8b647199395a7dfd433c89c/P0.jpg",
     hint: "fashion item",
     price: '$15',
     size: 'S',
   },
   {
     id: 6,
-    src: "https://media-photos.depop.com/b1/24152143/2517960265_bf4b37b69d7b44068f090f05d325c96e/P6.jpg",
+    src: "https://media-photos.depop.com/b1/2285342/2875817346_a58dd729dc6e4d8781eafd2a3c74a975/P0.jpg",
     hint: "fashion item",
     price: '$120',
     size: 'M',
   },
   {
     id: 7,
-    src: 'https://media-photos.depop.com/b1/24152143/2517847698_995d168e81044c6eb734450cbc31e58d/P6.jpg',
+    src: 'https://media-photos.depop.com/b1/223811174/2878030255_1ad3a454295e41e38cbdfeee669ebf56/P0.jpg',
     hint: 'fashion item',
     price: '$150',
   },
   {
     id: 8,
-    src: 'https://media-photos.depop.com/b1/24152143/2517917369_a3a37cc0048846feb37b253d3c73bd1f/P6.jpg',
+    src: 'https://media-photos.depop.com/b1/49226006/2754729110_da9ea09601394fe38ba1538e1f49ec61/P0.jpg',
     hint: 'fashion item',
     price: '$30',
   },
   {
     id: 9,
-    src: 'https://media-photos.depop.com/b1/24152143/2517970588_2990e88c546d478b89a252ca4b64ef9a/P6.jpg',
+    src: 'https://media-photos.depop.com/b1/49226006/2866818951_17bfd6e8b2584cdf838fd1e5921b5da2/P0.jpg',
     hint: 'fashion item',
     size: 'M',
     price: '$25',
   },
   {
     id: 10,
-    src: 'https://media-photos.depop.com/b1/24152143/1608236904_92fc36c58fbf42af9bdb0b4811ee0070/P6.jpg',
+    src: 'https://media-photos.depop.com/b1/49226006/2866818952_d6e1688ec39b4c17bf91aa9454157118/P0.jpg',
     hint: 'fashion item',
     size: '9',
     price: '$180',
   },
   {
     id: 11,
-    src: 'https://media-photos.depop.com/b1/24152143/1640306973_3f500ed37798476fa5c6b8ed7e37b8e9/P6.jpg',
+    src: 'https://media-photos.depop.com/b1/49226006/2752820299_17f7fb3b30064950aca5492d30641cd8/P0.jpg',
     hint: 'fashion item',
     size: 'L',
     price: '$80',
   },
   {
     id: 12,
-    src: 'https://media-photos.depop.com/b1/24152143/1642259431_a53e9afda2b34a92a492f0534f13a9c2/P6.jpg',
+    src: 'https://media-photos.depop.com/r1/3866625/2851157439_1dffec5e47574662a474507f88bbc866/P0.jpg',
     hint: 'fashion item',
     size: '11',
     price: '$110',
+  },
+  {
+    id: 13,
+    src: 'https://media-photos.depop.com/r1/3866625/2885223222_cc36eb3552174de08b20510be9781c14/P0.jpg',
+    hint: 'fashion item',
+    size: '12',
+    price: '$95',
   },
 ];
 
 
 const TasksOverview = () => {
-    const { saleCount, offerCount, disputeCount } = useSimulation();
+    const { saleCount, offerCount, sellerOfferCount, disputeCount } = useSimulation();
 
     const tasks = [
-        { 
-            count: saleCount, 
-            title: `${saleCount} item${saleCount > 1 ? 's' : ''} to ship`, 
-            description: "Ship soon to get paid", 
-            icon: Tag, 
-            href: '/shipping',
-            id: 'shipping'
-        },
-        { 
-            count: offerCount, 
-            title: `${offerCount} offer${offerCount > 1 ? 's' : ''} to review`, 
-            description: "Respond before they expire", 
-            icon: Copy, 
+        ...Array(offerCount).fill(0).map((_, i) => ({ 
+            type: 'offer',
+            title: `New offer: £46.00`, 
+            description: "From Vintageheart", 
+            image: "https://media-photos.depop.com/b1/24152143/2471709983_6fbcb1f4e61a4d0088c7c411f55652bc/P0.jpg",
+            imageHint: "baseball bandana",
+            price: "£46.00",
+            oldPrice: "£50.00",
             href: '/offers',
-            id: 'offers'
-        },
-        { 
-            count: disputeCount, 
-            title: `${disputeCount} order issue${disputeCount > 1 ? 's' : ''}`, 
+            cta: 'Respond to offer'
+        })),
+        ...Array(saleCount).fill(0).map((_, i) => ({ 
+            type: 'sale',
+            title: `1 item to ship`, 
+            description: "Ship soon to get paid", 
+            image: "https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg",
+            imageHint: "black t-shirt",
+            href: '/shipping',
+            cta: 'View shipping label'
+        })),
+        ...Array(sellerOfferCount).fill(0).map((_, i) => ({ 
+            type: 'seller_offer',
+            title: `You have 1 new offer`,
+            description: "Check it out before it expires", 
+            image: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
+            imageHint: 'colorful sneakers',
+            href: '/inbox',
+            cta: 'View offer'
+        })),
+        ...Array(disputeCount).fill(0).map((_, i) => ({
+            type: 'dispute',
+            title: `1 order issue`, 
             description: "Resolve to get paid", 
-            icon: AlertTriangle, 
+            image: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
+            imageHint: 'denim jeans',
             href: '/issues',
-            id: 'issues'
-        }
-    ].filter(task => task.count > 0);
+            cta: 'Resolve issue'
+        }))
+    ];
 
     if (tasks.length === 0) {
         return null;
     }
 
     return (
-        <div>
+        <div style={{color: '#43484D'}}>
             <div className="flex justify-between items-center mb-3">
-              <h2 className="font-bold text-lg">Things to do</h2>
+              <h2 className="font-bold text-[12px]">Things to do</h2>
             </div>
-            <div className="flex overflow-x-auto gap-3 pb-2 scrollbar-hide -mx-4 px-4">
-                {tasks.map(task => (
-                    <Link key={task.id} href={task.href || '#'} className="block w-44 flex-shrink-0">
-                        <Card className="h-full hover:bg-accent/80 shadow-none border rounded-xl">
-                            <CardContent className="p-3">
-                                <div className="bg-primary/10 text-primary rounded-lg p-2 w-fit mb-3">
-                                    <task.icon className="w-5 h-5" />
+            <div className="flex overflow-x-auto gap-3 pb-2 -mx-4 px-4 scrollbar-hide">
+            {tasks.map((task, index) => (
+                <Link href={task.href} key={index} className="w-64 flex-shrink-0">
+                    <Card className="shadow-none border rounded-xl overflow-hidden h-full flex flex-col">
+                        <CardContent className="p-3 space-y-3 flex-grow">
+                            <div className="flex items-center gap-3">
+                                <div className="w-12 h-12 bg-muted rounded-md flex-shrink-0 overflow-hidden">
+                                    <Image src={task.image} alt={task.title} data-ai-hint={task.imageHint} width={48} height={48} className="object-cover w-full h-full" />
                                 </div>
-                                <p className="font-bold text-sm leading-tight">{task.title}</p>
-                                <p className="text-xs text-muted-foreground mt-1">{task.description}</p>
-                            </CardContent>
-                        </Card>
-                    </Link>
-                ))}
+                                <div>
+                                    <h3 className="font-bold text-xs">{task.title}</h3>
+                                    <p className="text-xs text-muted-foreground">{task.description}</p>
+                                </div>
+                            </div>
+                        </CardContent>
+                        <div className="p-3 pt-0">
+                            <Button className="w-full font-bold bg-foreground text-background hover:bg-foreground/90 text-xs">{task.cta}</Button>
+                        </div>
+                    </Card>
+                </Link>
+            ))}
             </div>
         </div>
     );
@@ -156,12 +184,12 @@ const TasksOverview = () => {
 
 export default function HomeTab() {
   return (
-    <div className="animate-fade-in bg-background">
+    <div className="animate-fade-in bg-background" style={{color: '#43484D'}}>
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 px-4 py-3 border-b">
         <div className="flex items-center gap-3">
           <div className="relative flex-grow">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input placeholder="Search for anything" className="pl-10 bg-muted border-none rounded-lg text-base h-10" />
+            <Input placeholder="Search for everything" className="pl-10 bg-muted border-none rounded-lg h-10" />
           </div>
           <button className="focus:outline-none p-1">
             <Heart className="h-7 w-7 text-foreground" />
@@ -182,23 +210,23 @@ export default function HomeTab() {
 
         <div>
             <div className="flex justify-between items-center mb-3">
-              <h2 className="font-bold text-lg">Suggested for you</h2>
-              <Button variant="link" className="text-sm p-0 h-auto text-blue-600">See all</Button>
+              <h2 className="font-bold text-[16px] font-headline">Suggested for you</h2>
+              <Button variant="link" className="text-[12px] p-0 h-auto text-blue-600">See all</Button>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {suggestedItems.map((item) => (
                 <div key={item.id} className="group">
-                  <div className="relative aspect-square w-full rounded-lg overflow-hidden">
+                  <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden">
                     <Image src={item.src} alt={item.hint} data-ai-hint={item.hint} fill className="object-cover" />
                     <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 bg-black/30 hover:bg-black/50 text-white rounded-full">
                        <Heart className="w-5 h-5" />
                     </Button>
                   </div>
                   <div className="mt-2">
-                    {item.size && <p className="text-sm text-muted-foreground">{item.size}</p>}
+                    {item.size && <p className="text-[12px] text-muted-foreground">{item.size}</p>}
                     <div className="flex items-center gap-2">
-                       <p className="font-bold">{item.price}</p>
-                       {item.oldPrice && <p className="text-sm text-muted-foreground line-through">{item.oldPrice}</p>}
+                       <p className="font-bold text-[12px]">{item.price}</p>
+                       {item.oldPrice && <p className="text-[12px] text-muted-foreground line-through">{item.oldPrice}</p>}
                     </div>
                   </div>
                 </div>
@@ -209,5 +237,3 @@ export default function HomeTab() {
     </div>
   );
 }
-
-    

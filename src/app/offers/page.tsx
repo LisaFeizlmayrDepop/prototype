@@ -37,11 +37,11 @@ const offersData: Offer[] = [
     id: 13,
     user: {
       name: '5evak',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop',
+      avatar: 'https://media-photos.depop.com/b1/17534857/2411345722_a051d45695fa40cea80a77579dade3ce/U1.jpg',
       avatarHint: 'man profile picture'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop',
+      image: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
       imageHint: 'white t-shirt',
       description: 'Vintage T-Shirt'
     },
@@ -53,11 +53,11 @@ const offersData: Offer[] = [
     id: 14,
     user: {
       name: 'payne_ella136',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop',
+      avatar: 'https://media-photos.depop.com/b1/10967746/1527070493_7e17c00e47854b7c86f3b3cc675f41d5/U1.jpg',
       avatarHint: 'woman smiling'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop',
+      image: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
       imageHint: 'red sneaker',
       description: 'Red Sneakers'
     },
@@ -69,11 +69,11 @@ const offersData: Offer[] = [
     id: 15,
     user: {
       name: 'usretro',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop',
+      avatar: 'https://media-photos.depop.com/b0/24488266/873811200_d7f7e631796f49908aba5ca93d202d1c/U1.jpg',
       avatarHint: 'woman portrait'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop',
+      image: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
       imageHint: 'blue jeans',
       description: 'Vintage Denim Jeans'
     },
@@ -85,11 +85,11 @@ const offersData: Offer[] = [
     id: 16,
     user: {
       name: 'thriftgod',
-      avatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop',
+      avatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg',
       avatarHint: 'dog wearing glasses'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop',
+      image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
       imageHint: 'patterned t-shirt',
       description: 'Patterned T-Shirt'
     },
@@ -101,11 +101,11 @@ const offersData: Offer[] = [
     id: 17,
     user: {
       name: 'stylequeen',
-      avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop',
+      avatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg',
       avatarHint: 'woman fashion model'
     },
     item: {
-      image: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=500&h=500&fit=crop',
+      image: 'https://media-photos.depop.com/b1/24152143/2517960263_c42bd9a23d26425fba401f50ad3a9d9e/P0.jpg',
       imageHint: 'brown jacket',
       description: 'Brown Jacket'
     },
@@ -137,7 +137,7 @@ const OfferCard = ({ offer, isAccepted, onAccept }: OfferCardProps) => {
     <Card className="overflow-hidden shadow-none border-none bg-secondary/70 rounded-xl hover:bg-secondary cursor-pointer" onClick={handleCardClick}>
       <CardContent className="p-4 space-y-4">
         <div className="flex justify-between items-start">
-          <p className="text-sm text-muted-foreground">{offer.expiresIn}</p>
+          <p className="text-xs text-muted-foreground">{offer.expiresIn}</p>
           <Button variant="ghost" size="icon" className="h-6 w-6 -mr-2 -mt-1 text-muted-foreground">
             <X className="w-5 h-5" />
           </Button>
@@ -151,8 +151,8 @@ const OfferCard = ({ offer, isAccepted, onAccept }: OfferCardProps) => {
             <p className="font-bold text-sm">{offer.user.name}</p>
           </div>
           <div className="text-right">
-              <p className="font-bold text-base">{offer.offerPrice}</p>
-              <p className="text-sm text-muted-foreground line-through">{offer.originalPrice}</p>
+              <p className="font-bold text-lg">{offer.offerPrice}</p>
+              <p className="text-xs text-muted-foreground line-through">{offer.originalPrice}</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -246,6 +246,5 @@ export default function OffersRoute() {
         </div>
     );
 }
-    
 
     

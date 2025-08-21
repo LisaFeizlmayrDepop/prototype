@@ -11,8 +11,9 @@ type Tab = 'home' | 'discover' | 'sell' | 'inbox' | 'profile' | 'testing';
 interface BottomNavProps {
   activeTab: Tab;
   setActiveTab: (tab: Tab) => void;
-  hasUnreadInbox?: boolean;
+  unreadInboxCount?: number;
   hasUnreadMyDepop?: boolean;
+  hasUnreadTesting?: boolean;
 }
 
 const baseNavItems = [
@@ -26,7 +27,7 @@ const baseNavItems = [
 const testingNavItem = { id: 'testing', label: 'Testing', icon: FlaskConical } as const;
 
 
-export default function BottomNav({ activeTab, setActiveTab, hasUnreadInbox, hasUnreadMyDepop }: BottomNavProps) {
+export default function BottomNav({ activeTab, setActiveTab, unreadInboxCount = 0, hasUnreadMyDepop, hasUnreadTesting }: BottomNavProps) {
   const { showTestingTab } = useSimulation();
 
   const navItems = showTestingTab ? [...baseNavItems, testingNavItem] : baseNavItems;
@@ -47,19 +48,24 @@ export default function BottomNav({ activeTab, setActiveTab, hasUnreadInbox, has
             <div className="relative">
               <Icon 
                 className={cn(
-                  "h-7 w-7 transition-colors", 
+                  "h-6 w-6 transition-colors", 
                   isActive ? "text-foreground" : "text-muted-foreground"
                 )}
                 fill={(isActive && ['home', 'inbox', 'profile'].includes(item.id)) ? 'currentColor' : 'none'}
               />
-              {item.id === 'inbox' && hasUnreadInbox && (
-                <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
+              {item.id === 'inbox' && unreadInboxCount > 0 && (
+                <div className="absolute -top-1.5 -right-2.5 flex items-center justify-center min-w-[18px] h-4 px-1 text-xs font-bold text-white bg-red-500 rounded-full border-2 border-background">
+                  {unreadInboxCount}
+                </div>
               )}
                {item.id === 'profile' && hasUnreadMyDepop && (
                 <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
               )}
+               {item.id === 'testing' && hasUnreadTesting && (
+                <span className="absolute -top-0.5 -right-0.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-background" />
+              )}
             </div>
-            <span className={cn("text-xs", isActive ? "text-foreground font-bold" : "text-muted-foreground")}>{item.label}</span>
+            <span className={cn("text-xs font-nav", isActive ? "text-foreground font-bold" : "text-muted-foreground font-normal")}>{item.label}</span>
           </button>
         );
       })}

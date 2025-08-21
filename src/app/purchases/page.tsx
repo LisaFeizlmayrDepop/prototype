@@ -27,17 +27,17 @@ interface PurchaseItem {
 }
 
 const staticPurchaseData: PurchaseItem[] = [
-    { id: 3, name: 'Red Sneakers', datePurchased: '17 Jun 2024', price: '£42.00', seller: 'seller3', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop', imageHint: 'red sneaker', status: 'Awaiting shipment' },
-    { id: 4, name: 'Striped Shirt', datePurchased: '15 Jun 2024', price: '£15.00', seller: 'seller4', image: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=500&h=500&fit=crop', imageHint: 'striped shirt', status: 'In transit' },
-    { id: 5, name: 'Designer Handbag', datePurchased: '12 Jun 2024', price: '£90.00', seller: 'seller5', image: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=500&h=500&fit=crop', imageHint: 'handbag', status: 'Delivered' },
+    { id: 3, name: 'Red Sneakers', datePurchased: '17 Jun 2024', price: '£42.00', seller: 'seller3', image: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg', imageHint: 'red sneaker', status: 'Awaiting shipment' },
+    { id: 4, name: 'Striped Shirt', datePurchased: '15 Jun 2024', price: '£15.00', seller: 'seller4', image: 'https://media-photos.depop.com/b1/24152143/2333051779_62165bd3e6354363baeac7479edd55d7/P0.jpg', imageHint: 'striped shirt', status: 'In transit' },
+    { id: 5, name: 'Designer Handbag', datePurchased: '12 Jun 2024', price: '£90.00', seller: 'seller5', image: 'https://media-photos.depop.com/r1/24152143/2433528881_3c3508a068194745a518c88110fc7408/P0.jpg', imageHint: 'handbag', status: 'Delivered' },
 ];
 
 const simulatedPurchaseData: PurchaseItem[] = [
-    { id: 27, name: 'Graphic T-shirt', datePurchased: '21 Jun 2024', price: '$28.00', seller: 'retrorevival', image: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a4a2?w=500&h=500&fit=crop', imageHint: 'graphic t-shirt', status: 'Awaiting shipment' },
-    { id: 28, name: 'Colorful Sneakers', datePurchased: '21 Jun 2024', price: '$65.00', seller: 'urbanthreads', image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&h=500&fit=crop', imageHint: 'colorful sneakers', status: 'Awaiting shipment' },
-    { id: 29, name: 'Denim Shorts', datePurchased: '21 Jun 2024', price: '$45.00', seller: 'stylesource', image: 'https://images.unsplash.com/photo-1596755094514-7e842b8e9d29?w=500&h=500&fit=crop', imageHint: 'denim shorts', status: 'Delivered' },
-    { id: 30, name: 'Leather Handbag', datePurchased: '21 Jun 2024', price: '$120.00', seller: 'chicfinds', image: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=500&h=500&fit=crop', imageHint: 'leather handbag', status: 'In transit' },
-    { id: 31, name: 'Grey Tracksuit', datePurchased: '21 Jun 2024', price: '$32.00', seller: 'nextup', image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&h=500&fit=crop', imageHint: 'grey tracksuit', status: 'Awaiting shipment' },
+    { id: 27, name: 'Graphic T-shirt', datePurchased: '21 Jun 2024', price: '$28.00', seller: 'retrorevival', image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', imageHint: 'graphic t-shirt', status: 'Awaiting shipment' },
+    { id: 28, name: 'Colorful Sneakers', datePurchased: '21 Jun 2024', price: '$65.00', seller: 'urbanthreads', image: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg', imageHint: 'colorful sneakers', status: 'Awaiting shipment' },
+    { id: 29, name: 'Denim Shorts', datePurchased: '21 Jun 2024', price: '$45.00', seller: 'stylesource', image: 'https://media-photos.depop.com/b1/24488266/2751195471_5e55028ca57f49c48cf18a1ed9db97ee/P0.jpg', imageHint: 'denim shorts', status: 'Delivered' },
+    { id: 30, name: 'Leather Handbag', datePurchased: '21 Jun 2024', price: '$120.00', seller: 'chicfinds', image: 'https://media-photos.depop.com/r1/24152143/2433528881_3c3508a068194745a518c88110fc7408/P0.jpg', imageHint: 'leather handbag', status: 'In transit' },
+    { id: 31, name: 'Grey Tracksuit', datePurchased: '21 Jun 2024', price: '$32.00', seller: 'nextup', image: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg', imageHint: 'grey tracksuit', status: 'Awaiting shipment' },
 ];
 
 
@@ -62,7 +62,7 @@ const PurchaseItemRow = ({ item }: { item: PurchaseItem }) => {
             <div className="flex-grow">
                 <p className="font-bold text-sm">{item.name}</p>
                 <p className="text-xs text-muted-foreground">Bought from {item.seller} on {item.datePurchased}</p>
-                <p className={`text-xs font-bold ${getStatusColor(item.status)}`}>{item.status}</p>
+                <p className={`text-sm font-bold ${getStatusColor(item.status)}`}>{item.status}</p>
             </div>
             <p className="font-bold text-sm">{item.price}</p>
         </div>
@@ -154,3 +154,5 @@ export default function PurchasesRoute() {
         </div>
     );
 }
+
+    

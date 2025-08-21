@@ -15,7 +15,7 @@ export default function DiscoverTab() {
         <div className="flex items-center gap-3">
           <div className="relative flex-grow">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input placeholder="Search for anything" className="pl-10 bg-muted border-none rounded-lg text-base h-10" />
+            <Input placeholder="Search for everything" className="pl-10 bg-muted border-none rounded-lg h-10" />
           </div>
           <button className="focus:outline-none p-1">
             <Heart className="h-6 w-6 text-foreground" />
@@ -30,7 +30,7 @@ export default function DiscoverTab() {
         <div className="p-4">
             <div className="relative aspect-square w-full rounded-lg overflow-hidden group cursor-pointer">
                 <Image
-                    src="https://media-photos.depop.com/b1/12561873/2010848166_6a49004a9d8b4b669100096fc0b98556/P0.jpg"
+                    src="https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg"
                     alt="Featured t-shirt"
                     data-ai-hint="graphic t-shirt"
                     fill
@@ -45,7 +45,7 @@ export default function DiscoverTab() {
             {categories.map((category, index) => (
               <div key={category} className="cursor-pointer hover:bg-accent active:bg-neutral-100">
                 <div className="flex items-center justify-between py-3 px-4">
-                  <span className="text-base">{category}</span>
+                  <span className="text-sm">{category}</span>
                   <ChevronRight className="h-5 w-5 text-muted-foreground" />
                 </div>
                 {index < categories.length - 1 && <Separator className="ml-4" />}
@@ -57,7 +57,7 @@ export default function DiscoverTab() {
         <div className="p-4 space-y-4">
           <div className="relative aspect-video w-full rounded-lg overflow-hidden group cursor-pointer">
             <Image
-              src="https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=600&h=400&fit=crop"
+              src="https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg"
               alt="Summer styles"
               data-ai-hint="colorful sneakers"
               fill
@@ -69,3 +69,5 @@ export default function DiscoverTab() {
     </div>
   );
 }
+
+    

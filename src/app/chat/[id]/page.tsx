@@ -23,12 +23,12 @@ import FloatingActionButtons from '@/components/floating-action-buttons';
 const chats = {
     '1': {
         username: 'seller',
-        userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg',
         userAvatarHint: 'man avatar',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop',
-            imageHint: 'patterned t-shirt',
+            image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
+            imageHint: 'graphic t-shirt',
             name: 'Branded T-shirt',
             status: 'Order in transit',
             price: '$15',
@@ -65,11 +65,11 @@ const chats = {
     },
     '2': { // Buyer offer
         username: 'buyer',
-        userAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg',
         userAvatarHint: 'woman smiling',
         sold: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1520012802991-758b68c2d28b?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2517844097_309e3752e39a4ffda37c5ac7222542a9/P0.jpg',
             imageHint: 'black coat',
             name: 'Black Coat',
             description: 'UK M - £60',
@@ -89,8 +89,8 @@ const chats = {
     },
     '3': { // Depop message
         username: 'Depop',
-        userAvatar: 'https://placehold.co/40x40/e53e3e/FFFFFF.png?text=D',
-        userAvatarHint: 'Depop logo D',
+        userAvatar: 'https://media-photos.depop.com/b1/8922539/1891259802_fea18ba56c9240598dab7da4ba24e7b1/U1.jpg',
+        userAvatarHint: 'Depop logo',
         item: null,
         messages: [
             { type: 'date', content: 'June 1 2024' },
@@ -99,10 +99,10 @@ const chats = {
     },
     '4': { // DenimDude message
         username: 'DenimDude',
-        userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg',
         userAvatarHint: 'man profile',
         item: {
-            image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
             imageHint: 'denim jeans',
             name: 'Vintage Jeans',
             description: 'UK L - £40',
@@ -116,10 +116,10 @@ const chats = {
     },
     '5': {
         username: 'molly mae',
-        userAvatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg',
         userAvatarHint: 'woman model',
         item: {
-            image: 'https://images.unsplash.com/photo-1595531402034-e41b2c45e7ca?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg',
             imageHint: 'white dress',
             name: 'White Summer Dress',
             description: 'UK S - £25',
@@ -132,10 +132,10 @@ const chats = {
     },
     '6': {
         username: 'VintageFinds',
-        userAvatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg',
         userAvatarHint: 'woman posing',
         item: {
-            image: 'https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2517891860_f8e3a2dd8a5441f4acd839a233379819/P0.jpg',
             imageHint: 'leather jacket',
             name: 'Vintage Leather Jacket',
             description: 'UK M - £80',
@@ -148,10 +148,10 @@ const chats = {
     },
     '7': {
         username: 'RetroGems',
-        userAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg',
         userAvatarHint: 'woman portrait',
         item: {
-            image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
             imageHint: 'plain t-shirt',
             name: 'Plain T-shirt',
             description: 'UK S - £10',
@@ -164,10 +164,10 @@ const chats = {
     },
     '8': {
         username: 'StyleSavvy',
-        userAvatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg',
         userAvatarHint: 'woman looking away',
         item: {
-            image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
             imageHint: 'blue jeans',
             name: 'Blue Denim Jeans',
             description: 'UK 10 - £30',
@@ -180,11 +180,11 @@ const chats = {
     },
     '9': {
         username: 'seller2',
-        userAvatar: 'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b0/32924431/1220363660_533d842ddc6d4866ae0956361d9de63e/U1.jpg',
         userAvatarHint: 'woman glasses',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/1608236903_bf39824eb6474e47ac295401a678c615/P0.jpg',
             imageHint: 'streetwear outfit',
             name: 'Streetwear Outfit',
             status: 'Order delivered',
@@ -213,11 +213,11 @@ const chats = {
     },
     '10': {
         username: 'seller3',
-        userAvatar: 'https://images.unsplash.com/photo-1552058544-f2b08422138a?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/280524958/2344797374_64b08a8e14a2414d8d565ac9ab600a13/U1.jpg',
         userAvatarHint: 'man portrait',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
             imageHint: 'red sneaker',
             name: 'Red Sneakers',
             status: 'Awaiting shipment',
@@ -245,11 +245,11 @@ const chats = {
     },
     '11': {
         username: 'seller4',
-        userAvatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/5460631/2665916369_b9116adf1a1e49678ea5b99b7c7d2c2e/U1.jpg',
         userAvatarHint: 'woman smiling',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1516762689617-e1cff2b4b94f?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2333051779_62165bd3e6354363baeac7479edd55d7/P0.jpg',
             imageHint: 'striped shirt',
             name: 'Striped Shirt',
             status: 'Order in transit',
@@ -282,11 +282,11 @@ const chats = {
     },
     '12': {
         username: 'seller5',
-        userAvatar: 'https://images.unsplash.com/photo-1488161628813-04466f872be2?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/7925445/2336334378_9728740e32b644a9b4cdaae62f29a69c/U1.jpg',
         userAvatarHint: 'man beanie',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1593769654542-a791c1072a39?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/r1/24152143/2433528881_3c3508a068194745a518c88110fc7408/P0.jpg',
             imageHint: 'handbag',
             name: 'Designer Handbag',
             status: 'Order delivered',
@@ -313,12 +313,12 @@ const chats = {
     },
     '13': {
         username: '5evak',
-        userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/17534857/2411345722_a051d45695fa40cea80a77579dade3ce/U1.jpg',
         userAvatarHint: 'man profile picture',
         offerReceived: true,
         sold: false,
         item: {
-            image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2643597285_545774732b8347a59946aaf710e66339/P0.jpg',
             imageHint: 'white t-shirt',
             name: 'Vintage T-Shirt',
             description: 'Original Price: $1,000.00',
@@ -331,12 +331,12 @@ const chats = {
     },
     '14': {
         username: 'payne_ella136',
-        userAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/10967746/1527070493_7e17c00e47854b7c86f3b3cc675f41d5/U1.jpg',
         userAvatarHint: 'woman smiling',
         offerReceived: true,
         sold: false,
         item: {
-            image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg',
             imageHint: 'red sneaker',
             name: 'Red Sneakers',
             description: 'Original Price: $1,000.00',
@@ -349,12 +349,12 @@ const chats = {
     },
     '15': {
         username: 'usretro',
-        userAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b0/24488266/873811200_d7f7e631796f49908aba5ca93d202d1c/U1.jpg',
         userAvatarHint: 'woman portrait',
         offerReceived: true,
         sold: false,
         item: {
-            image: 'https://images.unsplash.com/photo-1602293589914-9e1951082df5?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg',
             imageHint: 'blue jeans',
             name: 'Vintage Denim Jeans',
             description: 'Original Price: $1,000.00',
@@ -367,12 +367,12 @@ const chats = {
     },
     '16': {
         username: 'thriftgod',
-        userAvatar: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/12561873/1791675056_5fcf367636c948c88137818f46cfb08a/U1.jpg',
         userAvatarHint: 'dog wearing glasses',
         offerReceived: true,
         sold: false,
         item: {
-            image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
             imageHint: 'patterned t-shirt',
             name: 'Patterned T-Shirt',
             description: 'Original Price: $70.00',
@@ -385,12 +385,12 @@ const chats = {
     },
     '17': {
         username: 'stylequeen',
-        userAvatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b0/29265093/1223935637_c514fa0e2e9443b5847cd632f044f3c7/U1.jpg',
         userAvatarHint: 'woman fashion model',
         offerReceived: true,
         sold: false,
         item: {
-            image: 'https://images.unsplash.com/photo-1593030103050-5422c343de05?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2517960263_c42bd9a23d26425fba401f50ad3a9d9e/P0.jpg',
             imageHint: 'brown jacket',
             name: 'Brown Jacket',
             description: 'Original Price: $120.00',
@@ -403,11 +403,11 @@ const chats = {
     },
     '27': {
         username: 'retrorevival',
-        userAvatar: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/5212281/1744849010_eba07686397046b5a755f825d8e8fe4c/U1.jpg',
         userAvatarHint: 'man smiling',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1574281392454-3ea54a54a4a2?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg',
             imageHint: 'graphic t-shirt',
             name: 'Graphic T-shirt',
             status: 'Awaiting shipment',
@@ -436,11 +436,11 @@ const chats = {
     },
     '28': {
         username: 'urbanthreads',
-        userAvatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/47474777/1803820770_d2c531404ab54680af1d9aff84decd4b/U1.jpg',
         userAvatarHint: 'woman model',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2601032125_a41a44406f2a408eabfdd25783e00020/P0.jpg',
             imageHint: 'colorful sneakers',
             name: 'Colorful Sneakers',
             status: 'Awaiting shipment',
@@ -467,11 +467,11 @@ const chats = {
     },
     '29': {
         username: 'stylesource',
-        userAvatar: 'https://images.unsplash.com/photo-1542206395-9feb3edaa68d?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/35672005/2637117747_909182c600a347cba48c15786693b78d/U1.jpg',
         userAvatarHint: 'woman smiling',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1596755094514-7e842b8e9d29?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24488266/2751195471_5e55028ca57f49c48cf18a1ed9db97ee/P0.jpg',
             imageHint: 'denim shorts',
             name: 'Denim Shorts',
             status: 'Order delivered',
@@ -510,11 +510,11 @@ const chats = {
     },
     '30': {
         username: 'chicfinds',
-        userAvatar: 'https://images.unsplash.com/photo-1521119989659-a83eee488004?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/9574255/1870199394_1291829581a04eb5b867f4c58cce71fc/U1.jpg',
         userAvatarHint: 'woman portrait',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/r1/24152143/2433528881_3c3508a068194745a518c88110fc7408/P0.jpg',
             imageHint: 'leather handbag',
             name: 'Leather Handbag',
             status: 'Order in transit',
@@ -547,11 +547,11 @@ const chats = {
     },
     '31': {
         username: 'nextup',
-        userAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop',
+        userAvatar: 'https://media-photos.depop.com/b1/9635983/2423246253_fc384ac79c4f4ae6be6ecc40a4f445df/U1.jpg',
         userAvatarHint: 'man smiling',
         purchased: true,
         item: {
-            image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&h=500&fit=crop',
+            image: 'https://media-photos.depop.com/b1/24152143/2333062840_6db7a64c105640e284831ece527c5002/P0.jpg',
             imageHint: 'grey tracksuit',
             name: 'Grey Tracksuit',
             status: 'Awaiting shipment',
@@ -679,7 +679,7 @@ const ChatPage = () => {
                            <AvatarImage src={chatData.userAvatar} data-ai-hint={chatData.userAvatarHint} />
                            <AvatarFallback>{chatData.username.substring(0,1).toUpperCase()}</AvatarFallback>
                         </Avatar>
-                        <h1 className="text-base font-bold">{chatData.username}</h1>
+                        <h1 className="text-lg font-bold">{chatData.username}</h1>
                     </div>
                     {chatData.sold || (chatData as any).purchased ? (
                         <div className="h-9 w-9" />
@@ -737,10 +737,10 @@ const ChatPage = () => {
                                                         </div>
                                                         <div>
                                                             <p className="font-bold">{(chatData.item as any).name}</p>
-                                                            <p className="text-sm text-muted-foreground">Order #{(chatData.receipt as any).orderNumber}</p>
+                                                            <p className="text-xs text-muted-foreground">Order #{(chatData.receipt as any).orderNumber}</p>
                                                         </div>
                                                     </div>
-                                                    <div className="border-t pt-4 space-y-2 text-sm">
+                                                    <div className="border-t pt-4 space-y-2 text-xs">
                                                         <div className="flex justify-between">
                                                             <span className="text-muted-foreground">Subtotal</span>
                                                             <span>{(chatData.receipt as any).subtotal}</span>
@@ -754,7 +754,7 @@ const ChatPage = () => {
                                                             <span>{(chatData.receipt as any).total}</span>
                                                         </div>
                                                     </div>
-                                                    <div className="border-t pt-4 space-y-2 text-sm text-muted-foreground">
+                                                    <div className="border-t pt-4 space-y-2 text-xs text-muted-foreground">
                                                         <div className="flex justify-between">
                                                             <span>Purchase date</span>
                                                             <span>{(chatData.receipt as any).purchaseDate}</span>
@@ -842,7 +842,7 @@ const ChatPage = () => {
                         <div className="bg-muted/50 rounded-lg p-3 mb-4 text-center">
                             <div className="flex justify-center items-center gap-2">
                                 <ShieldCheck className="w-4 h-4 text-muted-foreground"/>
-                                <p className="font-bold text-sm">Keep it on Depop</p>
+                                <p className="font-bold text-xs">Keep it on Depop</p>
                             </div>
                             <p className="text-xs text-muted-foreground mt-1">Never share personal info like your email or phone number. To stay protected, don&apos;t follow links to buy or sell outside the app. <a href="#" className="underline">Learn more</a></p>
                         </div>
@@ -866,5 +866,7 @@ const ChatPage = () => {
 }
 
 export default ChatPage;
+
+    
 
     

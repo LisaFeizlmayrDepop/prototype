@@ -39,7 +39,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
   const [depopMessageCount, setDepopMessageCount] = useState(0);
   const [likeCount, setLikeCount] = useState(0);
   const [sellerOfferCount, setSellerOfferCount] = useState(0);
-  const [showTestingTab, setShowTestingTab] = useState(false);
+  const [showTestingTab, setShowTestingTab] = useState(true);
   const [userType, setUserType] = useState<UserType>('hvs');
   const [showWelcomeChecklist, setShowWelcomeChecklist] = useState(false);
 

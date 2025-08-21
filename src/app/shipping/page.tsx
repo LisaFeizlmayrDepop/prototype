@@ -37,27 +37,27 @@ const shippingData: ShippingItem[] = [
     {
         id: 1,
         shipBy: 'Ship in 3 days',
-        item: { name: 'Branded T-shirt', details: '$10 • L', image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop', imageHint: 'patterned t-shirt' },
+        item: { name: 'Branded T-shirt', details: '$10 • L', image: 'https://media-photos.depop.com/b1/24152143/2332986640_1341b0e7ff0e4eba8c748eaa8355ac1f/P0.jpg', imageHint: 'patterned t-shirt' },
     },
     {
         id: 2,
         shipBy: 'Ship in 1 day',
-        item: { name: 'Nike Sneakers', details: '$85 • 9.5', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop', imageHint: 'red sneaker' },
+        item: { name: 'Nike Sneakers', details: '$85 • 9.5', image: 'https://media-photos.depop.com/b1/24152143/2619290484_8c9d4010ca9747f2bf2ed3e6c6a17378/P0.jpg', imageHint: 'red sneaker' },
     },
     {
         id: 3,
         shipBy: 'Ship in 2 days',
-        item: { name: 'Vintage Denim Jacket', details: '$45 • M', image: 'https://images.unsplash.com/photo-1584735174965-48c48d7edfde?w=500&h=500&fit=crop', imageHint: 'denim jacket' },
+        item: { name: 'Vintage Denim Jacket', details: '$45 • M', image: 'https://media-photos.depop.com/b1/24152143/2517881280_422e89db37874b7f8f790109ce95134e/P0.jpg', imageHint: 'denim jacket' },
     },
     {
         id: 4,
         shipBy: 'Ship in 4 days',
-        item: { name: 'Summer Dress', details: '$30 • S', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=500&fit=crop', imageHint: 'summer dress' },
+        item: { name: 'Summer Dress', details: '$30 • S', image: 'https://media-photos.depop.com/b1/24152143/2407020863_b3e4afdfbe324d0f8f7f554de63b5f94/P0.jpg', imageHint: 'summer dress' },
     },
      {
         id: 5,
         shipBy: 'Ship in 1 day',
-        item: { name: 'Leather Boots', details: '$120 • 8', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=500&fit=crop', imageHint: 'leather boots' },
+        item: { name: 'Leather Boots', details: '$120 • 8', image: 'https://media-photos.depop.com/b1/24152143/2494050065_05abde56c2994481a811361215d56fdf/P0.jpg', imageHint: 'leather boots' },
     },
 ];
 
@@ -70,8 +70,8 @@ const ShippingItemCard = ({ item }: { item: ShippingItem }) => (
         <div className="flex-grow space-y-3">
             <p className="text-destructive text-xs font-bold">{item.shipBy}</p>
             <div>
-                <p className="font-bold text-sm">{item.item.name}</p>
-                <p className="text-xs text-muted-foreground">{item.item.details}</p>
+                <p className="font-bold text-base">{item.item.name}</p>
+                <p className="text-sm text-muted-foreground">{item.item.details}</p>
             </div>
              <Dialog>
                 <DialogTrigger asChild>
